@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="scroll-smooth">
 <head>
 <meta name="color-scheme" content="only light" />
 <meta charset="UTF-8" />
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="撮るだけ経理：経理の入力は、LINEに送るだけ。レシートの写真を送ると、AIが日付・金額・勘定科目まで読み取ります。" />
 <meta name="twitter:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=2" />
 <meta name="twitter:title" content="撮るだけ経理｜経理の入力は、LINEに送るだけ。" />
-<meta name="theme-color" content="#124e3b" />
+<meta name="theme-color" content="#14452F" />
 
 <link rel="canonical" href="https://tumugi-capital.github.io/torudakekeiri/" />
 <!-- Google Search Console の所有権の確認（URLプレフィックス https://tumugi-capital.github.io/torudakekeiri/）。消さない。 -->
@@ -301,994 +301,854 @@
 }
 </script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+<!-- 見た目は前もって作った assets/index.css（作り直し方は tools/tailwind/README.md）。 -->
+<link rel="stylesheet" href="./assets/index.css" />
 <style>
-/* ───── トークン ───────────────────────────────────────────────
-   帳簿（罫線・借方/貸方・等幅数字）を視覚言語に据える。
-   ニュートラルはグリーン寄りに振り、選ばれた色であることを示す。 */
-:root {
-  --ink:        #0f1f19;
-  --ink-2:      #3c4c45;
-  --ink-3:      #6b7a73;
-  --paper:      #ffffff;
-  --paper-2:    #f6f8f7;
-  --paper-3:    #eef2f0;
-  --rule:       #d9e2dd;
-  --rule-soft:  #e8eeeb;
-  --green:      #2f5545;
-  --green-700:  #213d31;
-  --green-300:  #8fb0a1;
-  --green-50:   #eaf1ed;
-  --ochre:      #a8802f;
-  --ochre-50:   #f7f0e0;
-  --radius:     10px;
-  --maxw:       1120px;
-  --on-green:   #ffffff;
-  --shadow:     0 1px 2px rgba(15,31,25,.06), 0 8px 24px rgba(15,31,25,.06);
-}
-
-:root[data-theme="dark"] {
-  --ink: #e8efeb; --ink-2: #b3c3bb; --ink-3: #849a90;
-  --paper: #0e1613; --paper-2: #141e1a; --paper-3: #1a2621;
-  --rule: #2a3a33; --rule-soft: #223029;
-  --green: #7fae99; --green-700: #a8ccbb; --green-300: #3d5e4f; --green-50: #17231e;
-  --ochre: #d9b269; --ochre-50: #2a2318; --on-green: #0e1613;
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
-}
-:root[data-theme="light"] {
-  --ink: #0f1f19; --ink-2: #3c4c45; --ink-3: #6b7a73;
-  --paper: #ffffff; --paper-2: #f6f8f7; --paper-3: #eef2f0;
-  --rule: #d9e2dd; --rule-soft: #e8eeeb;
-  --green: #2f5545; --green-700: #213d31; --green-300: #8fb0a1; --green-50: #eaf1ed;
-  --ochre: #a8802f; --ochre-50: #f7f0e0; --on-green: #ffffff;
-  --shadow: 0 1px 2px rgba(15,31,25,.06), 0 8px 24px rgba(15,31,25,.06);
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  /* 和文はWebフォント配信より端末内蔵の方が速く、字形も安定する */
-  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", "Noto Sans JP", "Meiryo", system-ui, sans-serif;
-  font-size: 16px; line-height: 1.85; letter-spacing: .01em;
-  -webkit-font-smoothing: antialiased;
-  /* anywhere だと日本語が語の途中で割れる（「撮るだけ経／理」）。
-     収まらない語だけ折る break-word にし、禁則処理を有効化する。 */
-  word-break: normal; overflow-wrap: break-word; line-break: strict;
-}
-h1,h2,h3,h4 { margin: 0; line-height: 1.4; text-wrap: balance; letter-spacing: .005em; font-weight: 700; }
-p { margin: 0; }
-ul { margin: 0; padding: 0; list-style: none; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
-.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
-/* 見出しは意味の切れ目で折り返す。inline-block にした語句は途中で割れない。 */
-.ph { display: inline-block; }
-
-.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 20px; }
-.prose { max-width: 62ch; }
-.eyebrow {
-  font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--green);
-  text-transform: uppercase;
-}
-.sec { padding-block: 72px; border-top: 1px solid var(--rule-soft); }
-.sec--plain { border-top: 0; }
-.sec-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
-.sec-head h2 { font-size: clamp(22px, 2.6vw, 30px); }
-.sec-head p { color: var(--ink-2); font-size: 15px; }
-
-/* ───── ヘッダー ───── */
-.site-head {
-  position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px);
-  border-bottom: 1px solid var(--rule-soft);
-}
-.site-head .wrap { display: flex; align-items: center; gap: 14px; min-height: 62px; padding-block: 10px; }
-@media (max-width: 560px) {
-  /* 狭い画面ではサービス名とボタンを優先し、英字ロゴは隠す */
-  .brand span { display: none; }
-  .brand b { font-size: 16px; }
-  .site-head .btn { padding: 9px 14px; font-size: 13px; }
-}
-.brand { display: flex; align-items: baseline; gap: 9px; font-weight: 700; letter-spacing: .02em;
-  text-decoration: none; white-space: nowrap; flex: none; }
-.brand b { font-size: 17px; }
-.brand span { font-size: 11px; color: var(--ink-3); letter-spacing: .1em; }
-.nav { display: none; margin-left: auto; gap: 26px; font-size: 14px; }
-.nav a { color: var(--ink-2); text-decoration: none; }
-.nav a:hover { color: var(--green); }
-@media (min-width: 900px) { .nav { display: flex; } }
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none;
-  padding: 14px 26px; border: 1.5px solid transparent; cursor: pointer; white-space: nowrap;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
-}
-.btn--primary { background: var(--green); color: var(--on-green); }
-.btn--primary:hover { background: var(--green-700); }
-.btn--ghost { border-color: var(--rule); color: var(--ink); background: var(--paper); }
-.btn--ghost:hover { border-color: var(--green); color: var(--green); }
-.btn--sm { padding: 9px 18px; font-size: 14px; }
-.site-head .btn { margin-left: auto; }
-@media (min-width: 900px) { .site-head .btn { margin-left: 0; } }
-
-/* ───── ヒーロー ───── */
-.hero { padding-block: 56px 68px; }
-.hero-grid { display: grid; gap: 44px; align-items: center; }
-@media (min-width: 980px) { .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 56px; } .hero { padding-block: 84px 92px; } }
-.tag {
-  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
-  border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px;
-  font-size: 12px; font-weight: 700; color: var(--ink-2); background: var(--paper-2);
-}
-.tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: block; }
-.hero h1 { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.34; margin-block: 20px 18px; }
-.hero h1 em { font-style: normal; color: var(--green); }
-.hero-lead { color: var(--ink-2); font-size: 16px; max-width: 46ch; }
-/* AI検索・検索エンジンが引用しやすい、サービスの定義（構造化データの description と同じ内容）。 */
-.hero-define { margin-top: 18px; color: var(--ink-3); font-size: 12.5px; line-height: 1.8; max-width: 52ch; }
-.hero-define strong { color: var(--ink-2); }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.hero-note { margin-top: 16px; font-size: 13px; color: var(--ink-3); }
-
-/* 仕訳カード：この製品の出力そのものを見せる */
-.ledger {
-  background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
-  box-shadow: var(--shadow); overflow: hidden;
-}
-.ledger-top {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 13px 18px; border-bottom: 1px solid var(--rule); background: var(--paper-2);
-  font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: .06em;
-}
-.ledger-top b { color: var(--green); letter-spacing: .02em; }
-.ledger-body { padding: 6px 18px 18px; }
-.ledger table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.ledger th, .ledger td { text-align: left; padding: 11px 0; border-bottom: 1px solid var(--rule-soft); vertical-align: baseline; }
-.ledger th { width: 32%; font-weight: 500; color: var(--ink-3); font-size: 13px; }
-.ledger td { color: var(--ink); font-weight: 700; }
-.ledger tr:last-child th, .ledger tr:last-child td { border-bottom: 0; }
-.ledger-foot {
-  display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 18px;
-}
-.chip {
-  font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
-  background: var(--green-50); color: var(--green-700); border: 1px solid var(--rule-soft);
-}
-.chip--ochre { background: var(--ochre-50); color: var(--ochre); }
-
-/* ───── 汎用グリッド／カード ───── */
-.grid { display: grid; gap: 20px; }
-@media (min-width: 700px) { .grid--2 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 900px) { .grid--3 { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 700px) { .grid--4 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .grid--4 { grid-template-columns: repeat(4, 1fr); } }
-.card {
-  background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
-  padding: 26px 24px; display: flex; flex-direction: column; gap: 10px;
-}
-.card h3 { font-size: 17px; }
-.card p { font-size: 14.5px; color: var(--ink-2); line-height: 1.8; }
-.card--flat { background: var(--paper-2); border-color: var(--rule-soft); }
-
-/* 手順：順序に意味があるので番号を振る */
-.steps { counter-reset: s; display: grid; gap: 0; }
-.step {
-  counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 18px;
-  padding: 24px 0; border-bottom: 1px solid var(--rule-soft);
-}
-.step:last-child { border-bottom: 0; }
-.step::before {
-  content: counter(s, decimal-leading-zero);
-  font-size: 13px; font-weight: 700; color: var(--green);
-  font-variant-numeric: tabular-nums; padding-top: 3px; letter-spacing: .06em;
-}
-.step h3 { font-size: 16.5px; margin-bottom: 6px; }
-.step p { font-size: 14.5px; color: var(--ink-2); }
-
-/* 連携先 */
-.logos { display: flex; flex-wrap: wrap; gap: 10px; }
-.logo-pill {
-  border: 1px solid var(--rule); border-radius: 999px; padding: 9px 18px;
-  font-size: 14px; font-weight: 700; background: var(--paper);
-}
-.logo-pill small { display: block; font-size: 11px; font-weight: 500; color: var(--ink-3); letter-spacing: .02em; }
-
-/* 守り方（信頼） */
-.safe { display: grid; gap: 0; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
-@media (min-width: 800px) { .safe { grid-template-columns: repeat(2, 1fr); } }
-.safe-item { padding: 22px 24px; border-bottom: 1px solid var(--rule-soft); background: var(--paper); }
-@media (min-width: 800px) { .safe-item:nth-child(odd) { border-right: 1px solid var(--rule-soft); } }
-.safe-item h3 { font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 9px; }
-.safe-item h3::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); flex: none; }
-.safe-item p { font-size: 14px; color: var(--ink-2); }
-
-/* 料金 */
-.plans { display: grid; gap: 20px; align-items: start; }
-@media (min-width: 860px) { .plans { grid-template-columns: repeat(3, 1fr); } }
-.plan {
-  border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper);
-  padding: 28px 24px; display: flex; flex-direction: column; gap: 18px; height: 100%;
-}
-.plan--reco { border-color: var(--green); border-width: 1.5px; box-shadow: var(--shadow); position: relative; }
-.plan-badge {
-  position: absolute; top: -11px; left: 24px; background: var(--green); color: var(--on-green);
-  font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 4px 12px; border-radius: 999px;
-}
-.plan-name { font-size: 12px; font-weight: 700; letter-spacing: .18em; color: var(--ink-3); }
-.plan--reco .plan-name { color: var(--green); }
-.plan-price { display: flex; align-items: baseline; gap: 6px; }
-.plan-price b { font-size: 38px; font-weight: 700; letter-spacing: -.01em; }
-.plan-price span { font-size: 13px; color: var(--ink-3); }
-.plan-annual { margin-top: 2px; font-size: 13px; color: var(--ink-3); }
-.plan-desc { font-size: 13.5px; color: var(--ink-2); }
-.plan ul { display: grid; gap: 10px; font-size: 14px; }
-.plan li { display: grid; grid-template-columns: 18px 1fr; gap: 9px; align-items: start; }
-.plan li i { font-style: normal; color: var(--green); font-weight: 700; }
-.plan li.no { color: var(--ink-3); }
-.plan li.no i { color: var(--ink-3); }
-.plan .btn { margin-top: auto; }
-
-/* FAQ */
-.faq { display: grid; gap: 0; border-top: 1px solid var(--rule-soft); }
-.faq details { border-bottom: 1px solid var(--rule-soft); }
-.faq summary {
-  cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative;
-  font-weight: 700; font-size: 15.5px;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after {
-  content: ""; position: absolute; right: 8px; top: 27px; width: 9px; height: 9px;
-  border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3);
-  transform: rotate(45deg); transition: transform .18s ease;
-}
-.faq details[open] summary::after { transform: rotate(-135deg); }
-.faq p { padding-bottom: 22px; font-size: 14.5px; color: var(--ink-2); max-width: 70ch; }
-
-/* 注記 */
-.notice {
-  border: 1px solid var(--rule); border-left: 3px solid var(--ochre);
-  border-radius: var(--radius); background: var(--paper-2); padding: 24px 26px;
-}
-.notice h3 { font-size: 15px; margin-bottom: 10px; }
-.notice p { font-size: 14px; color: var(--ink-2); }
-.notice p + p { margin-top: 9px; }
-
-/* CTA帯 */
-.band { background: var(--green); color: var(--on-green); border-radius: var(--radius); padding: 44px 32px; text-align: center; }
-.band h2 { font-size: clamp(20px, 2.4vw, 27px); margin-bottom: 12px; }
-.band p { font-size: 15px; opacity: .92; max-width: 52ch; margin-inline: auto; }
-.band .btn { margin-top: 24px; background: var(--paper); color: var(--green); }
-.band .btn:hover { background: var(--paper-3); }
-
-
-/* ───── 第2周: LINE画面の再現（実装の文面をそのまま使用） ───── */
-.talk-wrap { display: grid; gap: 28px; align-items: start; }
-@media (min-width: 900px) { .talk-wrap { grid-template-columns: 380px 1fr; gap: 48px; } }
-.phone {
-  border: 1px solid var(--rule); border-radius: 22px; background: #7c9fb8;
-  padding: 12px; box-shadow: var(--shadow); max-width: 380px; width: 100%;
-}
-:root[data-theme="dark"] .phone { background: #3b525f; }
-
-.phone-bar {
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  color: #fff; font-size: 12px; font-weight: 700; padding: 4px 0 12px; letter-spacing: .04em;
-}
-.talk { display: flex; flex-direction: column; gap: 12px; }
-.msg { display: flex; gap: 8px; align-items: flex-end; max-width: 88%; }
-.msg--me { margin-left: auto; flex-direction: row-reverse; }
-.bubble {
-  border-radius: 16px; padding: 11px 14px; font-size: 13px; line-height: 1.75;
-  background: #fff; color: #1a1a1a; white-space: pre-line;
-}
-.msg--me .bubble { background: #8de055; color: #1a2a12; }
-.bubble b { font-weight: 700; }
-.bubble .num { font-variant-numeric: tabular-nums; }
-.bubble-photo {
-  width: 122px; height: 152px; border-radius: 12px; background:
-    repeating-linear-gradient(0deg, #f3f1ea 0 3px, #e7e3d6 3px 4px), #f3f1ea;
-  border: 1px solid #d9d4c4; display: flex; align-items: flex-end; justify-content: center;
-  padding-bottom: 8px; font-size: 10px; color: #8c8676; font-weight: 700;
-}
-.qr { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.qr span {
-  font-size: 11px; font-weight: 700; color: #2f5545; background: #fff;
-  border: 1px solid #cfd9d4; border-radius: 999px; padding: 5px 11px;
-}
-.qr span.on { background: #2f5545; color: #fff; border-color: #2f5545; }
-.talk-notes { display: grid; gap: 18px; }
-.talk-note { border-left: 2px solid var(--green-300); padding-left: 18px; }
-.talk-note h3 { font-size: 15.5px; margin-bottom: 5px; }
-.talk-note p { font-size: 14px; color: var(--ink-2); }
-
-.skip { position: absolute; left: -9999px; }
-.skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--green); color: var(--on-green);
-  padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; }
-
-/* フッター */
-.site-foot { border-top: 1px solid var(--rule-soft); padding-block: 40px 56px; background: var(--paper-2); margin-top: 72px; }
-.foot-grid { display: grid; gap: 24px; }
-@media (min-width: 760px) { .foot-grid { grid-template-columns: 1.4fr 1fr; align-items: start; } }
-.foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; }
-.foot-links a { color: var(--ink-2); text-decoration: none; }
-.foot-links a:hover { color: var(--green); text-decoration: underline; }
-.foot-note { font-size: 12.5px; color: var(--ink-3); margin-top: 26px; line-height: 1.8; }
-
-/* ───── 家事按分セクション ───── */
-.anbun-grid { display: grid; gap: 32px; align-items: start; }
-@media (min-width: 900px) { .anbun-grid { grid-template-columns: 380px 1fr; gap: 48px; } }
-.calc { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper); padding: 24px; box-shadow: var(--shadow); }
-.calc-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--ink-3); margin-bottom: 14px; }
-.calc-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); font-size: 14.5px; color: var(--ink-2); }
-.calc-row b { font-size: 17px; color: var(--ink); font-weight: 700; }
-.calc-row--total { border-bottom: 0; border-top: 2px solid var(--green); margin-top: 4px; padding-top: 16px; }
-.calc-row--total span { font-weight: 700; color: var(--ink); }
-.calc-row--total b { font-size: 24px; color: var(--green); }
-.calc-note { margin-top: 14px; font-size: 12.5px; line-height: 1.75; color: var(--ink-3); }
-
-/* ───── オリジナル文章の復元に伴う追加コンポーネント ───── */
-.cap-box { margin-top: 26px; border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; background: var(--paper-2); }
-.cap-title { font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: .1em; margin-bottom: 12px; }
-.caps { display: flex; flex-wrap: wrap; gap: 7px; }
-.caps span { font-size: 12.5px; font-weight: 700; color: var(--green-700); background: var(--green-50); border: 1px solid var(--rule-soft); border-radius: 999px; padding: 6px 13px; }
-.ledger-cap { padding: 0 18px 18px; font-size: 12px; line-height: 1.75; color: var(--ink-3); }
-.lead-out { margin-top: 32px; font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; text-align: center; color: var(--green); }
-.ticks { display: grid; gap: 11px; }
-.ticks li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; color: var(--ink-2); align-items: start; }
-.ticks li::before { content: "✓"; color: var(--green); font-weight: 700; }
-/* コスト感ストリップ: 自社価格を別単位に置き換えて具体化する */
-.costs { margin-top: 28px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-2); padding: 26px 24px; }
-.costs-lead { font-size: 13px; font-weight: 700; color: var(--ink-3); letter-spacing: .04em; margin-bottom: 18px; }
-.costs-grid { display: grid; gap: 14px; }
-@media (min-width: 560px) { .costs-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 900px) { .costs-grid { grid-template-columns: repeat(4, 1fr); } }
-.cost { background: var(--paper); border: 1px solid var(--rule-soft); border-radius: var(--radius); padding: 18px 16px; text-align: center; }
-.cost--on { border-color: var(--green); background: var(--green-50); }
-.cost b { display: block; font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1.2; }
-.cost--on b { color: var(--green); }
-.cost b i { font-style: normal; font-size: 15px; font-weight: 700; margin-left: 2px; }
-.cost span { display: block; margin-top: 7px; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
-.costs-note { margin-top: 18px; font-size: 13px; line-height: 1.85; color: var(--ink-2); }
-.costs-note b { color: var(--ink); }
-.foot-note a { color: var(--green); text-decoration: underline; }
-
-.cmp { display: grid; gap: 16px; }
-@media (min-width: 640px) { .cmp { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .cmp { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
-.cmp-col { position: relative; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper); padding: 22px 20px; }
-.cmp-col--on { border-color: var(--green); border-width: 1.5px; background: var(--green-50); box-shadow: var(--shadow); }
-.cmp-badge { position: absolute; top: -11px; left: 20px; background: var(--green); color: var(--on-green); font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 4px 12px; border-radius: 999px; }
-.cmp-name { font-size: 16px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--rule-soft); line-height: 1.45; }
-.cmp-col--on .cmp-name { color: var(--green); border-bottom-color: var(--green-300); }
-.cmp dl { display: grid; gap: 0; margin: 0; }
-.cmp dl > div { display: grid; gap: 2px; padding: 11px 0; border-bottom: 1px solid var(--rule-soft); }
-.cmp dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
-.cmp dt { font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: .02em; }
-.cmp dd { margin: 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.7; }
-.cmp dd b { display: block; font-size: 17px; color: var(--ink); font-weight: 700; }
-.cmp-col--on dd b { color: var(--green); font-size: 20px; }
-.cmp dd small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
-.news { display: grid; gap: 0; border-top: 1px solid var(--rule-soft); }
-.news li { display: grid; gap: 4px 22px; padding: 18px 0; border-bottom: 1px solid var(--rule-soft); font-size: 15px; color: var(--ink-2); }
-@media (min-width: 620px) { .news li { grid-template-columns: 116px 1fr; align-items: baseline; } }
-.news time { font-size: 13px; font-weight: 700; color: var(--green); }
-.help-cta { margin-top: 34px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-2); padding: 24px 26px; display: grid; gap: 16px; align-items: center; }
-@media (min-width: 720px) { .help-cta { grid-template-columns: 1fr auto; } }
-.help-cta h3 { font-size: 16px; margin-bottom: 5px; }
-.help-cta p { font-size: 14px; color: var(--ink-2); }
-.guide-links { margin-top: 16px; font-size: 13px; line-height: 1.9; color: var(--ink-2); }
-.guide-links a { color: var(--ink); }
-.band .eyebrow { margin-bottom: 10px; }
-.band-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
-.btn--onband { background: transparent; border-color: color-mix(in srgb, var(--on-green) 45%, transparent); color: var(--on-green); }
-.btn--onband:hover { background: color-mix(in srgb, var(--on-green) 12%, transparent); }
-.band-note { margin-top: 18px; font-size: 12.5px; opacity: .8; }
-.notice h3 { font-size: 16px; }
-
-/* Refined visual system */
-:root,:root[data-theme="light"],:root[data-theme="dark"]{--ink:#172c25;--ink-2:#4b5f56;--ink-3:#66796f;--paper:#fff;--paper-2:#f4f7f5;--paper-3:#ebf2ee;--rule:#d9e4dd;--rule-soft:#e6ede8;--green:#124e3b;--green-700:#093e2c;--green-300:#92b7a1;--green-50:#e8f4eb;--ochre:#726016;--ochre-50:#f5f2d6;--radius:16px;--maxw:1200px;--on-green:#fff;--shadow:0 18px 60px #143c2910}
-body{letter-spacing:.025em;line-height:1.9} h1,h2,h3{letter-spacing:.025em} .wrap{padding-inline:40px}section[id]{scroll-margin-top:90px}.site-head{background:#ffffffed;border-bottom:1px solid #e6ede8}.site-head .wrap{min-height:86px;gap:24px}.brand{align-items:center;gap:10px}.brand b{font-size:20px;letter-spacing:.015em}.brand-mark{width:33px;height:33px;display:grid;place-items:center;background:var(--green);border-radius:9px;color:white;font-style:normal;font-size:30px;line-height:1}.nav{gap:24px;font-size:14px}.nav a{position:relative;white-space:nowrap}.nav a:after{content:'';position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--green);transition:right .2s}.nav a:hover:after{right:0}.nav a[href="#anbun"],.nav a[href="#features"]{display:none}.btn{border-radius:8px;font-size:15px;padding:16px 23px;transition:background .2s,transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 5px 18px #124e3b18}.btn--sm{padding:10px 20px}.hero{padding:62px 0 0;background:#fff}.hero-grid{grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}.tag{border:0;background:none;padding:0;font-size:13px;letter-spacing:.05em;color:var(--green);gap:12px}.tag>span{background:var(--green-50);padding:2px 9px;border:1px solid #cde3d3;border-radius:4px;font-size:12px}.hero h1{font-size:clamp(42px,4.7vw,60px);line-height:1.45;letter-spacing:.015em;margin:22px 0}.hero h1 em{color:var(--green)}.hero-subtitle{font-size:21px;line-height:1.85;font-weight:650;letter-spacing:.03em;margin-bottom:16px}.hero-lead{font-size:15px;line-height:1.95;max-width:none}.hero-cta{align-items:center;gap:28px;margin-top:28px}.hero-secondary{font-size:14px;text-decoration:none;font-weight:650;display:flex;gap:16px;align-items:center}.hero-secondary:hover{color:var(--green);text-decoration:underline}.line-icon{font-size:9px;letter-spacing:-.04em;background:white;color:var(--green);padding:2px 4px;line-height:1.8;border-radius:5px;margin-right:4px}.hero-cta .btn{gap:12px}.hero-note{display:flex;flex-wrap:wrap;gap:8px 17px;font-size:12px;margin-top:17px}.hero-note span:before{content:'✓';color:var(--green);margin-right:5px}.demo-stage{background:#eaf3ed;padding:24px 27px 17px;border:1px solid #dbe9df;border-radius:22px;position:relative;isolation:isolate}.demo-heading{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#476153;letter-spacing:.025em;margin-bottom:25px}.demo-number{font-variant-numeric:tabular-nums;letter-spacing:.1em;font-size:11px}.send-row{display:flex;gap:9px;align-items:flex-end;justify-content:flex-end;margin:0 0 18px}.sent-time{font-size:11px;color:#637b6b}.file-bubble{background:#d0edb9;padding:13px 17px;border-radius:12px 3px 12px 12px;display:flex;align-items:center;gap:15px;border:1px solid #bcdda5}.file-type{border:1px solid #93af84;border-radius:4px;padding:10px 5px;font-size:10px;line-height:1;font-weight:700;color:#426039;background:#f4fbea}.file-bubble b{font-size:14px;display:block}.file-bubble small{display:block;font-size:11px;color:#536b49}.analysis-row{display:flex;gap:9px;font-size:11px;align-items:center;margin:0 0 8px}.ai-avatar{background:var(--green);color:white;border-radius:7px;width:25px;height:25px;font-size:23px;line-height:1;display:grid;place-items:center}.ledger{margin-left:34px;background:#fff;border:1px solid #d9e4dd;border-radius:12px;box-shadow:0 12px 26px #244c2f09}.ledger-top{background:#fff;padding:15px 18px 9px;border:0;font-size:11px;letter-spacing:0}.ledger-top b{font-size:13px}.ledger-top b>span{background:#e2f0e6;border-radius:50%;padding:2px 5px;margin-right:4px}.ledger-amount{padding:5px 18px 9px;display:flex;align-items:center;justify-content:space-between}.ledger-amount>span{font-size:12px;color:var(--ink-3)}.ledger-amount strong{font-size:36px;letter-spacing:-.02em;line-height:1.4}.ledger-amount small{font-size:14px;font-weight:500;margin-left:5px}.ledger-body{padding:0 18px 10px}.ledger th,.ledger td{padding:7px 0;font-size:12px;font-weight:500}.ledger th{width:47%}.ledger-foot{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:5px 16px 16px;font-size:12px;font-weight:650}.mock-edit,.mock-confirm{border-radius:6px;padding:9px 7px;text-align:center;line-height:1.5}.mock-edit{border:1px solid #d6e1da;color:#4b6455}.mock-confirm{background:var(--green);color:white}.mock-confirm span{margin-left:7px}.demo-confirm{font-size:12px;color:var(--green);text-align:center;margin-top:18px}.demo-confirm>span{margin-right:6px}.ledger-cap{font-size:10px;padding:0;text-align:center;margin-top:9px;color:#536d5d}.integration-strip{display:grid;grid-template-columns:1.4fr 1.3fr 1fr 1fr;gap:30px;margin-top:62px;padding-block:26px;border-top:1px solid var(--rule);align-items:center}.integration-strip p{font-size:14px;font-weight:650}.integration-strip small{display:block;font-size:11px;color:var(--ink-3);font-weight:400;margin-top:4px}.integration-strip>div{border-left:1px solid var(--rule);padding-left:30px}.integration-strip b{display:block;font-size:19px;letter-spacing:-.025em}.integration-strip span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
-@media(max-width:1050px){.nav{gap:16px}.wrap{padding-inline:28px}.hero-grid{gap:28px}.hero h1{font-size:48px}.hero-subtitle{font-size:19px}.hero-cta{gap:20px}.demo-stage{padding:20px}.ledger{margin-left:15px}.integration-strip{gap:20px}.integration-strip>div{padding-left:20px}.integration-strip b{font-size:17px}}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding-top:34px}.hero-copy{max-width:600px}.hero h1{font-size:clamp(39px,7vw,56px)}.demo-stage{width:100%;max-width:550px;margin-inline:auto}.integration-strip{grid-template-columns:1fr 1fr;margin-top:35px;gap:22px}.integration-strip>div{border:0;padding:0}.site-head .wrap{min-height:70px}.site-head .btn{margin-left:auto}.hero-subtitle{font-size:20px}.ledger{margin-left:34px}}
-@media(max-width:480px){.wrap{padding-inline:22px}.site-head .wrap{gap:12px;padding-inline:18px}.brand b{font-size:17px}.brand-mark{width:29px;height:29px;font-size:26px}.site-head .btn{font-size:12px;padding:9px 12px}.hero h1{font-size:42px;margin:22px 0}.hero-subtitle{font-size:18px}.hero-lead{font-size:14px}.desktop-break{display:none}.hero-cta{gap:18px}.hero-cta .btn{padding:15px 16px;font-size:14px}.hero-secondary{font-size:13px;gap:8px}.hero-note{font-size:11px;gap:6px 10px}.tag{font-size:11px;gap:7px}.demo-stage{padding:19px 15px 16px;border-radius:16px}.ledger{margin-left:18px}.demo-heading{font-size:11px}.integration-strip b{font-size:16px}.integration-strip p{font-size:13px}}
-
-
-.sec{padding-block:100px;border-top:0}.sec-head{gap:16px;margin-bottom:42px}.eyebrow{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.16em;font-weight:650;color:var(--green)}.sec-head h2{font-size:clamp(26px,3vw,36px);line-height:1.65;font-weight:700}.sec-head p:not(.eyebrow){font-size:16px;line-height:1.95;margin-top:4px}.card{padding:30px;gap:14px;border-radius:14px}.card p,.step p,.safe-item p,.talk-note p,.help-cta p{font-size:16px}.card h3{font-size:19px;line-height:1.7}.intro-section{padding:32px 0!important;border-top:1px solid var(--rule-soft);background:var(--paper-2)}.intro-section>.wrap{display:flex;align-items:center;gap:60px}.intro-section .eyebrow{flex-shrink:0;margin:0!important;font-size:13px}.intro-section .prose{font-size:16px!important;max-width:unset}.pain-section{padding-block:90px;background:var(--paper-2)}.pain-section .sec-head{align-items:center;text-align:center}.pain-section .grid{gap:0}.pain-section .card{background:transparent;border:0;border-right:1px solid var(--rule);border-radius:0;padding:10px 28px}.pain-section .card:last-child{border:0}.pain-section .card p{font-size:15px}.lead-out{font-size:19px;margin-top:44px}.pain-section h2{font-size:30px}.feature-index{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.1em;color:var(--green);border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:8px}#tokucho .grid{gap:30px}#tokucho .card{border:0;padding:0;background:transparent}#tokucho h3{font-size:20px}#tokucho .card p{font-size:16px}.pdf-section{padding-block:64px;background:var(--green-50)}.pdf-section>.wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:70px;align-items:center}.pdf-section .sec-head{margin-bottom:0}.pdf-section h2{font-size:29px}.pdf-section .ticks{gap:0}.pdf-section .ticks li{padding:18px 0;border-bottom:1px solid #caddd0;font-size:16px}.pdf-section .ticks li:last-child{border:0}#how{background:#123f31;color:white}#how>.wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px}#how .eyebrow{color:#b5d5a9}#how .step{border-color:#3b5e4f;padding:25px 0;gap:16px}#how .step:first-child{padding-top:0}#how .step:before{color:#b5d5a9;font-family:Arial;font-size:15px}#how .step h3{font-size:18px}#how .step p{color:#cfddd5}#how .sec-head h2{font-size:34px} .yayoi-section .card{border:0;background:var(--paper-2);padding:24px}.yayoi-section .foot-note{max-width:900px}.yayoi-section{border-bottom:1px solid var(--rule-soft)}#compare{background:var(--paper-2)}.cmp{gap:0;border:1px solid var(--rule);border-radius:15px;background:#fff}.cmp-col{border:0;border-right:1px solid var(--rule);border-radius:0;padding:28px 23px}.cmp-col:first-child{border-radius:15px 0 0 15px}.cmp-col--on{border:0;border-radius:0 15px 15px 0;background:#e7f2e9;box-shadow:none}.cmp-badge{background:var(--green);font-size:12px;border-radius:4px;left:23px;top:-12px;padding:4px 10px;letter-spacing:.03em}.cmp-name{font-size:17px;min-height:71px;line-height:1.6}.cmp dl>div{padding:17px 0;min-height:89px}.cmp dl>div:first-child{min-height:155px}.cmp dt{font-size:12px;font-weight:500}.cmp dd{font-size:14px}.cmp dd b{font-size:17px;line-height:1.8}.cmp-col--on dd b{font-size:19px}.cmp dd small{font-size:12px}.costs{padding:28px;border:0;background:white}.cost{border:0;border-right:1px solid var(--rule);border-radius:0;background:none!important;padding:14px 8px}.cost:last-child{border:0}.cost b{font-size:25px}.costs-grid{gap:10px}.costs-lead{font-size:14px}.costs-note{font-size:14px}.foot-note{font-size:13px;line-height:1.9;color:var(--ink-3);margin-top:24px}#pricing .sec-head{text-align:center;align-items:center}#pricing .prose{max-width:700px}.plans{gap:20px;margin-top:55px}.plan{padding:34px 28px;border-radius:16px;gap:22px}.plan-name{color:var(--green);font-size:13px;letter-spacing:.12em}.plan-price b{font-size:48px;line-height:1.4;font-family:Arial,sans-serif;font-weight:600}.plan-price span{font-size:12px}.plan-desc{font-size:14px;line-height:1.8;min-height:102px}.plan ul{font-size:14px;gap:13px;border-top:1px solid var(--rule);padding-top:22px}.plan .btn{font-size:14px;padding:13px 10px}.plan--reco{background:#f0f7f1;box-shadow:none;border:2px solid var(--green)}.plan-badge{font-size:12px;left:26px;top:-14px;border-radius:4px;letter-spacing:.02em}.plan--reco .plan-price{color:var(--green)}#anbun{background:var(--paper-2)}#anbun .sec-head{max-width:840px}.calc{border-radius:16px;border-color:var(--rule);box-shadow:var(--shadow);padding:32px;background:#fff}.calc-row{font-size:16px;padding:17px 0}.calc-row b{font-size:22px}.calc-row--total b{font-size:32px;color:var(--green)}.calc-label{font-size:13px;letter-spacing:.06em}.calc-note{font-size:13px}.talk-notes{gap:25px}.talk-note{padding-bottom:20px;border-bottom:1px solid var(--rule)}.talk-note:last-child{border:0;padding-bottom:0}.talk-note h3{font-size:18px;margin-bottom:7px}#features>.wrap{display:grid;grid-template-columns:.65fr 1.35fr;gap:70px}.feature-list{border-top:1px solid var(--rule)}.feature-detail{border-bottom:1px solid var(--rule)}.feature-detail summary{list-style:none;cursor:pointer;padding:20px 35px 20px 0;position:relative;font-size:16px;font-weight:600}.feature-detail summary::-webkit-details-marker{display:none}.feature-detail summary:after{content:'+';position:absolute;right:7px;top:17px;color:var(--green);font-size:22px;font-weight:400}.feature-detail[open] summary:after{content:'−'}.feature-detail p{font-size:16px;color:var(--ink-2);padding:0 30px 24px 0;line-height:1.9}.feature-detail[open] summary{color:var(--green)}#safety{background:var(--paper-2)}#safety .sec-head{align-items:center;text-align:center}.safe{border:0;background:white;border-radius:16px}.safe-item{padding:32px}.safe-item h3{font-size:18px;gap:12px}.safe-item h3:before{content:'✓';background:none;width:auto;height:auto;font-size:15px;font-weight:600}.safe-item p{padding-left:27px;margin-top:10px}.safe-item:nth-last-child(-n+2){border-bottom:0}.beta-section{padding-block:80px}.beta-section>.wrap>.grid{gap:70px;align-items:center}.beta-section .prose{font-size:16px!important}.beta-section .ticks{gap:16px}.notice-section{padding-block:0 64px}.notice{border:0;border-left:3px solid #cad9ce;background:var(--paper-2);border-radius:0;padding:25px 30px}.notice p{font-size:14px}.notice h3{font-size:16px;margin-bottom:10px}#news{padding-block:55px 70px;border-top:1px solid var(--rule)}#news>.wrap{display:grid;grid-template-columns:.45fr 1.55fr;gap:55px}#news .sec-head{margin:0}#news .sec-head h2{font-size:26px}.news li{font-size:15px;padding-block:22px}.news time{font-family:Arial,sans-serif;font-size:13px}#faq{background:var(--paper-2)}#faq>.wrap{max-width:990px}.faq{border-color:var(--rule)}.faq summary{font-size:16px;padding:24px 46px 24px 35px}.faq summary:before{content:'Q';position:absolute;left:0;color:var(--green);font-family:Arial,sans-serif;font-weight:500}.faq summary:after{top:31px}.faq details{border-color:var(--rule)}.faq details[open] summary{color:var(--green)}.faq details>p{padding:0 45px 25px 35px;font-size:16px}.help-cta{background:#fff;border:0;padding:27px 30px;border-radius:12px}.help-cta h3{font-size:16px}.help-cta p{font-size:14px}.partner-section{padding:70px 0 0!important;background:var(--paper-2)}.band{border-radius:18px;background:var(--green);padding:56px 40px}.band h2{font-size:30px;line-height:1.65}.band>p{max-width:600px;margin-inline:auto}.band>p:not(.eyebrow):not(.band-note){font-size:16px}.band-cta .btn{background:#fff;color:var(--green)}.band-cta .btn--onband{background:transparent;color:white;border-color:#8eaa9b}.band-note{font-size:12px}.site-foot{padding-block:60px 35px;background:var(--paper-2);border:0}.foot-grid{gap:70px}.foot-links{gap:13px 22px;font-size:13px}.site-foot .foot-note{font-size:12px;max-width:44em}.foot-links a:hover{text-decoration:underline}.sec .ph{max-width:100%}
-@media(max-width:1000px){.sec{padding-block:72px}.cmp{gap:0}.cmp-col{border-bottom:1px solid var(--rule)}.cmp-col--on{border-radius:0 0 15px 0}.cmp dl>div:first-child{min-height:120px}.cmp-col:first-child{border-radius:15px 0 0 0}.plans{gap:12px}.plan{padding:28px 20px}.plan-price b{font-size:42px}.plan-desc{min-height:125px}#how>.wrap,#features>.wrap{gap:35px}.pdf-section>.wrap{gap:35px}.pain-section .card{border:0;padding:18px 0;border-bottom:1px solid var(--rule)}.pain-section .grid{gap:0 35px}.costs-grid{grid-template-columns:repeat(2,1fr)}.cost:nth-child(2){border:0}}
-@media(max-width:820px){.intro-section>.wrap{display:block}.intro-section .eyebrow{margin-bottom:12px!important}.sec{padding-block:60px}.sec-head{margin-bottom:30px}.sec-head h2{font-size:27px}.sec-head p:not(.eyebrow){font-size:16px}.pain-section h2{font-size:27px}.pdf-section>.wrap,#how>.wrap,#features>.wrap,#news>.wrap{grid-template-columns:1fr;gap:30px}#how .sec-head{margin:0}#how .sec-head h2{font-size:29px}#features .sec-head{margin:0}#tokucho .grid{gap:35px}#tokucho .feature-index{padding-bottom:12px;margin-bottom:0}.feature-index{display:block}.plan-desc{min-height:0}.plan{padding:28px}.plans{gap:27px;max-width:550px;margin:42px auto 0}.plan--reco{order:0}.plan-price b{font-size:48px}.safe-item{padding:26px}.safe-item:nth-last-child(-n+2){border-bottom:1px solid var(--rule-soft)}.safe-item:last-child{border:0}.beta-section>.wrap>.grid{gap:36px}.band{padding:40px 24px}.band h2{font-size:25px}.foot-grid{gap:30px}.notice-section{padding-top:0}.partner-section{padding-top:0!important}.costs{padding:22px}.cost b{font-size:24px}.calc{padding:25px}.anbun-grid{gap:32px}.faq summary{padding-left:29px;font-size:15px}.faq details>p{padding-left:29px;padding-right:10px;font-size:15px}.help-cta{padding:24px}.feature-detail summary{font-size:15px}.feature-detail p{font-size:15px}.notice{padding:23px}.site-foot{padding-top:45px}}
-@media(max-width:639px){.cmp-col{border:0;border-bottom:1px solid var(--rule);padding:27px}.cmp-col--on{border-radius:0 0 15px 15px}.cmp-name{min-height:0;margin-bottom:8px}.cmp dl>div,.cmp dl>div:first-child{display:grid;grid-template-columns:.8fr 1.2fr;gap:15px;min-height:0;padding-block:14px}.cmp dl>div:first-child{padding-top:14px}.cmp dt{font-size:12px}.cmp dd b{font-size:17px}.cmp-col--on dd b{font-size:19px}.costs-grid{gap:10px 0}.cost b{font-size:21px}.cost b i{font-size:13px}.cost span{font-size:11px}.costs-note{font-size:13px}.card h3{font-size:18px}.pain-section .card p{font-size:16px}.feature-detail summary{padding-block:20px}.band-cta{flex-direction:column}.band-cta .btn{white-space:normal}.help-cta .btn{width:100%;font-size:14px}.foot-links{display:grid;grid-template-columns:1fr 1fr;font-size:12px}.band h2{font-size:24px}.sec-head h2{font-size:26px}.yayoi-section h2 .ph{display:inline}.hero-grid,.grid,.anbun-grid,.foot-grid,.plans{min-width:0}.grid>*{min-width:0}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-
-
-/* Accessible text scale, including narrow screens. */
-.hero-lead{font-size:16px}.demo-number,.sent-time,.file-bubble small,.analysis-row,.ledger-cap,.integration-strip small,.integration-strip span,.tag,.hero-note{font-size:12px}.demo-heading{font-size:12px}.ledger th,.ledger td,.mock-edit,.mock-confirm{font-size:14px}.ledger-top>span,.ledger-amount>span,.demo-confirm{font-size:12px}.integration-strip small{line-height:1.6}.file-type{font-size:12px}.brand-mark{font-family:Arial,sans-serif}.cost span{font-size:12px}.hero-secondary{font-size:14px}
-@media(max-width:480px){.hero h1{font-size:40px}.tag{font-size:12px}.hero-note{font-size:12px}.hero-cta{gap:16px}.hero-lead{font-size:16px}.site-head .btn{font-size:14px;padding:9px 11px}.ledger th,.ledger td,.mock-edit,.mock-confirm{font-size:12px}.demo-heading{font-size:12px}.demo-number{display:none}}
-
-#top{scroll-margin-top:86px}
-
-/* ダークモードの配色は使わない（暗い背景に明るい色が混ざり、くすんで見えたため。利用者の指摘）。
-   どの端末でも明るい配色で表示する。
-   ───── 2026-11 リデザイン：あたたかい生成り × 深緑 × アプリコット ─────────────
-   LINEのメニュー（リッチメニュー）と同じ配色に合わせ、親しみやすさを足す。
-   上の既存スタイルを、同じセレクタで後から上書きする（このブロックだけ外せば元に戻る）。 */
-:root{
-  color-scheme:only light;
-  --paper:#fffdf9;--paper-2:#f7f1e7;--paper-3:#efe6d6;
-  --rule:#e6dccb;--rule-soft:#efe7da;
-  --green:#2e5a48;--green-700:#234638;--green-50:#e8f1eb;
-  --accent:#d9774e;--accent-700:#b95f39;--accent-50:#fcede4;
-  --mint:#dff0e7;--sky:#e1ecf4;--mustard:#f9efd4;
-}
-
-body{background:var(--paper)}
-.site-head{background:color-mix(in srgb,var(--paper) 93%,transparent);border-bottom:1px solid var(--rule-soft)}
-.btn--primary{box-shadow:0 6px 18px rgba(46,90,72,.22)}
-.btn--primary:hover{box-shadow:0 10px 24px rgba(46,90,72,.28)}
-
-/* ヒーロー */
-.hero{background:radial-gradient(900px 420px at 88% 18%,var(--accent-50),transparent 60%),radial-gradient(700px 380px at 8% 92%,var(--mint),transparent 62%),var(--paper)}
-.tag{color:var(--green)}
-.tag>span{background:var(--accent-50);border-color:#f3cdb8;color:var(--accent-700)}
-.hero h1 em{background:linear-gradient(transparent 74%,#f8d6c2 74%);padding-inline:2px}
-
-.hero-note{gap:8px 10px}
-.hero-note span{background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-weight:600;color:var(--ink-2)}
-.hero-note span:before{color:var(--accent)}
-
-/* LINEのトーク画面のイメージ */
-.chat-mock{background:#8cabd9;border-radius:26px;padding:0 0 18px;box-shadow:0 24px 60px rgba(15,31,25,.16);overflow:hidden;border:6px solid #1f2a26}
-.chat-bar{background:#1f2a26;color:#fff;font-size:13px;font-weight:700;padding:10px 16px;display:flex;align-items:center;gap:8px}
-.chat-bar i{width:22px;height:22px;border-radius:7px;background:var(--green);display:grid;place-items:center;font-style:normal;font-size:18px;line-height:1}
-.chat-body{padding:16px 14px 0;display:flex;flex-direction:column;gap:12px}
-.bubble-me{align-self:flex-end;background:#a6e3a1;border-radius:16px 4px 16px 16px;padding:8px;max-width:62%}
-.mini-receipt{background:#fff;border-radius:4px;padding:10px 12px 14px;width:150px;font-size:10px;color:#3c4c45;line-height:1.6;box-shadow:0 1px 2px rgba(0,0,0,.08);
-  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 6px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 6px repeat-x;
-          mask:linear-gradient(#000 0 0) top/100% calc(100% - 6px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 6px repeat-x}
-.mini-receipt b{display:block;font-size:11px;text-align:center;letter-spacing:.1em;margin-bottom:4px}
-.mini-receipt span{display:flex;justify-content:space-between}
-.mini-receipt em{font-style:normal}
-.mini-receipt .tot{border-top:1px dashed #b9c4be;margin-top:4px;padding-top:4px;font-weight:700}
-.bubble-cap{display:block;font-size:10px;color:#2d4a3b;text-align:right;margin-top:4px}
-.chat-mock .ledger{margin-left:0;box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.bubble-bot{align-self:flex-start;background:#fff;border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:13px;line-height:1.7;color:#24372f;max-width:80%;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.chat-mock .ledger-cap{color:#26384a;margin-top:12px}
-.demo-stage.chat-stage{background:none;border:0;padding:0}
-
-/* お悩み：白いカードに、LINEメニューと同じ淡い色の帯 */
-.pain-section .grid{gap:16px}
-.pain-section .card{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:24px 22px;border-top:6px solid #f3c7ad}
-.pain-section .card:nth-child(2){border-top-color:#b9d3e8}
-.pain-section .card:nth-child(3){border-top-color:#ecd28e}
-.pain-section .card:nth-child(4){border-top-color:#b5dbc6}
-.pain-section .card:last-child{border:1px solid var(--rule);border-top:6px solid #b5dbc6}
-.lead-out{color:var(--green)}
-.lead-out span:last-child{background:linear-gradient(transparent 64%,#f8d6c2 64%)}
-
-/* 3つの理由：番号をアプリコットの丸に */
-#tokucho .feature-index{border:0;padding:0;margin-bottom:6px;width:44px;height:44px;border-radius:50%;background:var(--accent-50);color:var(--accent-700);display:grid;place-items:center;font-weight:700;letter-spacing:0}
-
-/* 見出しの小さな英字はアプリコットに */
-.eyebrow{color:var(--accent-700)}
-#how .eyebrow{color:#f2b494}
-
-/* 料金のおすすめ */
-.plan-badge,.cmp-badge{background:var(--accent);color:#fff}
-.plan--reco{background:var(--paper);border-color:var(--green);box-shadow:0 18px 40px rgba(46,90,72,.14)}
-.cmp-col--on{background:var(--green-50)}
-.cmp,.safe,.calc,.costs,.help-cta{background:var(--paper)}
-
-/* 最後のひと押し */
-.final-cta{padding-block:90px;background:var(--paper)}
-.final-card{position:relative;overflow:hidden;border-radius:24px;padding:56px 32px;text-align:center;background:radial-gradient(500px 260px at 0% 0%,var(--accent-50),transparent 70%),radial-gradient(520px 280px at 100% 100%,var(--mint),transparent 70%),var(--paper-2);border:1px solid var(--rule)}
-.final-card h2{font-size:clamp(25px,3vw,34px);line-height:1.6;margin:10px 0 14px}
-.final-card p{font-size:16px;color:var(--ink-2);max-width:36em;margin-inline:auto}
-.final-card .btn{margin-top:26px;font-size:16px;padding:18px 30px}
-.final-card .hero-note{justify-content:center}
-@media(max-width:820px){.final-card{padding:40px 20px}.chat-mock{max-width:420px;margin-inline:auto}}
-
-/* 畳んだ一覧（ほかの機能・ほかの質問・過去のお知らせ・比較の根拠） */
-.more{margin-top:18px}
-.more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--green);padding:11px 20px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
-.more>summary::-webkit-details-marker{display:none}
-.more>summary::after{content:"＋";font-weight:700}
-.more[open]>summary::after{content:"−"}
-.more[open]>summary{margin-bottom:14px}
-.more .costs-note{margin-top:0}
-.anbun-side h3{font-size:18px;margin-bottom:10px;line-height:1.6}
-.anbun-side p{font-size:15px;color:var(--ink-2);line-height:1.9}
-.more-link{display:inline-block;margin-top:14px;font-weight:700;font-size:14px;color:var(--green)}
-@media(min-width:900px){.anbun-grid{align-items:center}}
-.beta-one{max-width:720px}
-
-/* スマホでは、比較と料金を詰めて表示する（内容は同じ） */
-@media(max-width:639px){
-  .cmp{display:flex;flex-direction:column}
-  .cmp-col--on{order:-1;border-radius:15px 15px 0 0!important}
-  .cmp-col{padding:22px 22px 18px}
-  .cmp-col:first-child{border-radius:0}
-  .cmp dl>div,.cmp dl>div:first-child{padding-block:9px}
-  .cmp-col:not(.cmp-col--on) dl>div:nth-child(3),.cmp-col:not(.cmp-col--on) dl>div:nth-child(4){display:none}
-  .cmp-col:last-child{border-radius:0 0 15px 15px;border-bottom:0}
-  .costs{margin-top:20px}
-  .plans{gap:16px;margin-top:28px}
-  .plan{padding:22px 20px}
-  .plan-price b{font-size:40px}
-  .plan-desc{margin-bottom:12px}
-  .plan ul{gap:4px}
-  .plan li{font-size:14px;line-height:1.6}
-  .sec{padding-block:48px}
-  .sec-head{margin-bottom:24px}
-  #tokucho .grid{gap:26px}
-  .safe-item{padding:20px 20px 18px}
-  .pain-section .card{padding:14px 0}
-  .lead-out{margin-top:28px}
-}
+  body { color: #17231E; background-color: #FFFFFF; overflow-x: hidden; }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 60; background: #14452F; color: #fff; padding: 8px 14px; border-radius: 8px; }
+  .skip:focus { left: 8px; }
+  /* 日本語の見出しを、意味の切れ目で折り返す */
+  .ph { display: inline-block; }
+  /* 読み取り中の線 */
+  @keyframes scanSweep { 0% { top: 10%; opacity: .85; } 50% { top: 84%; opacity: 1; } 100% { top: 10%; opacity: .85; } }
+  .scan-line { animation: scanSweep 1.2s ease-in-out infinite; }
+  /* キャラクターの控えめな浮遊感 */
+  @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .mascot-float { animation: gentleFloat 3.6s ease-in-out infinite; }
+  @keyframes fadeSlideUp { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
+  .msg-appear { animation: fadeSlideUp .25s ease-out forwards; }
+  @media (prefers-reduced-motion: reduce) { .scan-line, .mascot-float, .msg-appear { animation: none; } html { scroll-behavior: auto; } }
+  /* よくある質問・機能の一覧（開閉） */
+  details.qa > summary, details.more > summary { list-style: none; cursor: pointer; }
+  details.qa > summary::-webkit-details-marker, details.more > summary::-webkit-details-marker { display: none; }
+  details.qa[open] .qa-icon { transform: rotate(180deg); }
+  details.more > summary::after { content: "＋"; margin-left: 8px; font-weight: 700; }
+  details.more[open] > summary::after { content: "−"; }
+  input[type="range"].brand-slider { accent-color: #14452F; }
+  /* 比較の表は、スマホでは方法ごとのカードにする */
+  @media (max-width: 639px) {
+    .rtable thead { display: none; }
+    .rtable, .rtable tbody, .rtable tr, .rtable td { display: block; width: 100%; }
+    .rtable tr { padding: 14px 18px; }
+    .rtable td { padding: 2px 0 !important; }
+    .rtable td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; color: #53625C; font-weight: 600; margin-top: 6px; }
+  }
 </style>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23124e3b%27/%3E%3Cpath d=%27M9 13V9h4m6 0h4v4m0 6v4h-4m-6 0H9v-4m4-3 2 2 4-4%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2314452F%27/%3E%3Cpath d=%27M9 13V9h4m6 0h4v4m0 6v4h-4m-6 0H9v-4m4-3 2 2 4-4%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3C/svg%3E" />
 </head>
-<body>
+<body class="font-sans antialiased selection:bg-mint-soft selection:text-forest">
 <a href="#main-content" class="skip">本文へスキップ</a>
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="#top"><i class="brand-mark" aria-hidden="true">⌁</i><b>撮るだけ経理</b></a>
-    <nav class="nav" aria-label="サイト内ナビゲーション">
-      <a href="#tokucho">特徴</a><a href="#how">使い方</a><a href="#compare">比較</a>
-      <a href="#pricing">料金</a><a href="#anbun">家事按分</a><a href="#features">できること</a><a href="#faq">FAQ</a>
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-lineborder">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-2.5 group flex-shrink-0">
+      <span class="w-9 h-9 rounded-lg bg-mint-soft border border-mint-border flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M5 11V7.5C5 6.12 6.12 5 7.5 5H11" stroke="#14452F" stroke-width="2" stroke-linecap="round"/>
+          <path d="M31 11V7.5C31 6.12 29.88 5 28.5 5H25" stroke="#14452F" stroke-width="2" stroke-linecap="round"/>
+          <path d="M5 25V28.5C5 29.88 6.12 31 7.5 31H11" stroke="#14452F" stroke-width="2" stroke-linecap="round"/>
+          <path d="M31 25V28.5C31 29.88 29.88 31 28.5 31H25" stroke="#14452F" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11.5 9L13.6 10.6L15.8 9L18 10.6L20.2 9L22.4 10.6L24.5 9V27L22.4 25.4L20.2 27L18 25.4L15.8 27L13.6 25.4L11.5 27V9Z" fill="#FAF8F2" stroke="#14452F" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="15.7" cy="15.2" r="1.1" fill="#14452F"/><circle cx="20.3" cy="15.2" r="1.1" fill="#14452F"/>
+          <ellipse cx="14.2" cy="16.9" rx="1.3" ry="0.8" fill="#F6B08E"/><ellipse cx="21.8" cy="16.9" rx="1.3" ry="0.8" fill="#F6B08E"/>
+          <path d="M16.5 16.9C17.2 17.8 18.8 17.8 19.5 16.9" stroke="#14452F" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="14.5" y1="20.8" x2="21.5" y2="20.8" stroke="#1B5E3F" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="14.5" y1="23.2" x2="19.2" y2="23.2" stroke="#8CD3AE" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="flex items-center gap-2">
+        <b class="text-lg font-bold tracking-tight text-ink">撮るだけ経理</b>
+        <span class="text-[10px] font-semibold tracking-wider text-forest bg-mint-soft border border-mint-border px-1.5 py-0.5 rounded">β版</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-muted" aria-label="サイト内ナビゲーション">
+      <a href="#why" class="hover:text-forest">特徴</a>
+      <a href="#steps" class="hover:text-forest">使い方</a>
+      <a href="#comparison" class="hover:text-forest">比較</a>
+      <a href="#pricing" class="hover:text-forest">料金</a>
+      <a href="#expenses" class="hover:text-forest">家事按分</a>
+      <a href="#features" class="hover:text-forest">できること</a>
+      <a href="#faq" class="hover:text-forest">FAQ</a>
     </nav>
-    <a class="btn btn--primary btn--sm" href="https://lin.ee/8zc0VBd" data-cta="line-add">無料で試す</a>
+    <a href="https://lin.ee/8zc0VBd" data-cta="line-add" class="inline-flex items-center bg-forest hover:bg-forest-hover text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-lg shadow-sm">無料で試す</a>
   </div>
 </header>
 
 <main id="top"><span id="main-content" tabindex="-1"></span>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="tag">LINEで使える経理アシスタント <span>β版</span></span>
-        <h1>経理の入力は、<br><em><span class="ph">LINEに</span><span class="ph">送るだけ。</span></em></h1>
-        <p class="hero-subtitle">撮って、送って、確かめるだけ。<br><span class="ph">日付・金額・勘定科目まで、</span><span class="ph">AIが読み取ります。</span></p>
-        <p class="hero-lead">レシートの写真も、PDFの請求書も、いつものLINEに送るだけ。<br class="desktop-break">月末にまとめて入力していた時間を、本業に使えます。</p>
-        <div class="hero-cta">
-          <a class="btn btn--primary" href="https://lin.ee/8zc0VBd" data-cta="line-add"><span class="line-icon" aria-hidden="true">LINE</span>無料で試してみる <span aria-hidden="true">↗</span></a>
-          <a class="hero-secondary" href="#how">使い方を見る <span aria-hidden="true">↓</span></a>
-        </div>
-        <p class="hero-note"><span>月20回まで無料</span><span>クレジットカード登録不要</span><span>アプリのインストール不要</span></p>
-        <p class="hero-define"><strong>撮るだけ経理とは</strong>　LINEにレシート・領収書の写真やPDFの請求書を送るだけで、AIが日付・金額・支払先・勘定科目・税区分を読み取って仕訳の候補にし、確認したうえでMoney Forward クラウド会計・freee会計へ記帳できる、個人事業主・小規模事業者向けの経理アシスタントです。弥生会計向けのCSV出力にも対応しています。</p>
-      </div>
-      <div class="demo-stage chat-stage" aria-label="LINEにレシートの写真を送り、解析結果を確かめて記帳するまでの画面イメージ">
-        <div class="chat-mock">
-          <div class="chat-bar"><i aria-hidden="true">⌁</i>撮るだけ経理</div>
-          <div class="chat-body">
-            <div class="bubble-me">
-              <div class="mini-receipt" aria-hidden="true">
-                <b>○○文具店</b>
-                <span><em>ノート</em><em>1,650</em></span>
-                <span><em>ボールペン</em><em>2,200</em></span>
-                <span class="tot"><em>合計</em><em>¥3,850</em></span>
-              </div>
-              <small class="bubble-cap">写真を送るだけ</small>
-            </div>
-            <div class="ledger">
-              <div class="ledger-top"><b><span aria-hidden="true">✓</span> 解析結果</b><span>仕訳候補</span></div>
-              <div class="ledger-amount"><span>金額</span><strong class="num">3,850<small>円</small></strong></div>
-              <div class="ledger-body"><table><tbody>
-                <tr><th scope="row">日付</th><td class="num">2026 / 07 / 10</td></tr>
-                <tr><th scope="row">支払先</th><td>○○文具店</td></tr>
-                <tr><th scope="row">勘定科目</th><td>消耗品費</td></tr>
-                <tr><th scope="row">税区分</th><td>課対仕入 10%</td></tr>
-              </tbody></table></div>
-              <div class="ledger-foot"><span class="mock-edit">科目を変更</span><span class="mock-confirm">記帳する <span aria-hidden="true">✓</span></span></div>
-            </div>
-            <div class="bubble-bot">✅ Money Forwardへ記帳しました。<br>おつかれさまでした。</div>
+
+  <!-- ヒーロー -->
+  <section class="relative bg-gradient-to-b from-warmwhite via-offwhite to-white pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-lineborder overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 right-0 w-[460px] h-[460px] bg-mint-soft/55 rounded-full blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute bottom-0 left-0 w-[340px] h-[340px] bg-cream/60 rounded-full blur-3xl" aria-hidden="true"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center gap-2 bg-white border border-mint-border text-forest text-xs sm:text-[13px] font-semibold px-3.5 py-1.5 rounded-full mb-6 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-mint-accent" aria-hidden="true"></span>LINEで使える経理アシスタント β版
+          </p>
+          <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-ink leading-[1.3] tracking-tight mb-5">経理の入力は、<br /><span class="ph">LINEに</span><span class="ph">送るだけ。</span></h1>
+          <p class="text-base sm:text-[17px] text-muted leading-relaxed mb-8 max-w-xl">レシートの写真も、PDFの請求書も、いつものLINEに送るだけ。日付・金額・勘定科目まで、AIが読み取って仕訳の候補を作ります。月末にまとめて入力していた時間を、本業に使えます。</p>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-3.5">
+            <a href="https://lin.ee/8zc0VBd" data-cta="line-add" class="inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-hover text-white text-base font-semibold px-7 py-3.5 rounded-lg shadow-soft">LINEで無料で試してみる <span aria-hidden="true">↗</span></a>
+            <a href="#steps" class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-offwhite text-forest border border-lineborder text-base font-semibold px-6 py-3.5 rounded-lg">使い方を見る <span aria-hidden="true">↓</span></a>
           </div>
-          <p class="ledger-cap">※画面はイメージです。会計ソフトへの記帳はPREMIUMプランの機能です。</p>
-        </div>
-      </div>
-    </div>
-    <div class="wrap integration-strip"><p>お使いの会計ソフトに対応<small>PREMIUMプランでご利用いただけます</small></p><div><b>Money Forward</b><span>記帳・証憑添付</span></div><div><b>freee</b><span>取引登録・証憑対応</span></div><div><b>弥生会計</b><span>CSV出力</span></div></div>
-  </section>
-
-  <section class="pain-section sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">よくあるお悩み</p>
-        <h2><span class="ph">月末のレシート整理に、</span><br /><span class="ph">追われていませんか？</span></h2>
-      </div>
-      <div class="grid grid--4">
-        <div class="card card--flat"><p>紙の領収書に加えて、メールで届くPDFの請求書まで、つい後回しにしてしまう。</p></div>
-        <div class="card card--flat"><p>日付や金額、勘定科目、税区分を一件ずつ確かめるのが負担になっている。</p></div>
-        <div class="card card--flat"><p>会計ソフトに向かって入力する時間を、もっと減らしたい。</p></div>
-        <div class="card card--flat"><p>1枚ごとに料金がかかるサービスでは、枚数の多い月の費用が読めない。</p></div>
-      </div>
-      <p class="lead-out"><span class="ph">その手間を、</span><span class="ph">LINEとAIで減らします。</span></p>
-    </div>
-  </section>
-
-  <section class="sec" id="tokucho">
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">01 / WHY TORUDAKE</p><h2>無理なく続けられる、<br>3つの理由。</h2></div>
-      <div class="grid grid--3">
-        <div class="card"><span class="feature-index" aria-hidden="true">01</span><h3>月額定額のわかりやすい料金</h3><p>PREMIUMは月額1,100円（税込）。枚数に応じた追加料金がないため、レシートの多い月も気にせず送れます。</p></div>
-        <div class="card"><span class="feature-index" aria-hidden="true">02</span><h3>アプリのインストールは不要</h3><p>新しいアプリや面倒な初期設定はいりません。LINEで友だち追加をすれば、数分で使い始められます。</p></div>
-        <div class="card"><span class="feature-index" aria-hidden="true">03</span><h3>記帳の前に、必ずご自身で確認</h3><p>AIが勝手に記帳することはありません。勘定科目・税区分・支払方法・取引先を確かめ、必要に応じて直してから会計ソフトへ反映します。同じ領収書の二重登録も防ぎます。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pdf-section sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">PDFの請求書にも対応</p>
-        <h2><span class="ph">メールで届いた請求書も、</span><br /><span class="ph">PDFのまま</span><span class="ph">送るだけ。</span></h2>
-        <p class="prose">メールに添付された請求書や、Webからダウンロードした請求書のPDFを、印刷せずそのままLINEに送れます。AIが日付・金額・取引先などを読み取り、仕訳の候補を作ります。</p>
-      </div>
-      <ul class="ticks">
-        <li>紙のレシートや領収書は、写真で</li>
-        <li>PDFの請求書は、ファイルのままで</li>
-        <li>読みにくい取引先名は、LINEで補足</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec" id="how">
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">02 / HOW IT WORKS</p><h2>送る。確認する。<br>いつもの会計ソフトへ。</h2></div>
-      <div class="steps">
-        <div class="step"><div><h3>必要に応じて、用途を伝える</h3><p>「メモ: A社との打ち合わせ」のように先に送っておくと、次のレシートの読み取りに反映されます。</p></div></div>
-        <div class="step"><div><h3>レシートや請求書をLINEで送る</h3><p>レシートはスマートフォンの標準カメラで撮り、LINEのメニューの「写真を送る」から送ります。何枚かまとめて選べます。PDFで届いた請求書もそのまま送れます。</p></div></div>
-        <div class="step"><div><h3>AIが読み取り、仕訳の候補を作成</h3><p>日付・金額・支払先・取引先・摘要・勘定科目・税区分を読み取ります。足りない情報は、LINE上で入力・補足できます。</p></div></div>
-        <div class="step"><div><h3>会計ソフトへ反映</h3><p>Money Forward・freeeへそのまま記帳するか、月末に弥生会計向けのCSVを出力します。</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="yayoi-section sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">弥生会計をお使いの方へ</p>
-        <h2><span class="ph">弥生会計へは、</span><span class="ph">月末に「CSV出力」と送るだけ。</span></h2>
-        <p class="prose">日々のレシートや請求書をLINEで処理しておけば、月末に「CSV出力」と送るだけで、弥生会計の仕訳日記帳にそのまま取り込めるCSVをダウンロードできます。</p>
-      </div>
-      <p class="foot-note">CSVは弥生会計向けの25列・ヘッダーなし形式で出力するため、API連携の設定は必要ありません。弥生会計はそのままに、日々のレシート整理だけをLINEで軽くできます。</p>
-    </div>
-  </section>
-
-
-  <section class="sec" id="compare">
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">03 / COMPARISON</p><h2>ほかの方法と比べると</h2></div>
-      <div class="cmp">
-        <div class="cmp-col">
-          <h3 class="cmp-name">自分で手入力</h3>
-          <dl>
-            <div><dt>月あたりの費用</dt><dd><b>0円</b><small>ただし時間がかかる</small></dd></div>
-            <div><dt>枚数が増えた月</dt><dd>作業時間が増える</dd></div>
-            <div><dt>PDF請求書</dt><dd>手入力</dd></div>
-            <div><dt>弥生会計</dt><dd>手入力</dd></div>
-            <div><dt>自分で確認する手間</dt><dd>すべて自分で行う</dd></div>
-          </dl>
+          <p class="text-[13px] font-medium text-muted mb-8 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>✓ 月20回まで無料</span><span>✓ クレジットカード登録不要</span><span>✓ アプリのインストール不要</span>
+          </p>
+          <div class="bg-white/90 border border-lineborder rounded-xl p-4 sm:p-5 shadow-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold text-ink">お使いの会計ソフトに対応</span>
+              <span class="text-[11px] font-semibold text-forest bg-mint-soft px-2 py-0.5 rounded">PREMIUMプランでご利用いただけます</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="bg-offwhite border border-lineborder rounded-lg px-3 py-2"><div class="text-xs font-bold text-ink">Money Forward</div><div class="text-[11px] text-muted mt-0.5">記帳・証憑添付</div></div>
+              <div class="bg-offwhite border border-lineborder rounded-lg px-3 py-2"><div class="text-xs font-bold text-ink">freee</div><div class="text-[11px] text-muted mt-0.5">取引登録・証憑対応</div></div>
+              <div class="bg-offwhite border border-lineborder rounded-lg px-3 py-2"><div class="text-xs font-bold text-ink">弥生会計</div><div class="text-[11px] text-muted mt-0.5">CSV出力</div></div>
+            </div>
+          </div>
+          <p class="hero-define mt-5 text-[12.5px] leading-[1.8] text-muted max-w-xl"><strong class="text-ink">撮るだけ経理とは</strong>　LINEにレシート・領収書の写真やPDFの請求書を送るだけで、AIが日付・金額・支払先・勘定科目・税区分を読み取って仕訳の候補にし、確認したうえでMoney Forward クラウド会計・freee会計へ記帳できる、個人事業主・小規模事業者向けの経理アシスタントです。弥生会計向けのCSV出力にも対応しています。</p>
         </div>
 
-        <div class="cmp-col">
-          <h3 class="cmp-name">記帳代行に依頼</h3>
-          <dl>
-            <div><dt>月あたりの費用</dt><dd><b>月5,000〜8,500円程度</b><small>個人事業主の相場。1仕訳50〜100円の従量制も</small></dd></div>
-            <div><dt>枚数が増えた月</dt><dd>仕訳数に応じて費用が増える</dd></div>
-            <div><dt>PDF請求書</dt><dd>まとめて送付</dd></div>
-            <div><dt>弥生会計</dt><dd>依頼先の対応による</dd></div>
-            <div><dt>自分で確認する手間</dt><dd>少ない（任せられる）</dd></div>
-          </dl>
+        <!-- LINE画面の体験デモ -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[356px]">
+            <div class="bg-[#17231E] rounded-[36px] p-2.5 shadow-soft border border-ink/10 relative z-10">
+              <div class="bg-[#EDF2EE] rounded-[28px] overflow-hidden flex flex-col h-[590px]">
+                <div class="bg-forest text-white px-4 py-3 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-white/75 text-base leading-none" aria-hidden="true">‹</span>
+                    <span class="w-6 h-6 rounded-full bg-mint-soft flex items-center justify-center">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 5L8 6.5L10 5L12 6.5L14 5L16 6.5L18 5V19L16 17.5L14 19L12 17.5L10 19L8 17.5L6 19V5Z" fill="#FAF8F2" stroke="#14452F" stroke-width="1.6" stroke-linejoin="round"/>
+                        <circle cx="10.2" cy="10.5" r="0.9" fill="#14452F"/><circle cx="13.8" cy="10.5" r="0.9" fill="#14452F"/>
+                        <ellipse cx="9" cy="11.8" rx="1" ry="0.6" fill="#F6B08E"/><ellipse cx="15" cy="11.8" rx="1" ry="0.6" fill="#F6B08E"/>
+                        <path d="M10.8 12.1C11.4 12.8 12.6 12.8 13.2 12.1" stroke="#14452F" stroke-width="1.2" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="text-sm font-semibold tracking-wide">撮るだけ経理</span>
+                  </div>
+                  <span class="text-[10px] font-medium text-mint-soft bg-white/15 px-2 py-0.5 rounded">体験デモ</span>
+                </div>
+                <div id="demo-timeline" class="flex-1 overflow-y-auto p-3.5 space-y-3 text-xs">
+                  <div id="demo-intro" class="bg-white rounded-xl border border-lineborder p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="text-[10px] font-semibold bg-mint-soft text-forest px-2 py-0.5 rounded">さわって試せます</span>
+                      <span class="text-[10px] text-muted">画面はイメージです</span>
+                    </div>
+                    <div class="relative bg-warmwhite border border-lineborder rounded-xl py-4 px-3 mb-3.5 flex flex-col items-center justify-center overflow-hidden">
+                      <div class="relative w-24 h-24 flex items-center justify-center">
+                        <svg class="w-24 h-24" viewBox="0 0 96 96" fill="none" role="img" aria-label="笑顔のレシートのキャラクター">
+                          <path d="M14 28V19C14 16.24 16.24 14 19 14H28" stroke="#14452F" stroke-width="3" stroke-linecap="round"/>
+                          <path d="M82 28V19C82 16.24 79.76 14 77 14H68" stroke="#14452F" stroke-width="3" stroke-linecap="round"/>
+                          <path d="M14 68V77C14 79.76 16.24 82 19 82H28" stroke="#14452F" stroke-width="3" stroke-linecap="round"/>
+                          <path d="M82 68V77C82 79.76 79.76 82 77 82H68" stroke="#14452F" stroke-width="3" stroke-linecap="round"/>
+                          <rect x="30" y="24" width="40" height="52" rx="2" fill="#E6F4EC"/>
+                          <path d="M27 21L31.2 24.5L35.4 21L39.6 24.5L43.8 21L48 24.5L52.2 21L56.4 24.5L60.6 21L64.8 24.5L69 21V74L64.8 70.5L60.6 74L56.4 70.5L52.2 74L48 70.5L43.8 74L39.6 70.5L35.4 74L31.2 70.5L27 74V21Z" fill="#FFFFFF" stroke="#14452F" stroke-width="2.4" stroke-linejoin="round"/>
+                          <circle cx="40.5" cy="36" r="2.2" fill="#14452F"/><circle cx="55.5" cy="36" r="2.2" fill="#14452F"/>
+                          <ellipse cx="35.5" cy="39.8" rx="3.2" ry="1.9" fill="#F6B08E"/><ellipse cx="60.5" cy="39.8" rx="3.2" ry="1.9" fill="#F6B08E"/>
+                          <path d="M44 39.2C45.8 41.8 50.2 41.8 52 39.2" stroke="#14452F" stroke-width="2.2" stroke-linecap="round"/>
+                          <line x1="35" y1="49" x2="53" y2="49" stroke="#1B5E3F" stroke-width="2.2" stroke-linecap="round"/>
+                          <line x1="57" y1="49" x2="61" y2="49" stroke="#1B5E3F" stroke-width="2.2" stroke-linecap="round"/>
+                          <line x1="35" y1="55.5" x2="50" y2="55.5" stroke="#8CD3AE" stroke-width="2.2" stroke-linecap="round"/>
+                          <line x1="56" y1="55.5" x2="61" y2="55.5" stroke="#8CD3AE" stroke-width="2.2" stroke-linecap="round"/>
+                          <line x1="35" y1="62" x2="61" y2="62" stroke="#14452F" stroke-width="1.5" stroke-dasharray="2 3" stroke-linecap="round"/>
+                        </svg>
+                        <div id="demo-laser" class="hidden scan-line absolute left-2 right-2 h-0.5 bg-mint-accent shadow-[0_0_10px_3px_rgba(140,211,174,0.85)]"></div>
+                      </div>
+                      <p id="demo-status-text" class="text-[11px] font-medium text-muted mt-1 text-center">レシートかPDFの請求書を送ってみてください</p>
+                    </div>
+                    <div class="space-y-2">
+                      <button id="btn-send-receipt" type="button" class="w-full bg-forest hover:bg-forest-hover text-white font-semibold py-2.5 rounded-lg">レシートの写真を送る</button>
+                      <button id="btn-send-pdf" type="button" class="w-full bg-white hover:bg-offwhite text-forest border border-mint-border font-semibold py-2 rounded-lg">請求書_7月.pdf を送る</button>
+                    </div>
+                  </div>
+                  <div id="demo-messages" class="space-y-3" aria-live="polite"></div>
+                </div>
+                <div class="bg-white border-t border-lineborder p-2">
+                  <div class="grid grid-cols-3 gap-1.5 text-[10px]">
+                    <button type="button" data-demo="receipt" class="bg-forest hover:bg-forest-hover text-white rounded-lg py-2 px-1 flex flex-col items-center gap-0.5"><span class="font-bold leading-tight">写真を送る</span><span class="text-[8px] text-mint-soft leading-none">まとめて送れます</span></button>
+                    <button type="button" data-toast="標準カメラで、明るい場所で全体を写すと読み取りやすくなります" class="bg-offwhite hover:bg-mint-soft border border-lineborder text-ink rounded-lg py-2 px-1 flex flex-col items-center gap-0.5"><span class="font-bold leading-tight">撮り方のコツ</span><span class="text-[8px] text-muted leading-none">きれいに読み取る</span></button>
+                    <button type="button" data-toast="今月の件数と、いまのプランを確かめられます" class="bg-offwhite hover:bg-mint-soft border border-lineborder text-ink rounded-lg py-2 px-1 flex flex-col items-center gap-0.5"><span class="font-bold leading-tight">利用状況</span><span class="text-[8px] text-muted leading-none">今月の件数</span></button>
+                    <button type="button" data-toast="まだ記帳していないレシートを確かめられます" class="bg-offwhite hover:bg-mint-soft border border-lineborder text-ink rounded-lg py-2 px-1 flex flex-col items-center gap-0.5"><span class="font-bold leading-tight">未処理</span><span class="text-[8px] text-muted leading-none">残りのレシート</span></button>
+                    <button type="button" data-toast="「メモ: 用途」や「CSV出力」などの使い方を確かめられます" class="bg-offwhite hover:bg-mint-soft border border-lineborder text-ink rounded-lg py-2 px-1 flex flex-col items-center gap-0.5"><span class="font-bold leading-tight">使い方</span><span class="text-[8px] text-muted leading-none">困ったときに</span></button>
+                    <button type="button" data-toast="Money Forward・freeeとの連携を設定できます（PREMIUM）" class="bg-offwhite hover:bg-mint-soft border border-lineborder text-ink rounded-lg py-2 px-1 flex flex-col items-center gap-0.5"><span class="font-bold leading-tight">連携</span><span class="text-[8px] text-muted leading-none">会計ソフト</span></button>
+                  </div>
+                  <div class="flex items-center justify-between pt-1.5 px-1 text-[10px] text-muted">
+                    <span>メニュー ▾</span>
+                    <button id="demo-reset" type="button" class="font-semibold text-forest hover:underline">デモを最初から</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 bg-white border border-mint-border rounded-full pl-2 pr-3.5 py-1.5 shadow-soft absolute -bottom-4 -left-8 z-20 mascot-float">
+              <span class="w-8 h-8 rounded-full bg-mint-soft flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <path d="M6 4L8.5 6L11 4L13.5 6L16 4L18.5 6L21 4V23L18.5 21L16 23L13.5 21L11 23L8.5 21L6 23V4Z" fill="#FFFFFF" stroke="#14452F" stroke-width="1.6" stroke-linejoin="round"/>
+                  <circle cx="11" cy="11.5" r="1.1" fill="#14452F"/><circle cx="16" cy="11.5" r="1.1" fill="#14452F"/>
+                  <ellipse cx="9.2" cy="13.2" rx="1.3" ry="0.8" fill="#F6B08E"/><ellipse cx="17.8" cy="13.2" rx="1.3" ry="0.8" fill="#F6B08E"/>
+                  <path d="M12 13.3C12.8 14.3 14.2 14.3 15 13.3" stroke="#14452F" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M10 17.5L12.5 19.5L17.5 15.5" stroke="#1B5E3F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="text-[11px] leading-tight"><b class="block font-bold text-forest">仕訳の候補をAIが作成</b><span class="text-[10px] text-muted">記帳の前に、必ず確認できます</span></span>
+            </div>
+            <p class="text-[11px] text-muted mt-6 sm:mt-12 text-center">※画面はイメージです。会計ソフトへの記帳はPREMIUMプランの機能です。</p>
+          </div>
         </div>
-
-        <div class="cmp-col">
-          <h3 class="cmp-name">従量課金型の<br />読み取りサービス</h3>
-          <dl>
-            <div><dt>月あたりの費用</dt><dd><b>月額11,000円＋1件22円 など</b><small>この体系なら月30件で約11,660円</small></dd></div>
-            <div><dt>枚数が増えた月</dt><dd>1件ごとに加算される</dd></div>
-            <div><dt>PDF請求書</dt><dd>サービスによる</dd></div>
-            <div><dt>弥生会計</dt><dd>サービスによる</dd></div>
-            <div><dt>自分で確認する手間</dt><dd>確認は必要</dd></div>
-          </dl>
-        </div>
-
-        <div class="cmp-col cmp-col--on">
-          <span class="cmp-badge">おすすめ</span>
-          <h3 class="cmp-name">撮るだけ経理<br />PREMIUM</h3>
-          <dl>
-            <div><dt>月あたりの費用</dt><dd><b class="num">1,100円</b><small>（税込）1日あたり約36円・年払いなら年11,000円</small></dd></div>
-            <div><dt>枚数が増えた月</dt><dd><b>何枚でも1,100円</b><small>追加料金なし</small></dd></div>
-            <div><dt>PDF請求書</dt><dd>そのまま送信OK</dd></div>
-            <div><dt>弥生会計</dt><dd>CSV出力対応</dd></div>
-            <div><dt>自分で確認する手間</dt><dd>記帳前の確認が必要</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="costs">
-        <p class="costs-lead">PREMIUM（月額1,100円・税込）を、ほかの単位で見ると</p>
-        <div class="costs-grid">
-          <div class="cost"><b class="num">36<i>円</i></b><span>1日あたり</span></div>
-          <div class="cost"><b class="num">13,200<i>円</i></b><span>年間（12か月）</span></div>
-          <div class="cost cost--on"><b class="num">3,900<i>〜</i>7,400<i>円</i></b><span>記帳代行の相場との月額差</span></div>
-          <div class="cost cost--on"><b class="num">4.7<i>〜</i>8.9<i>万円</i></b><span>同じく年間の差</span></div>
-        </div>
-      </div>
-      <details class="more"><summary>比較の根拠と注意</summary>
-        <p class="costs-note">個人事業主が記帳代行に依頼した場合、<b>月額5,000〜8,500円程度</b>が相場とされています（1仕訳あたり50〜100円の従量制もあり、月30仕訳なら1,500〜3,000円）。撮るだけ経理は<b>何枚送っても月1,100円</b>で、枚数による追加料金はありません。<br />従量課金型の読み取りサービスには<b>月額11,000円＋1件22円</b>といった体系のものもあり、月30件なら約11,660円になります。<br />ただし、記帳代行は作業そのものを任せられるのに対し、撮るだけ経理では<b>記帳前の確認をご自身で行う</b>必要があります。どこまで手間を任せたいかに合わせてお選びください。</p>
-        <p class="foot-note">※ 記帳代行の料金相場は、弥生株式会社「<a href="https://www.yayoi-kk.co.jp/zeirishi/oyakudachi/market_price/" target="_blank" rel="noopener">記帳代行の料金相場は？</a>」（2026年8月時点）を参照した一般的な目安です。実際の費用は仕訳数・業務範囲・依頼先によって大きく異なります。税理士事務所へ依頼する場合は月30,000円程度からが目安とされています。<br />※「従量課金型の読み取りサービス」の金額は、証憑のデータ化を代行する既存サービスで公開されている料金体系の一例です（月額基本料11,000円＋データ化1件22円、税込。2026年8月時点）。会計事務所向けなど対象や提供範囲が異なる場合があり、料金体系はサービスにより大きく異なります。正確な内容は各社の公式情報をご確認ください。また、会計ソフトに付属するレシート読み取りは、プランによって月15〜30件などの上限が設けられている場合があります。<br />※ 撮るだけ経理は記帳作業を支援するサービスであり、税務申告・税務代理・税務相談は行いません。記帳内容の確認はご自身で行っていただく必要があります。</p>
-      </details>
-    </div>
-  </section>
-  <section class="sec" id="pricing">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">04 / PLANS</p><h2>まずは無料で。<br><span class="ph">必要に応じて選べる、</span><span class="ph">3つのプラン。</span></h2>
-        <p class="prose">月20回までは無料でお試しいただけます。ENTRYはAIによる読み取りと仕訳候補の確認、PREMIUMはMoney Forward・freeeへの記帳や弥生会計向けCSV出力までご利用いただけます。どのプランも、枚数に応じた追加料金はかかりません。</p>
-      </div>
-      <div class="plans">
-        <div class="plan">
-          <p class="plan-name">FREE PLAN</p>
-          <div class="plan-price"><b class="num">0</b><span>円 / 月</span></div>
-          <p class="plan-desc">友だち追加だけで、すぐにお試しいただけます。クレジットカードの登録は不要です。</p>
-          <ul>
-            <li><i>✓</i><span>月20回までのAI読み取り（レシート画像・PDFの請求書）</span></li>
-            <li><i>✓</i><span>仕訳候補の作成</span></li>
-            <li><i>✓</i><span>用途メモ・取引先の補足を読み取りに反映</span></li>
-            <li class="no"><i>—</i><span>会計ソフトへの記帳・CSV出力は対象外</span></li>
-            <li class="no"><i>—</i><span>証憑の添付は対象外</span></li>
-          </ul>
-          <a class="btn btn--ghost" href="https://lin.ee/8zc0VBd" data-cta="line-add">友だち追加して無料で始める</a>
-        </div>
-        <div class="plan">
-          <p class="plan-name">ENTRY PLAN</p>
-          <div class="plan-price"><b class="num">550</b><span>円 / 月（税込）</span></div>
-          <p class="plan-annual">年払いなら年5,500円（2か月分お得）</p>
-          <p class="plan-desc">AIによる読み取りと仕訳候補の確認を、手軽に使いたい方に。会計ソフトとの連携は含まれません。</p>
-          <ul>
-            <li><i>✓</i><span>レシート画像・PDFの請求書のAI読み取り</span></li>
-            <li><i>✓</i><span>仕訳候補の作成</span></li>
-            <li><i>✓</i><span>用途メモ・取引先の補足を読み取りに反映</span></li>
-            <li><i>✓</i><span>家事按分（事業割合の設定）</span></li>
-            <li><i>✓</i><span>勘定科目・税区分の確認</span></li>
-            <li class="no"><i>—</i><span>会計ソフトへの記帳・CSV出力は対象外</span></li>
-            <li class="no"><i>—</i><span>証憑の添付は対象外</span></li>
-          </ul>
-          <a class="btn btn--ghost" href="https://lin.ee/8zc0VBd" data-cta="entry-via-line">LINEからENTRYに申し込む</a>
-        </div>
-        <div class="plan plan--reco">
-          <span class="plan-badge">おすすめ</span>
-          <p class="plan-name">PREMIUM PLAN</p>
-          <div class="plan-price"><b class="num">1,100</b><span>円 / 月（税込）</span></div>
-          <p class="plan-annual">年払いなら年11,000円（2か月分お得）</p>
-          <p class="plan-desc">枚数を気にせず、会計ソフトへの記帳や弥生会計向けCSV出力まで使いたい方に。</p>
-          <ul>
-            <li><i>✓</i><span>レシート画像・PDFの請求書のAI読み取り</span></li>
-            <li><i>✓</i><span>用途メモ・取引先の補足を読み取りに反映</span></li>
-            <li><i>✓</i><span>勘定科目・税区分を記帳前に修正</span></li>
-            <li><i>✓</i><span>承認フロー（承認後に自動で記帳）</span></li>
-            <li><i>✓</i><span>Money Forwardへの記帳</span></li>
-            <li><i>✓</i><span>freeeへの取引登録</span></li>
-            <li><i>✓</i><span>弥生会計向けCSV出力</span></li>
-            <li><i>✓</i><span>領収書画像の証憑添付</span></li>
-            <li><i>✓</i><span>外貨レシートの確認・画像品質のお知らせ</span></li>
-          </ul>
-          <a class="btn btn--primary" href="https://lin.ee/8zc0VBd" data-cta="premium-via-line">LINEからPREMIUMに申し込む</a>
-        </div>
-      </div>
-      <p class="foot-note"><b>お申し込みはLINEから行います。</b>友だち追加のあと、LINEで「申し込み」と送ると、お申し込みの画面が開きます。お使いのLINEとご契約を自動でつなぐため、この手順でお申し込みください。β期間中は、利用状況や改善の進み具合に応じて、提供内容・利用条件・料金プランを見直す場合があります。</p>
-    </div>
-  </section>
-  <section class="sec" id="anbun">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">05 / BUSINESS EXPENSES</p>
-        <h2><span class="ph">自宅の家賃や通信費も、</span><span class="ph">事業の割合だけ経費に。</span></h2>
-        <p class="prose">自宅兼事務所なら、家賃・電気代・通信費のうち事業で使っている分を経費にできます。とはいえ、毎月それを手で計算し、摘要に書き残すのは意外と手間がかかります。</p>
-      </div>
-      <div class="anbun-grid">
-        <div class="calc" aria-label="家事按分の計算例">
-          <p class="calc-label">計算のイメージ</p>
-          <div class="calc-row"><span>家賃（全額）</span><b class="num">100,000 円</b></div>
-          <div class="calc-row"><span>事業割合</span><b class="num">30 %</b></div>
-          <div class="calc-row calc-row--total"><span>経費に計上</span><b class="num">30,000 円</b></div>
-          <p class="calc-note">1円未満は切り捨て。全額と割合は摘要へ自動で記録するため、あとから根拠を確認できます。</p>
-        </div>
-        <div class="anbun-side">
-          <h3><span class="ph">割合を選ぶだけ。</span><span class="ph">2回目からはワンタップ。</span></h3>
-          <p>レシートを送ったあと「家事按分する」を押して割合を選ぶだけで、金額は自動で計算します。同じ支払先の2回目からは、前回の割合をそのまま使えます。</p>
-          <a class="more-link" href="help.html#anbun">操作の流れをヘルプで見る →</a>
-        </div>
-      </div>
-      <p class="foot-note">※ 事業割合は、実際の使用状況に基づいてお決めください。割合の妥当性についての税務判断は、税理士等の専門家にご相談ください。</p>
-    </div>
-  </section>
-
-  <section class="sec" id="features">
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">06 / FEATURES</p><h2>日々の経理に必要な機能を、<br>ひととおり。</h2></div>
-      <div>
-      <div class="feature-list">
-        <details class="feature-detail"><summary>領収書・レシート画像のAI読み取り</summary><p>日付・金額・支払先・取引先・摘要などを読み取り、確かめやすい形で表示します。</p></details>
-        <details class="feature-detail"><summary>PDFの請求書のAI読み取り</summary><p>メールで届いた請求書や、Webからダウンロードした請求書のPDFも、LINEにそのまま送るだけで読み取れます。日付・金額・取引先などをもとに、仕訳の候補を作ります。</p></details>
-        <details class="feature-detail"><summary>Money Forward・freee連携</summary><p>お使いの会計ソフトを選んでおけば、内容を確かめたあと、Money Forwardまたはfreeeへ記帳できます。</p></details>
-        <details class="feature-detail"><summary>弥生会計向けCSV出力</summary><p>当月または指定した月の確定済みの仕訳を、弥生会計の仕訳日記帳に取り込める形式のCSVで出力します。</p></details>
-        <details class="feature-detail"><summary>勘定科目・税区分を記帳前に修正</summary><p>AIの候補が違っていても、LINE上で勘定科目や税区分を直してから記帳できます。</p></details>
-        <details class="feature-detail"><summary>飲食費は、使い道を選ぶだけ</summary><p>飲食のレシートは、使い道（一人で飲食・お土産や差し入れ・社外の方を含む・社内のみ）をボタンで選ぶと、それに合った勘定科目の候補になります。コンビニやスーパーのレシートには人数を聞かず、社外の方との飲食を選んだときだけ、参加者を記録できます。</p></details>
-        <details class="feature-detail"><summary>家事按分（事業割合の設定）</summary><p>自宅の家賃や通信費など、事業と私用が混ざる支出は、事業割合を選ぶだけで按分できます。同じ支払先の2回目からは、前回の割合をワンタップで使えます。</p></details>
-        <details class="feature-detail"><summary>直した内容を、次回から反映</summary><p>支払先の名前や勘定科目を直すと、その内容を覚えます。同じお店のレシートは、次回から直した内容で表示します。支払方法も覚えるため、同じお店の2回目からは「記帳する」を押すだけで記帳できます（PREMIUM）。</p></details>
-      </div>
-      <details class="more"><summary>ほかの機能を見る（20件）</summary>
-      <div class="feature-list">
-        <details class="feature-detail"><summary>取引先の入力・補足</summary><p>AIが読み取りにくい取引先名は、解析結果の「支払先を変更」から入力・修正できます。</p></details>
-        <details class="feature-detail"><summary>店名の読み違いを、英字の表記で確認</summary><p>店名がカタカナと英字の両方で印字されたレシートは、2つを照らし合わせます。「ビエトロ」のような濁点・半濁点の読み違いは、英字の表記（PIETRO）に合わせて自動で直し、直したことをお知らせします。</p></details>
-        <details class="feature-detail"><summary>用途メモを読み取りに反映</summary><p>「メモ: A社との打ち合わせ」のように送っておくと、レシートや請求書だけではわからない用途を、勘定科目の判断に生かせます。</p></details>
-        <details class="feature-detail"><summary>承認フロー（PREMIUM・任意）</summary><p>借方・貸方・税区分・支払方法がそろった仕訳を、証憑画像とあわせて承認者へ1通で届けます。承認されると、会計ソフトへの記帳まで自動で行います。入力する人と確認する人を分けたいときに便利です。</p></details>
-        <details class="feature-detail"><summary>業種に合わせて、科目を判断（11業種）</summary><p>はじめに業種（飲食店・小売・ネットショップ・建設・工事・職人・美容・理容・サロン・IT・Web・デザイン・ライター・運送・配達・ドライバー・士業・コンサル・講師・医療・介護・農業・教室・スクール・その他）を選んでおくと、その業種でよくある科目の考え方を読み取りに生かします。たとえば、建設業のホームセンターの資材は仕入高、運送業のガソリンは車両費、ネットショップの梱包材・送料は荷造運賃にしやすくなります。業種と関係のない私用の買い物は、内容どおりに判断します。変えるときは、LINEで「業種」と送ってください。</p></details>
-        <details class="feature-detail"><summary>食材のレシートは、用途を聞いて仕入高に</summary><p>精肉店・青果店・業務スーパーなどで食材を買ったレシートは、外食の飲食費ではなく「お店の材料・仕入（仕入高）／社内の差し入れ／取引先への贈答／私用」から用途を選べます。一度「仕入」にしたお店は、次回から質問せずに仕入高にします。業種を「飲食店」に設定すると、はじめてのお店の食材も最初から仕入高にします（LINEで「業種」と送って変更できます）。</p></details>
-        <details class="feature-detail"><summary>何枚送っても、1枚ずつ確実に</summary><p>何枚かまとめて送ったときは、1枚目のカードだけを出し、記帳か「経費にしない」で片付けると、次のレシートを自動で出します。カードが入り混じらず、1枚ずつ確実に終わらせられます。後回しにしたいときは「次へ」と送ってください。</p></details>
-        <details class="feature-detail"><summary>8%と10%が混ざったレシートの内訳を検算</summary><p>食品とお酒・日用品などを一緒に買ったレシートは、税率ごとに分けて記帳します。読み取った内訳は、レシートに印字された消費税額と照らし合わせて確かめ、合わないときは自動で読み直します。</p></details>
-        <details class="feature-detail"><summary>ポイント払いは、実際に支払った金額で</summary><p>ポイントで一部を支払ったレシートは、ポイント分を差し引いた、実際に支払った金額で記帳します。</p></details>
-        <details class="feature-detail"><summary>従業員の有無に合わせた案内</summary><p>はじめに従業員の有無を選んでおくと、従業員がいない方には福利厚生費の選択肢を出しません。従業員が増えたときは、LINEで「従業員設定」と送れば変更できます。</p></details>
-        <details class="feature-detail"><summary>支払方法に応じた貸方科目の判定</summary><p>現金、事業用クレジットカード、個人カード・立替、事業用口座、電子マネー・QR決済などに対応しています。個人事業主か法人かを選ぶと、個人のカードで立て替えた分の科目もそれに合わせます。</p></details>
-        <details class="feature-detail"><summary>領収書画像の証憑添付</summary><p>Money Forwardでは仕訳への証憑添付、freeeではファイルボックスへの領収書アップロードに対応しています。</p></details>
-        <details class="feature-detail"><summary>会計ソフトごとの登録履歴</summary><p>Money Forward・freeeそれぞれの登録状況を確認でき、二重登録の防止にも役立ちます。</p></details>
-        <details class="feature-detail"><summary>未処理・月次の確認</summary><p>未処理・承認待ち・円換算待ちの候補や、月末の時点で残っている作業を、LINEで確認できます。</p></details>
-        <details class="feature-detail"><summary>1年分の経費を科目ごとに（年間集計）</summary><p>LINEで「年間集計」と送ると、1年分の経費を勘定科目ごとの合計で確認できます。確定申告や決算の前の見直しに便利です。法人は決算月を設定すると、決算期（例：4月〜翌3月）で集計します。期末には、期内に片付けておきたい未記帳のレシートをお知らせします。</p></details>
-        <details class="feature-detail"><summary>まとめて送って、まとめて記帳（PREMIUM）</summary><p>何枚かまとめて送ったレシートのうち、支払方法まで決まっていてすぐ記帳できるものは、「まとめて記帳」のボタンで Money Forward・freee へまとめて記帳できます。確認が必要なレシートは、1枚ずつのカードで確かめます。</p></details>
-        <details class="feature-detail"><summary>間違えた記帳は、LINEから取り消し（PREMIUM）</summary><p>LINEで「取り消し」と送ると、直前の記帳を会計ソフトから削除し、レシートを未処理に戻せます。直してから、もう一度記帳できます。</p></details>
-        <details class="feature-detail"><summary>外貨のレシートにも対応</summary><p>外貨のレシートと思われる場合は、日本円の換算額を入力していただいてから記帳します。</p></details>
-        <details class="feature-detail"><summary>撮り方のコツと画像品質のお知らせ</summary><p>LINEのメニューの「撮り方のコツ」で、きれいに読める撮り方（標準カメラで撮る・明るい場所で全体を写す）を確認できます。画像が小さく、証憑の保存に向かない可能性があるときはお知らせし、撮り直しをおすすめします。</p></details>
-        <details class="feature-detail"><summary>見たままの言葉で操作</summary><p>LINEの「使い方」では、ボタンの太字の言葉（例：「残りのレシートを見る」）を押すか送るだけで答えが返ります。返信の文面は、スマートフォンで読みやすい長さにそろえ、画面の狭い機種でも文の途中で変に切れないように整えています。</p></details>
-      </div>
-      </details>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="safety">
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">07 / YOUR CONTROL</p><h2>下書きはAIに。<br>最終確認は、ご自身で。</h2></div>
-      <div class="safe">
-        <div class="safe-item"><h3>反映する前に、内容を確認</h3><p>借方・貸方・支払方法・税区分・取引先を確かめてから、記帳やCSV出力へ進みます。</p></div>
-        <div class="safe-item"><h3>二重記帳を防止</h3><p>同じ領収書を誤って二度登録しないよう、確認をはさみます。記帳の途中で通信が途切れたときも、会計ソフトに記帳済みかを確かめてからお知らせするため、押し直しで二重になったり、記帳が抜けたりしにくくしています。</p></div>
-        <div class="safe-item"><h3>記帳に必要な項目だけを表示</h3><p>会計ソフトへの記帳に使う項目を中心に表示します。インボイス登録番号は画面に表示しません。</p></div>
-        <div class="safe-item"><h3>証憑は非公開で保管</h3><p>お預かりした領収書・請求書は外部に公開されない場所に保管し、閲覧は有効期限つきのURLからに限っています。</p></div>
+  <!-- お悩み・選ばれる理由 -->
+  <section id="why" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bg-offwhite border border-lineborder rounded-2xl p-6 sm:p-8 mb-16">
+        <h2 class="text-center text-lg sm:text-xl font-bold text-ink mb-6"><span class="ph">月末のレシート整理に、</span><span class="ph">追われていませんか？</span></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
+          <p class="bg-white border border-lineborder rounded-xl p-4 flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-cream text-forest font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5" aria-hidden="true">!</span><span class="leading-snug">紙の領収書に加えて、メールで届くPDFの請求書まで、つい後回しにしてしまう。</span></p>
+          <p class="bg-white border border-lineborder rounded-xl p-4 flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-cream text-forest font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5" aria-hidden="true">!</span><span class="leading-snug">日付や金額、勘定科目、税区分を一件ずつ確かめるのが負担になっている。</span></p>
+          <p class="bg-white border border-lineborder rounded-xl p-4 flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-cream text-forest font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5" aria-hidden="true">!</span><span class="leading-snug">会計ソフトに向かって入力する時間を、もっと減らしたい。</span></p>
+          <p class="bg-white border border-lineborder rounded-xl p-4 flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-cream text-forest font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5" aria-hidden="true">!</span><span class="leading-snug">1枚ごとに料金がかかるサービスでは、枚数の多い月の費用が読めない。</span></p>
+        </div>
+        <p class="text-center font-bold text-forest mt-6"><span class="ph">その手間を、</span><span class="ph">LINEとAIで減らします。</span></p>
       </div>
-    </div>
-  </section>
 
-  <section class="beta-section sec">
-    <div class="wrap">
-      <div class="beta-one">
+      <div class="max-w-2xl mx-auto text-center mb-12">
+        <p class="text-xs font-bold tracking-widest text-forest-mid uppercase">01 / WHY TORUDAKE</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2"><span class="ph">無理なく続けられる、</span><span class="ph">3つの理由。</span></h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white border border-lineborder rounded-2xl p-7 shadow-card">
+          <p class="text-xs font-bold text-forest bg-mint-soft border border-mint-border w-fit px-2.5 py-1 rounded mb-4">REASON 01</p>
+          <h3 class="text-lg font-bold text-ink mb-3">月額定額のわかりやすい料金</h3>
+          <p class="text-sm text-muted leading-relaxed">PREMIUMは月額1,100円（税込）。枚数に応じた追加料金がないため、レシートの多い月も気にせず送れます。</p>
+        </div>
+        <div class="bg-white border border-lineborder rounded-2xl p-7 shadow-card">
+          <p class="text-xs font-bold text-forest bg-mint-soft border border-mint-border w-fit px-2.5 py-1 rounded mb-4">REASON 02</p>
+          <h3 class="text-lg font-bold text-ink mb-3">アプリのインストールは不要</h3>
+          <p class="text-sm text-muted leading-relaxed">新しいアプリや面倒な初期設定はいりません。LINEで友だち追加をすれば、数分で使い始められます。</p>
+        </div>
+        <div class="bg-white border border-lineborder rounded-2xl p-7 shadow-card">
+          <p class="text-xs font-bold text-forest bg-mint-soft border border-mint-border w-fit px-2.5 py-1 rounded mb-4">REASON 03</p>
+          <h3 class="text-lg font-bold text-ink mb-3">記帳の前に、必ずご自身で確認</h3>
+          <p class="text-sm text-muted leading-relaxed">AIが勝手に記帳することはありません。勘定科目・税区分・支払方法・取引先を確かめ、必要に応じて直してから会計ソフトへ反映します。同じ領収書の二重登録も防ぎます。</p>
+        </div>
+      </div>
+
+      <div class="mt-8 bg-mint-soft/60 border border-mint-border rounded-2xl p-5 sm:p-6 flex items-start gap-3.5">
+        <span class="w-10 h-10 rounded-xl bg-white border border-mint-border flex items-center justify-center text-forest flex-shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </span>
         <div>
-          <p class="eyebrow">β版ユーザー募集中</p>
-          <h2 style="font-size:clamp(20px,2.4vw,26px); margin-block:12px 16px"><span class="ph">いま、少人数の方に</span><span class="ph">β版をご提供しています</span></h2>
-          <p class="prose" style="color:var(--ink-2); font-size:15px">領収書の入力や請求書の整理、会計ソフトへの記帳の手間を少しでも減らしたい個人事業主・小規模法人の方に向けて、β版をご提供しています。実際のレシートや請求書を使いながら、使い勝手や記帳の成功率、CSV出力、証憑の扱いを一つずつ確かめています。</p>
-          <p class="foot-note">β期間中は、機能・表示・料金プランを見直す場合があります。いただいたご感想をもとに、改善を続けています。</p>
-          <a class="btn btn--primary" href="https://lin.ee/8zc0VBd" data-cta="line-add" style="margin-top:8px">LINEでβ版を試してみる</a>
+          <p class="text-xs font-bold text-forest bg-white px-2 py-0.5 rounded border border-mint-border w-fit mb-1.5">PDFの請求書にも対応</p>
+          <h3 class="text-base font-bold text-ink"><span class="ph">メールで届いた請求書も、</span><span class="ph">PDFのまま送るだけ。</span></h3>
+          <p class="text-sm text-muted mt-1 leading-relaxed">メールに添付された請求書や、Webからダウンロードした請求書のPDFを、印刷せずそのままLINEに送れます。紙のレシートは写真で、読みにくい取引先名はLINEで補足できます。</p>
         </div>
       </div>
     </div>
   </section>
 
-
-
-  <section class="notice-section sec">
-    <div class="wrap">
-      <div class="notice">
-        <h3>対応範囲・ご利用前の注意事項</h3>
-        <p>撮るだけ経理は、レシート画像・PDF請求書のAI読み取り、仕訳候補作成、取引先入力、Money Forward・freeeへの記帳、弥生会計CSV出力、領収書画像の証憑対応をサポートするサービスです。</p>
-        <p>AIの読み取り結果は、画像の状態や記載内容によって誤読・誤判定が発生する場合があります。</p>
-        <p>本サービスは、税務申告、税務代理、税務相談、会計監査、法的助言を提供するものではありません。</p>
-        <p>税務判断が必要な場合は、税理士等の専門家にご相談ください。</p>
+  <!-- 使い方 -->
+  <section id="steps" class="py-16 sm:py-24 bg-offwhite border-y border-lineborder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto text-center mb-12 sm:mb-14">
+        <p class="text-xs font-bold tracking-widest text-forest-mid uppercase">02 / HOW IT WORKS</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2"><span class="ph">送る。確認する。</span><span class="ph">いつもの会計ソフトへ。</span></h2>
+        <p class="text-sm sm:text-base text-muted mt-3">LINEのトークで完結するので、移動中やスキマ時間にも進められます。</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white border border-lineborder rounded-2xl p-6 shadow-card">
+          <p class="inline-block text-xs font-bold text-forest bg-mint-soft px-2.5 py-1 rounded-full mb-4">STEP 01</p>
+          <h3 class="text-base font-bold text-ink mb-2">必要に応じて、用途を伝える</h3>
+          <p class="text-sm text-muted leading-relaxed">「メモ: A社との打ち合わせ」のように先に送っておくと、次のレシートの読み取りに反映されます（省略できます）。</p>
+        </div>
+        <div class="bg-white border border-lineborder rounded-2xl p-6 shadow-card">
+          <p class="inline-block text-xs font-bold text-forest bg-mint-soft px-2.5 py-1 rounded-full mb-4">STEP 02</p>
+          <h3 class="text-base font-bold text-ink mb-2">レシートや請求書をLINEで送る</h3>
+          <p class="text-sm text-muted leading-relaxed">レシートはスマートフォンの標準カメラで撮り、LINEのメニューの「写真を送る」から送ります。何枚かまとめて選べます。PDFの請求書もそのまま送れます。</p>
+        </div>
+        <div class="bg-white border border-lineborder rounded-2xl p-6 shadow-card">
+          <p class="inline-block text-xs font-bold text-forest bg-mint-soft px-2.5 py-1 rounded-full mb-4">STEP 03</p>
+          <h3 class="text-base font-bold text-ink mb-2">AIが読み取り、仕訳の候補を作成</h3>
+          <p class="text-sm text-muted leading-relaxed">日付・金額・支払先・取引先・摘要・勘定科目・税区分を読み取ります。違っていれば、ボタンで直せます。</p>
+        </div>
+        <div class="bg-white border border-lineborder rounded-2xl p-6 shadow-card">
+          <p class="inline-block text-xs font-bold text-forest bg-mint-soft px-2.5 py-1 rounded-full mb-4">STEP 04</p>
+          <h3 class="text-base font-bold text-ink mb-2">会計ソフトへ反映</h3>
+          <p class="text-sm text-muted leading-relaxed">Money Forward・freeeへそのまま記帳するか、月末に弥生会計向けのCSVを出力します（PREMIUM）。</p>
+        </div>
+      </div>
+      <div class="mt-8 bg-white border border-lineborder rounded-2xl p-6 sm:p-7 shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+        <div>
+          <p class="text-xs font-bold text-forest bg-cream px-2.5 py-1 rounded w-fit">弥生会計をお使いの方へ</p>
+          <h3 class="text-base sm:text-lg font-bold text-ink mt-2"><span class="ph">弥生会計へは、</span><span class="ph">月末に「CSV出力」と送るだけ。</span></h3>
+          <p class="text-sm text-muted mt-1 leading-relaxed">弥生会計の仕訳日記帳にそのまま取り込める、25列・ヘッダーなし形式のCSVを出力します。API連携の設定は必要ありません。</p>
+        </div>
+        <div class="flex-shrink-0 bg-offwhite border border-lineborder rounded-xl px-4 py-3 text-xs font-mono text-forest">
+          <div>LINEで送る：「CSV出力」</div>
+          <div class="text-muted mt-1">→ 弥生会計に取り込めるCSV</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="news">
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">NEWS</p><h2>お知らせ</h2></div>
-      <div>
-      <ul class="news">
-        <li><time class="num">2026.11.14</time><span>LINEのメニューを「写真を送る」中心にし、「撮り方のコツ」を加えました。店名がカタカナと英字で併記されたレシートの読み違いを、自動で確かめるようにしました。LINEの返信を、スマートフォンで読みやすい長さに見直しました。</span></li>
-        <li><time class="num">2026.11.10</time><span>会計ソフトの応答に時間がかかるときも、「記帳する」がすぐに反応し、結果をあとからお知らせするようにしました。</span></li>
-        <li><time class="num">2026.11.09</time><span>8%と10%が混ざったレシートの内訳の読み取りを改善しました。コンビニ・スーパーのレシートでは、人数の確認を省きました。</span></li>
-      </ul>
-      <details class="more"><summary>過去のお知らせ（5件）</summary>
-      <ul class="news">
-        <li><time class="num">2026.11.08</time><span>飲食費・お酒・手土産の科目を、使い道に合わせて選べるようにしました。従業員の有無の設定にも対応しました。</span></li>
-        <li><time class="num">2026.11.05</time><span>ポイントで一部を支払ったレシートを、実際に支払った金額で記帳するようにしました。</span></li>
-        <li><time class="num">2026.07.09</time><span>PDF請求書のAI読み取りと、取引先情報の会計ソフト転記に対応しました。</span></li>
-        <li><time class="num">2026.07.05</time><span>弥生会計向けCSV出力（仕訳日記帳インポート形式）に対応しました。</span></li>
-        <li><time class="num">2026.05.31</time><span>「撮るだけ経理」β版ユーザーの募集を開始しました。</span></li>
-      </ul>
+  <!-- 比較 -->
+  <section id="comparison" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto text-center mb-12">
+        <p class="text-xs font-bold tracking-widest text-forest-mid uppercase">03 / COMPARISON</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2">ほかの方法と比べると</h2>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+        <div class="bg-offwhite border border-lineborder rounded-2xl p-4 sm:p-5 text-center"><div class="text-[11px] sm:text-xs font-semibold text-muted">1日あたり</div><div class="text-2xl sm:text-3xl font-bold text-forest mt-1">約36円</div></div>
+        <div class="bg-offwhite border border-lineborder rounded-2xl p-4 sm:p-5 text-center"><div class="text-[11px] sm:text-xs font-semibold text-muted">年間（12か月）</div><div class="text-2xl sm:text-3xl font-bold text-forest mt-1">13,200円</div></div>
+        <div class="bg-mint-soft/70 border border-mint-border rounded-2xl p-4 sm:p-5 text-center"><div class="text-[11px] sm:text-xs font-semibold text-forest">記帳代行の相場との<span class="ph">月額差</span></div><div class="text-base sm:text-2xl font-bold text-forest mt-1">3,900〜7,400円</div></div>
+        <div class="bg-mint-soft/70 border border-mint-border rounded-2xl p-4 sm:p-5 text-center"><div class="text-[11px] sm:text-xs font-semibold text-forest">同じく年間の差</div><div class="text-base sm:text-2xl font-bold text-forest mt-1">4.7〜8.9万円</div></div>
+      </div>
+      <p class="text-xs text-muted text-center -mt-4 mb-8">PREMIUM（月額1,100円・税込）を、ほかの単位で見た場合</p>
+      <div class="bg-white border border-lineborder rounded-2xl overflow-hidden shadow-card">
+        <table class="rtable w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-offwhite border-b border-lineborder text-xs text-muted">
+              <th scope="col" class="py-4 px-5 font-semibold w-1/4">方法</th>
+              <th scope="col" class="py-4 px-4 font-semibold w-1/4">月あたりの費用</th>
+              <th scope="col" class="py-4 px-4 font-semibold">特徴・注意点</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-lineborder">
+            <tr>
+              <td class="py-4 px-5 font-bold text-ink">自分で手入力</td>
+              <td data-label="月あたりの費用" class="py-4 px-4 text-ink">0円<span class="block text-xs text-muted">ただし時間がかかる</span></td>
+              <td data-label="特徴・注意点" class="py-4 px-4 text-muted">入力・確認・整理をすべて自分で行う。枚数が増えた月は、作業時間も増える。</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-ink">記帳代行に依頼</td>
+              <td data-label="月あたりの費用" class="py-4 px-4 text-ink">月5,000〜8,500円程度<span class="block text-xs text-muted">個人事業主の相場。1仕訳50〜100円の従量制も</span></td>
+              <td data-label="特徴・注意点" class="py-4 px-4 text-muted">作業そのものを任せられる。仕訳数に応じて費用が増える。</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-bold text-ink">従量課金型の読み取りサービス</td>
+              <td data-label="月あたりの費用" class="py-4 px-4 text-ink">月額11,000円＋1件22円 など<span class="block text-xs text-muted">この体系なら月30件で約11,660円</span></td>
+              <td data-label="特徴・注意点" class="py-4 px-4 text-muted">1件ごとに加算される。PDF請求書・弥生会計への対応はサービスによる。</td>
+            </tr>
+            <tr class="bg-mint-soft/45">
+              <td class="py-5 px-5"><span class="inline-block text-[10px] font-bold bg-forest text-white px-2 py-0.5 rounded mb-1">おすすめ</span><span class="block font-bold text-forest text-base">撮るだけ経理 PREMIUM</span></td>
+              <td data-label="月あたりの費用" class="py-5 px-4"><b class="block font-bold text-forest text-base">何枚でも1,100円（税込）</b><span class="block text-xs text-forest-mid mt-0.5">年払いなら年11,000円</span></td>
+              <td data-label="特徴・注意点" class="py-5 px-4 text-ink font-medium leading-relaxed">枚数による追加料金なし。PDF請求書もそのまま送れる。Money Forward・freeeへの記帳、弥生会計CSV出力に対応。記帳前の確認はご自身で行う。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="more mt-5">
+        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">比較の根拠と注意</summary>
+        <div class="mt-4 text-xs text-muted leading-relaxed space-y-2">
+          <p>個人事業主が記帳代行に依頼した場合、月額5,000〜8,500円程度が相場とされています（1仕訳あたり50〜100円の従量制もあり、月30仕訳なら1,500〜3,000円）。撮るだけ経理は何枚送っても月1,100円で、枚数による追加料金はありません。ただし、記帳代行は作業そのものを任せられるのに対し、撮るだけ経理では記帳前の確認をご自身で行う必要があります。どこまで手間を任せたいかに合わせてお選びください。</p>
+          <p>※ 記帳代行の料金相場は、弥生株式会社「<a class="underline" href="https://www.yayoi-kk.co.jp/zeirishi/oyakudachi/market_price/" target="_blank" rel="noopener">記帳代行の料金相場は？</a>」（2026年8月時点）を参照した一般的な目安です。実際の費用は仕訳数・業務範囲・依頼先によって大きく異なります。税理士事務所へ依頼する場合は月30,000円程度からが目安とされています。</p>
+          <p>※「従量課金型の読み取りサービス」の金額は、証憑のデータ化を代行する既存サービスで公開されている料金体系の一例です（月額基本料11,000円＋データ化1件22円、税込。2026年8月時点）。会計事務所向けなど対象や提供範囲が異なる場合があり、料金体系はサービスにより大きく異なります。正確な内容は各社の公式情報をご確認ください。また、会計ソフトに付属するレシート読み取りは、プランによって月15〜30件などの上限が設けられている場合があります。</p>
+          <p>※ 撮るだけ経理は記帳作業を支援するサービスであり、税務申告・税務代理・税務相談は行いません。記帳内容の確認はご自身で行っていただく必要があります。</p>
+        </div>
       </details>
+    </div>
+  </section>
+
+  <!-- 料金 -->
+  <section id="pricing" class="py-16 sm:py-24 bg-offwhite border-y border-lineborder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
+        <p class="text-xs font-bold tracking-widest text-forest-mid uppercase">04 / PLANS</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2"><span class="ph">まずは無料で。</span><span class="ph">必要に応じて選べる、</span><span class="ph">3つのプラン。</span></h2>
+        <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">月20回までは無料でお試しいただけます。ENTRYはAIによる読み取りと仕訳候補の確認、PREMIUMはMoney Forward・freeeへの記帳や弥生会計向けCSV出力までご利用いただけます。どのプランも、枚数に応じた追加料金はかかりません。</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <div class="bg-white border border-lineborder rounded-2xl p-7 shadow-card flex flex-col justify-between">
+          <div>
+            <h3 class="text-xs font-bold tracking-wider text-muted uppercase">FREE PLAN</h3>
+            <div class="mt-4 pb-5 border-b border-lineborder flex items-baseline gap-1"><span class="text-4xl font-bold text-ink tracking-tight">0円</span><span class="text-sm text-muted">/ 月</span></div>
+            <p class="text-xs text-muted mt-4 leading-relaxed">友だち追加だけで、すぐにお試しいただけます。クレジットカードの登録は不要です。</p>
+            <ul class="mt-5 space-y-2.5 text-sm">
+              <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>月20回までのAI読み取り（レシート画像・PDFの請求書）</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>仕訳候補の作成</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>用途メモ・取引先の補足を読み取りに反映</span></li>
+              <li class="flex items-start gap-2.5 text-muted"><span class="font-bold" aria-hidden="true">—</span><span>会計ソフトへの記帳・CSV出力は対象外</span></li>
+              <li class="flex items-start gap-2.5 text-muted"><span class="font-bold" aria-hidden="true">—</span><span>証憑の添付は対象外</span></li>
+            </ul>
+          </div>
+          <a href="https://lin.ee/8zc0VBd" data-cta="line-add" class="mt-8 block w-full text-center bg-offwhite hover:bg-mint-soft text-forest border border-lineborder font-semibold text-sm py-3 rounded-lg">友だち追加して無料で始める</a>
+        </div>
+        <div class="bg-white border border-lineborder rounded-2xl p-7 shadow-card flex flex-col justify-between">
+          <div>
+            <h3 class="text-xs font-bold tracking-wider text-muted uppercase">ENTRY PLAN</h3>
+            <div class="mt-4 flex items-baseline gap-1"><span class="text-4xl font-bold text-ink tracking-tight">550円</span><span class="text-sm text-muted">/ 月（税込）</span></div>
+            <p class="pb-5 border-b border-lineborder text-xs font-semibold text-forest mt-1">年払いなら年5,500円（2か月分お得）</p>
+            <p class="text-xs text-muted mt-4 leading-relaxed">AIによる読み取りと仕訳候補の確認を、手軽に使いたい方に。会計ソフトとの連携は含まれません。</p>
+            <ul class="mt-5 space-y-2.5 text-sm">
+              <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>レシート画像・PDFの請求書のAI読み取り</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>仕訳候補の作成</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>用途メモ・取引先の補足を読み取りに反映</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>家事按分（事業割合の設定）</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>勘定科目・税区分の確認</span></li>
+              <li class="flex items-start gap-2.5 text-muted"><span class="font-bold" aria-hidden="true">—</span><span>会計ソフトへの記帳・CSV出力は対象外</span></li>
+              <li class="flex items-start gap-2.5 text-muted"><span class="font-bold" aria-hidden="true">—</span><span>証憑の添付は対象外</span></li>
+            </ul>
+          </div>
+          <a href="https://lin.ee/8zc0VBd" data-cta="entry-via-line" class="mt-8 block w-full text-center bg-white hover:bg-offwhite text-forest border border-forest font-semibold text-sm py-3 rounded-lg">LINEからENTRYに申し込む</a>
+        </div>
+        <div class="bg-white border-2 border-forest rounded-2xl p-7 shadow-soft flex flex-col justify-between relative">
+          <span class="absolute -top-3.5 right-6 bg-forest text-white text-xs font-semibold px-3.5 py-1 rounded-full">おすすめ</span>
+          <div>
+            <h3 class="text-xs font-bold tracking-wider text-forest-mid uppercase">PREMIUM PLAN</h3>
+            <div class="mt-4 flex items-baseline gap-1"><span class="text-4xl font-bold text-forest tracking-tight">1,100円</span><span class="text-sm text-muted">/ 月（税込）</span></div>
+            <p class="pb-5 border-b border-lineborder text-xs font-semibold text-forest mt-1">年払いなら年11,000円（2か月分お得）</p>
+            <p class="text-xs text-muted mt-4 leading-relaxed">枚数を気にせず、会計ソフトへの記帳や弥生会計向けCSV出力まで使いたい方に。</p>
+            <ul class="mt-5 space-y-2.5 text-sm">
+              <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>レシート画像・PDFの請求書のAI読み取り</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>用途メモ・取引先の補足を読み取りに反映</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>勘定科目・税区分を記帳前に修正</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>承認フロー（承認後に自動で記帳）</span></li>
+              <li class="flex items-start gap-2.5 font-medium"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>Money Forwardへの記帳</span></li>
+              <li class="flex items-start gap-2.5 font-medium"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>freeeへの取引登録</span></li>
+              <li class="flex items-start gap-2.5 font-medium"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>弥生会計向けCSV出力</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>領収書画像の証憑添付</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>外貨レシートの確認・画像品質のお知らせ</span></li>
+            </ul>
+          </div>
+          <a href="https://lin.ee/8zc0VBd" data-cta="premium-via-line" class="mt-8 block w-full text-center bg-forest hover:bg-forest-hover text-white font-semibold text-sm py-3 rounded-lg shadow-sm">LINEからPREMIUMに申し込む</a>
+        </div>
+      </div>
+      <p class="text-xs text-muted text-center mt-8 leading-relaxed max-w-3xl mx-auto"><b class="text-ink">お申し込みはLINEから行います。</b>友だち追加のあと、LINEで「申し込み」と送ると、お申し込みの画面が開きます。お使いのLINEとご契約を自動でつなぐため、この手順でお申し込みください。β期間中は、利用状況や改善の進み具合に応じて、提供内容・利用条件・料金プランを見直す場合があります。</p>
+    </div>
+  </section>
+
+  <!-- 家事按分 -->
+  <section id="expenses" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6">
+          <p class="text-xs font-bold tracking-widest text-forest-mid uppercase">05 / BUSINESS EXPENSES</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2 mb-4"><span class="ph">自宅の家賃や通信費も、</span><span class="ph">事業の割合だけ経費に。</span></h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed mb-7">自宅兼事務所なら、家賃・電気代・通信費のうち事業で使っている分を経費にできます。とはいえ、毎月それを手で計算し、摘要に書き残すのは意外と手間がかかります。</p>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3.5"><span class="w-7 h-7 rounded-lg bg-mint-soft text-forest font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span><div><h3 class="text-sm font-bold text-ink">割合を選ぶだけ</h3><p class="text-sm text-muted mt-0.5">レシートを送ったあと「家事按分する」を押して割合を選ぶと、金額は自動で計算します。</p></div></div>
+            <div class="flex items-start gap-3.5"><span class="w-7 h-7 rounded-lg bg-mint-soft text-forest font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span><div><h3 class="text-sm font-bold text-ink">2回目からはワンタップ</h3><p class="text-sm text-muted mt-0.5">同じ支払先の2回目からは、前回の割合をそのまま使えます。</p></div></div>
+            <div class="flex items-start gap-3.5"><span class="w-7 h-7 rounded-lg bg-mint-soft text-forest font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span><div><h3 class="text-sm font-bold text-ink">根拠が残り、あとから直せる</h3><p class="text-sm text-muted mt-0.5">全額と割合を摘要へ自動で記録します。割合の変更や按分の取りやめも、全額から計算し直します。</p></div></div>
+          </div>
+          <a class="inline-block mt-5 text-sm font-bold text-forest" href="help.html#anbun">操作の流れをヘルプで見る →</a>
+          <p class="text-[11px] text-muted mt-4 leading-relaxed">※ 事業割合は、実際の使用状況に基づいてお決めください。割合の妥当性についての税務判断は、税理士等の専門家にご相談ください。</p>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="bg-offwhite border border-lineborder rounded-2xl p-5 sm:p-8 shadow-card">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <div>
+                <p class="text-[11px] font-bold text-forest bg-mint-soft px-2.5 py-1 rounded w-fit">計算のイメージ（動かせます）</p>
+                <h3 class="text-base font-bold text-ink mt-2">家賃（全額）100,000円の場合</h3>
+              </div>
+              <svg class="w-16 h-16 flex-shrink-0" viewBox="0 0 72 72" fill="none" role="img" aria-label="チェックマークを持つ笑顔のレシートのキャラクター">
+                <circle cx="36" cy="36" r="32" fill="#E6F4EC"/>
+                <path d="M19 16L22.5 19L26 16L29.5 19L33 16L36.5 19L40 16L43.5 19L47 16V53L43.5 50L40 53L36.5 50L33 53L29.5 50L26 53L22.5 50L19 53V16Z" fill="#FFFFFF" stroke="#14452F" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="28.5" cy="29.5" r="1.8" fill="#14452F"/><circle cx="37.5" cy="29.5" r="1.8" fill="#14452F"/>
+                <ellipse cx="25.2" cy="32.3" rx="2.4" ry="1.4" fill="#F6B08E"/><ellipse cx="40.8" cy="32.3" rx="2.4" ry="1.4" fill="#F6B08E"/>
+                <path d="M30.6 32C31.8 33.8 34.2 33.8 35.4 32" stroke="#14452F" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="25" y1="39.5" x2="38" y2="39.5" stroke="#8CD3AE" stroke-width="2" stroke-linecap="round"/>
+                <line x1="25" y1="44.5" x2="34" y2="44.5" stroke="#8CD3AE" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="51" cy="46" r="11" fill="#14452F" stroke="#FFFFFF" stroke-width="2"/>
+                <path d="M46.5 46.2L49.7 49.4L55.8 43.2" stroke="#8CD3AE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="bg-white border border-lineborder rounded-xl p-5 space-y-4">
+              <div>
+                <div class="flex items-center justify-between text-sm mb-2"><label for="ratio-slider" class="font-semibold text-muted">事業割合</label><span id="ratio-display" class="text-lg font-bold text-forest">30%</span></div>
+                <input id="ratio-slider" type="range" min="10" max="90" step="5" value="30" class="brand-slider w-full cursor-pointer" />
+                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                  <button type="button" data-ratio="20" class="ratio-preset text-xs font-semibold px-2.5 py-1 rounded border border-lineborder bg-offwhite text-ink">20%</button>
+                  <button type="button" data-ratio="30" class="ratio-preset text-xs font-semibold px-2.5 py-1 rounded border border-forest bg-mint-soft text-forest">30%</button>
+                  <button type="button" data-ratio="50" class="ratio-preset text-xs font-semibold px-2.5 py-1 rounded border border-lineborder bg-offwhite text-ink">50%</button>
+                  <button type="button" data-ratio="70" class="ratio-preset text-xs font-semibold px-2.5 py-1 rounded border border-lineborder bg-offwhite text-ink">70%</button>
+                </div>
+              </div>
+              <div class="border-t border-lineborder pt-4 flex items-center justify-between gap-3">
+                <div><div class="text-xs text-muted">経費に計上</div><div class="text-[11px] text-muted mt-0.5">（1円未満は切り捨て）</div></div>
+                <div id="expense-amount" class="text-2xl sm:text-3xl font-bold text-forest tracking-tight">30,000円</div>
+              </div>
+              <div class="bg-warmwhite border border-lineborder rounded-lg px-3.5 py-2.5 text-xs text-muted">
+                <span class="font-semibold text-ink">摘要に残る記録：</span><span id="expense-memo">家事按分30%（全額100,000円）</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- できること -->
+  <section id="features" class="py-16 sm:py-24 bg-offwhite border-y border-lineborder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto text-center mb-12">
+        <p class="text-xs font-bold tracking-widest text-forest-mid uppercase">06 / FEATURES</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2"><span class="ph">日々の経理に必要な機能を、</span><span class="ph">ひととおり。</span></h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-lineborder rounded-2xl p-5 shadow-card"><h3 class="text-sm font-bold text-ink mb-1.5">領収書・レシート画像のAI読み取り</h3><p class="text-sm text-muted leading-relaxed">日付・金額・支払先・取引先・摘要などを読み取り、確かめやすい形で表示します。</p></div>
+        <div class="bg-white border border-lineborder rounded-2xl p-5 shadow-card"><h3 class="text-sm font-bold text-ink mb-1.5">PDFの請求書のAI読み取り</h3><p class="text-sm text-muted leading-relaxed">メールで届いた請求書や、Webからダウンロードした請求書のPDFも、そのまま送るだけで読み取れます。</p></div>
+        <div class="bg-white border border-lineborder rounded-2xl p-5 shadow-card"><h3 class="text-sm font-bold text-ink mb-1.5">Money Forward・freee連携</h3><p class="text-sm text-muted leading-relaxed">内容を確かめたあと、Money Forwardまたはfreeeへ記帳できます（PREMIUM）。</p></div>
+        <div class="bg-white border border-lineborder rounded-2xl p-5 shadow-card"><h3 class="text-sm font-bold text-ink mb-1.5">弥生会計向けCSV出力</h3><p class="text-sm text-muted leading-relaxed">当月または指定した月の確定済みの仕訳を、弥生会計の仕訳日記帳に取り込める形式で出力します（PREMIUM）。</p></div>
+        <div class="bg-white border border-lineborder rounded-2xl p-5 shadow-card"><h3 class="text-sm font-bold text-ink mb-1.5">業種に合わせて、科目を判断</h3><p class="text-sm text-muted leading-relaxed">11業種から選んでおくと、その業種でよくある科目の考え方を読み取りに生かします。LINEで「業種」と送って変えられます。</p></div>
+        <div class="bg-white border border-lineborder rounded-2xl p-5 shadow-card"><h3 class="text-sm font-bold text-ink mb-1.5">飲食費は、使い道を選ぶだけ</h3><p class="text-sm text-muted leading-relaxed">使い道（一人で飲食・お土産や差し入れ・社外を含む・社内のみ）をボタンで選ぶと、それに合った科目の候補になります。</p></div>
+        <div class="bg-white border border-lineborder rounded-2xl p-5 shadow-card"><h3 class="text-sm font-bold text-ink mb-1.5">何枚送っても、1枚ずつ確実に</h3><p class="text-sm text-muted leading-relaxed">まとめて送ったときは1枚ずつカードを出し、片付けると次のレシートを自動で出します。</p></div>
+        <div class="bg-white border border-lineborder rounded-2xl p-5 shadow-card"><h3 class="text-sm font-bold text-ink mb-1.5">直した内容を、次回から反映</h3><p class="text-sm text-muted leading-relaxed">支払先の名前や勘定科目、支払方法を覚え、同じお店は次回から直した内容で表示します。</p></div>
+      </div>
+      <details class="more mt-6">
+        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">ほかの機能を見る（20件）</summary>
+        <dl class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+          <div><dt class="font-bold text-ink">取引先の入力・補足</dt><dd class="text-muted leading-relaxed mt-0.5">AIが読み取りにくい取引先名は、解析結果の「支払先を変更」から入力・修正できます。</dd></div>
+          <div><dt class="font-bold text-ink">店名の読み違いを、英字の表記で確認</dt><dd class="text-muted leading-relaxed mt-0.5">店名がカタカナと英字の両方で印字されたレシートは、2つを照らし合わせます。「ビエトロ」のような濁点・半濁点の読み違いは、英字の表記（PIETRO）に合わせて自動で直し、直したことをお知らせします。</dd></div>
+          <div><dt class="font-bold text-ink">用途メモを読み取りに反映</dt><dd class="text-muted leading-relaxed mt-0.5">「メモ: A社との打ち合わせ」のように送っておくと、レシートや請求書だけではわからない用途を、勘定科目の判断に生かせます。</dd></div>
+          <div><dt class="font-bold text-ink">承認フロー（PREMIUM・任意）</dt><dd class="text-muted leading-relaxed mt-0.5">借方・貸方・税区分・支払方法がそろった仕訳を、証憑画像とあわせて承認者へ1通で届けます。承認されると、会計ソフトへの記帳まで自動で行います。入力する人と確認する人を分けたいときに便利です。</dd></div>
+          <div><dt class="font-bold text-ink">選べる業種（11業種）</dt><dd class="text-muted leading-relaxed mt-0.5">飲食店・小売・ネットショップ・建設・工事・職人・美容・理容・サロン・IT・Web・デザイン・ライター・運送・配達・ドライバー・士業・コンサル・講師・医療・介護・農業・教室・スクール・その他。たとえば、建設業のホームセンターの資材は仕入高、運送業のガソリンは車両費、ネットショップの梱包材・送料は荷造運賃にしやすくなります。業種と関係のない私用の買い物は、内容どおりに判断します。</dd></div>
+          <div><dt class="font-bold text-ink">食材のレシートは、用途を聞いて仕入高に</dt><dd class="text-muted leading-relaxed mt-0.5">精肉店・青果店・業務スーパーなどで食材を買ったレシートは、外食の飲食費ではなく「お店の材料・仕入（仕入高）／社内の差し入れ／取引先への贈答／私用」から用途を選べます。一度「仕入」にしたお店は、次回から質問せずに仕入高にします。業種を「飲食店」に設定すると、はじめてのお店の食材も最初から仕入高にします。</dd></div>
+          <div><dt class="font-bold text-ink">1枚ずつの表示と「次へ」</dt><dd class="text-muted leading-relaxed mt-0.5">何枚かまとめて送ったときは、1枚目のカードだけを出し、記帳か「経費にしない」で片付けると、次のレシートを自動で出します。カードが入り混じらず、1枚ずつ確実に終わらせられます。後回しにしたいときは「次へ」と送ってください。</dd></div>
+          <div><dt class="font-bold text-ink">8%と10%が混ざったレシートの内訳を検算</dt><dd class="text-muted leading-relaxed mt-0.5">食品とお酒・日用品などを一緒に買ったレシートは、税率ごとに分けて記帳します。読み取った内訳は、レシートに印字された消費税額と照らし合わせて確かめ、合わないときは自動で読み直します。</dd></div>
+          <div><dt class="font-bold text-ink">ポイント払いは、実際に支払った金額で</dt><dd class="text-muted leading-relaxed mt-0.5">ポイントで一部を支払ったレシートは、ポイント分を差し引いた、実際に支払った金額で記帳します。</dd></div>
+          <div><dt class="font-bold text-ink">従業員の有無に合わせた案内</dt><dd class="text-muted leading-relaxed mt-0.5">はじめに従業員の有無を選んでおくと、従業員がいない方には福利厚生費の選択肢を出しません。従業員が増えたときは、LINEで「従業員設定」と送れば変更できます。</dd></div>
+          <div><dt class="font-bold text-ink">支払方法に応じた貸方科目の判定</dt><dd class="text-muted leading-relaxed mt-0.5">現金、事業用クレジットカード、個人カード・立替、事業用口座、電子マネー・QR決済などに対応しています。個人事業主か法人かを選ぶと、個人のカードで立て替えた分の科目もそれに合わせます。</dd></div>
+          <div><dt class="font-bold text-ink">領収書画像の証憑添付</dt><dd class="text-muted leading-relaxed mt-0.5">Money Forwardでは仕訳への証憑添付、freeeではファイルボックスへの領収書アップロードに対応しています。</dd></div>
+          <div><dt class="font-bold text-ink">会計ソフトごとの登録履歴</dt><dd class="text-muted leading-relaxed mt-0.5">Money Forward・freeeそれぞれの登録状況を確認でき、二重登録の防止にも役立ちます。</dd></div>
+          <div><dt class="font-bold text-ink">未処理・月次の確認</dt><dd class="text-muted leading-relaxed mt-0.5">未処理・承認待ち・円換算待ちの候補や、月末の時点で残っている作業を、LINEで確認できます。</dd></div>
+          <div><dt class="font-bold text-ink">1年分の経費を科目ごとに（年間集計）</dt><dd class="text-muted leading-relaxed mt-0.5">LINEで「年間集計」と送ると、1年分の経費を勘定科目ごとの合計で確認できます。確定申告や決算の前の見直しに便利です。法人は決算月を設定すると、決算期（例：4月〜翌3月）で集計します。期末には、期内に片付けておきたい未記帳のレシートをお知らせします。</dd></div>
+          <div><dt class="font-bold text-ink">まとめて送って、まとめて記帳（PREMIUM）</dt><dd class="text-muted leading-relaxed mt-0.5">何枚かまとめて送ったレシートのうち、支払方法まで決まっていてすぐ記帳できるものは、「まとめて記帳」のボタンで Money Forward・freee へまとめて記帳できます。確認が必要なレシートは、1枚ずつのカードで確かめます。</dd></div>
+          <div><dt class="font-bold text-ink">間違えた記帳は、LINEから取り消し（PREMIUM）</dt><dd class="text-muted leading-relaxed mt-0.5">LINEで「取り消し」と送ると、直前の記帳を会計ソフトから削除し、レシートを未処理に戻せます。直してから、もう一度記帳できます。</dd></div>
+          <div><dt class="font-bold text-ink">外貨のレシートにも対応</dt><dd class="text-muted leading-relaxed mt-0.5">外貨のレシートと思われる場合は、日本円の換算額を入力していただいてから記帳します。</dd></div>
+          <div><dt class="font-bold text-ink">撮り方のコツと画像品質のお知らせ</dt><dd class="text-muted leading-relaxed mt-0.5">LINEのメニューの「撮り方のコツ」で、きれいに読める撮り方（標準カメラで撮る・明るい場所で全体を写す）を確認できます。画像が小さく、証憑の保存に向かない可能性があるときはお知らせし、撮り直しをおすすめします。</dd></div>
+          <div><dt class="font-bold text-ink">見たままの言葉で操作</dt><dd class="text-muted leading-relaxed mt-0.5">LINEの「使い方」では、ボタンの太字の言葉（例：「残りのレシートを見る」）を押すか送るだけで答えが返ります。返信の文面は、スマートフォンで読みやすい長さにそろえ、画面の狭い機種でも文の途中で変に切れないように整えています。</dd></div>
+        </dl>
+      </details>
+    </div>
+  </section>
+
+  <!-- 安心のしくみ -->
+  <section id="safety" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto text-center mb-12">
+        <p class="text-xs font-bold tracking-widest text-forest-mid uppercase">07 / YOUR CONTROL</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2"><span class="ph">下書きはAIに。</span><span class="ph">最終確認は、ご自身で。</span></h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="border border-lineborder rounded-2xl p-6"><h3 class="font-bold text-ink mb-1.5">反映する前に、内容を確認</h3><p class="text-sm text-muted leading-relaxed">借方・貸方・支払方法・税区分・取引先を確かめてから、記帳やCSV出力へ進みます。</p></div>
+        <div class="border border-lineborder rounded-2xl p-6"><h3 class="font-bold text-ink mb-1.5">二重記帳を防止</h3><p class="text-sm text-muted leading-relaxed">同じ領収書を誤って二度登録しないよう、確認をはさみます。記帳の途中で通信が途切れたときも、会計ソフトに記帳済みかを確かめてからお知らせするため、押し直しで二重になったり、記帳が抜けたりしにくくしています。</p></div>
+        <div class="border border-lineborder rounded-2xl p-6"><h3 class="font-bold text-ink mb-1.5">記帳に必要な項目だけを表示</h3><p class="text-sm text-muted leading-relaxed">会計ソフトへの記帳に使う項目を中心に表示します。インボイス登録番号は画面に表示しません。</p></div>
+        <div class="border border-lineborder rounded-2xl p-6"><h3 class="font-bold text-ink mb-1.5">証憑は非公開で保管</h3><p class="text-sm text-muted leading-relaxed">お預かりした領収書・請求書は外部に公開されない場所に保管し、閲覧は有効期限つきのURLからに限っています。</p></div>
+      </div>
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-mint-soft/60 border border-mint-border rounded-2xl p-6">
+          <p class="text-xs font-bold text-forest">β版ユーザー募集中</p>
+          <h3 class="text-lg font-bold text-ink mt-1.5 mb-2"><span class="ph">いま、少人数の方に</span><span class="ph">β版をご提供しています</span></h3>
+          <p class="text-sm text-muted leading-relaxed">領収書の入力や請求書の整理、会計ソフトへの記帳の手間を少しでも減らしたい個人事業主・小規模法人の方に向けて、β版をご提供しています。実際のレシートや請求書を使いながら、使い勝手や記帳の成功率、CSV出力、証憑の扱いを一つずつ確かめています。β期間中は、機能・表示・料金プランを見直す場合があります。</p>
+          <a href="https://lin.ee/8zc0VBd" data-cta="line-add" class="inline-flex mt-4 bg-forest hover:bg-forest-hover text-white text-sm font-semibold px-5 py-3 rounded-lg">LINEでβ版を試してみる</a>
+        </div>
+        <div class="bg-offwhite border border-lineborder rounded-2xl p-6 text-sm text-muted leading-relaxed space-y-2">
+          <h3 class="text-base font-bold text-ink">対応範囲・ご利用前の注意事項</h3>
+          <p>撮るだけ経理は、レシート画像・PDF請求書のAI読み取り、仕訳候補作成、取引先入力、Money Forward・freeeへの記帳、弥生会計CSV出力、領収書画像の証憑対応をサポートするサービスです。</p>
+          <p>AIの読み取り結果は、画像の状態や記載内容によって誤読・誤判定が発生する場合があります。</p>
+          <p>本サービスは、税務申告、税務代理、税務相談、会計監査、法的助言を提供するものではありません。税務判断が必要な場合は、税理士等の専門家にご相談ください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お知らせ -->
+  <section id="news" class="py-14 sm:py-20 bg-offwhite border-y border-lineborder">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="text-xl sm:text-2xl font-bold text-ink mb-6">お知らせ</h2>
+      <ul class="divide-y divide-lineborder text-sm">
+        <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.14</time><span class="text-muted">LINEのメニューを「写真を送る」中心にし、「撮り方のコツ」を加えました。店名がカタカナと英字で併記されたレシートの読み違いを、自動で確かめるようにしました。LINEの返信を、スマートフォンで読みやすい長さに見直しました。</span></li>
+        <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.10</time><span class="text-muted">会計ソフトの応答に時間がかかるときも、「記帳する」がすぐに反応し、結果をあとからお知らせするようにしました。</span></li>
+        <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.09</time><span class="text-muted">8%と10%が混ざったレシートの内訳の読み取りを改善しました。コンビニ・スーパーのレシートでは、人数の確認を省きました。</span></li>
+      </ul>
+      <details class="more mt-4">
+        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">過去のお知らせ（5件）</summary>
+        <ul class="divide-y divide-lineborder text-sm mt-3">
+          <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.08</time><span class="text-muted">飲食費・お酒・手土産の科目を、使い道に合わせて選べるようにしました。従業員の有無の設定にも対応しました。</span></li>
+          <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.05</time><span class="text-muted">ポイントで一部を支払ったレシートを、実際に支払った金額で記帳するようにしました。</span></li>
+          <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.07.09</time><span class="text-muted">PDF請求書のAI読み取りと、取引先情報の会計ソフト転記に対応しました。</span></li>
+          <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.07.05</time><span class="text-muted">弥生会計向けCSV出力（仕訳日記帳インポート形式）に対応しました。</span></li>
+          <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.05.31</time><span class="text-muted">「撮るだけ経理」β版ユーザーの募集を開始しました。</span></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- よくある質問（JSON-LD は tools/seo/update_structured_data.py がここから作る） -->
   <section class="sec" id="faq">
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">FAQ</p><h2>よくあるご質問</h2></div>
-      <div class="faq">
-        <details open><summary>無料で試せますか？</summary><p>はい。LINEで友だち追加するだけで、月20回までAI解析を無料で試せます。レシートが手元になくても、LINEで「見本」と送ると、見本のレシートで結果を確かめられます（無料回数には数えません）。クレジットカード登録は不要です。無料枠を使い切った場合は翌月に回復するほか、ENTRY・PREMIUMプランへの申し込みで引き続きご利用いただけます。</p></details>
-        <details><summary>どんな書類を読み取れますか？</summary><p>一般的な領収書・レシート画像、電子領収書のスクリーンショットに加えて、PDFで届いた請求書にも対応しています。画像やPDFの状態、文字の鮮明さにより、読み取り精度は変わります。</p></details>
-        <details><summary>きれいに読み取ってもらうコツは？</summary><p>レシートはLINEのカメラではなく、スマートフォンの標準カメラで撮ってください。ピントや明るさの補正が効き、文字がくっきり写ります。撮った写真は、LINEのメニューの「写真を送る」から、何枚かまとめて選んで送れます。LINEの設定で、送る写真の画質を「高画質」にしておくと、さらに読み取りやすくなります。</p></details>
-        <details><summary>ENTRYプランで会計ソフト連携は使えますか？</summary><p>使えません。ENTRYはAI解析・仕訳候補確認が中心です。Money Forward・freeeへの記帳サポート、弥生会計CSV出力はPREMIUM対象です。</p></details>
-        <details><summary>freee連携は使えますか？</summary><p>PREMIUM PLANで対応しています。LINEで「freee連携」と送信し、freeeログインを完了すると、解析結果の確認後にfreeeへ登録できます。</p></details>
-        <details><summary>弥生会計でも使えますか？</summary><p>はい。PREMIUM PLANでは、LINEで「CSV出力」と送ると、その月の確定済み仕訳を弥生会計の仕訳日記帳インポート形式CSVでダウンロードできます。「CSV出力 2026-06」のように月指定も可能です。CSVはShift_JIS・CRLFで出力し、税額は弥生側の自動計算に任せる設計です。</p></details>
-        <details><summary>エラーが出た場合はどうすればよいですか？</summary><p>LINEで「エラー」と送ると、よくある対処法を確認できます。エラーIDが表示された場合は、お問い合わせ時にそのIDをお知らせください。</p></details>
+    <div class="py-16 sm:py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <p class="text-xs font-bold tracking-widest text-forest-mid uppercase">08 / FAQ</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2">よくあるご質問</h2>
       </div>
-      <details class="more"><summary>ほかの質問を見る（10件）</summary>
-      <div class="faq">
-        <details><summary>PDFの請求書をそのまま読み取れますか？</summary><p>はい。PDFで届いた請求書ファイルをLINEに送ると、AIが請求書の内容を読み取り、仕訳候補作成に進められます。紙の請求書を撮影するだけでなく、PDFファイルそのものを送れる点が特徴です。読み取り結果は記帳・CSV出力前に必ず確認できます。</p></details>
-        <details><summary>取引先名は入力・修正できますか？</summary><p>はい。AIで読み取りにくい取引先名や、請求書・領収書だけでは分かりにくい相手先をLINE上で入力・補足できます。記帳・CSV出力前に確認できる設計です。</p></details>
-        <details><summary>コンビニで買った飲み物やお弁当は、どの科目になりますか？</summary><p>解析のあとに表示されるボタンで、使い道（一人で飲食・お土産や差し入れ・社外の方を含む・社内のみ）を選ぶと、それに合った勘定科目の候補を表示します。最終的な科目は、記帳の前にご自身で確認・変更できます。判断に迷う場合は、税理士等の専門家にご確認ください。</p></details>
-        <details><summary>8%と10%が混ざったレシートはどうなりますか？</summary><p>税率ごとの金額を読み取り、会計ソフトへは税率ごとに分けて記帳します。内訳は解析結果に表示されますので、記帳の前にレシートと見比べてご確認ください。</p></details>
-        <details><summary>「記帳する」を押したあと、結果がすぐに出ないことがあります。</summary><p>会計ソフト側の応答に時間がかかっているときは、「記帳しています」とお返しし、完了したら結果をお知らせします。同じボタンをもう一度押す必要はありません。押し直しても、二重には記帳されません。</p></details>
-        <details><summary>会計ソフトが混み合っている・メンテナンス中のときは？</summary><p>Money Forward・freee 側が一時的に応答しないときは、「つながりませんでした。連携はそのままで大丈夫です」とお知らせします。少し待って、もう一度記帳ボタンを押してください。連携のやり直しをお願いするのは、連携が本当に切れたときだけです。</p></details>
-        <details><summary>業種によって、勘定科目は変わりますか？</summary><p>同じような買い物でも、業種によって合う科目が違うことがあります。はじめに業種を選んでおくと、その業種でよくある科目の候補を出しやすくなります（11業種から選べます。LINEで「業種」と送って変更できます）。荷造運賃・地代家賃・広告宣伝費・水道光熱費にも対応しています。最終的な科目は、記帳の前にご自身で確認・変更できます。</p></details>
-        <details><summary>食材を買ったレシートは、どの科目になりますか？</summary><p>精肉店・青果店などの食材のレシートは、用途（お店の材料・仕入、社内の差し入れ、取引先への贈答、私用）を選ぶと、それに合った科目（仕入高・福利厚生費・交際費）にします。飲食店の方は、LINEで「業種」と送って「飲食店」を選ぶと、最初から仕入高にします。最終的な科目は、記帳の前にご自身で確認・変更できます。</p></details>
-        <details><summary>食料品の消費税が1%になった場合、対応しますか？</summary><p>衆議院を通過し、参議院で審議中の法案（2027年4月から2年間、飲食料品の税率を1%にするもの）に合わせた準備を進めています。法案が成立した場合は、対象期間の日付のレシートを1%として読み取り・記帳できるようにします。内容は、成立した法律や会計ソフト各社の対応に合わせて見直します。</p></details>
-        <details><summary>LINEの返信が遅い、または返らない場合は？</summary><p>LINE公式アカウントの月間通数上限や一時的な通信状況により、返信が遅れる場合があります。時間をおいて再度お試しください。β期間中は安定運用に向けて順次改善しています。</p></details>
+      <div class="space-y-3">
+        <details class="qa border border-lineborder rounded-xl bg-white" open><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>無料で試せますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">はい。LINEで友だち追加するだけで、月20回までAI解析を無料で試せます。レシートが手元になくても、LINEで「見本」と送ると、見本のレシートで結果を確かめられます（無料回数には数えません）。クレジットカード登録は不要です。無料枠を使い切った場合は翌月に回復するほか、ENTRY・PREMIUMプランへの申し込みで引き続きご利用いただけます。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>どんな書類を読み取れますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">一般的な領収書・レシート画像、電子領収書のスクリーンショットに加えて、PDFで届いた請求書にも対応しています。画像やPDFの状態、文字の鮮明さにより、読み取り精度は変わります。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>きれいに読み取ってもらうコツは？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">レシートはLINEのカメラではなく、スマートフォンの標準カメラで撮ってください。ピントや明るさの補正が効き、文字がくっきり写ります。撮った写真は、LINEのメニューの「写真を送る」から、何枚かまとめて選んで送れます。LINEの設定で、送る写真の画質を「高画質」にしておくと、さらに読み取りやすくなります。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>ENTRYプランで会計ソフト連携は使えますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">使えません。ENTRYはAI解析・仕訳候補確認が中心です。Money Forward・freeeへの記帳サポート、弥生会計CSV出力はPREMIUM対象です。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>freee連携は使えますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">PREMIUM PLANで対応しています。LINEで「freee連携」と送信し、freeeログインを完了すると、解析結果の確認後にfreeeへ登録できます。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>弥生会計でも使えますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">はい。PREMIUM PLANでは、LINEで「CSV出力」と送ると、その月の確定済み仕訳を弥生会計の仕訳日記帳インポート形式CSVでダウンロードできます。「CSV出力 2026-06」のように月指定も可能です。CSVはShift_JIS・CRLFで出力し、税額は弥生側の自動計算に任せる設計です。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>エラーが出た場合はどうすればよいですか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">LINEで「エラー」と送ると、よくある対処法を確認できます。エラーIDが表示された場合は、お問い合わせ時にそのIDをお知らせください。</p></details>
       </div>
-      </details>
-      <div class="help-cta">
-        <div><h3>もっと詳しい使い方を知りたい方へ</h3><p>コマンド一覧・会計ソフト連携の手順・エラー対処法をまとめています。</p></div>
-        <a class="btn btn--ghost" href="help.html">ヘルプセンターを見る</a>
-      </div>
-      <p class="guide-links"><b>業種別：</b><a href="for-restaurants.html">飲食店の方へ</a> ／ <a href="for-beauty-salons.html">美容室・サロンの方へ</a> ／ <a href="for-construction.html">建設業・職人の方へ</a> ／ <a href="for-freelancers.html">フリーランスの方へ</a></p>
-      <p class="guide-links"><b>読みもの：</b><a href="guide-line-receipt.html">個人事業主がLINEでレシートを整理する方法</a> ／ <a href="guide-industry-accounts.html">業種別・よくある経費と勘定科目の考え方</a> ／ <a href="guide-accounting-software.html">freee・Money Forward・弥生へレシートを取り込む方法</a> ／ <a href="guide-household-split.html">家事按分のやり方</a> ／ <a href="guide-invoice-basics.html">インボイス制度とレシートの見方</a> ／ <a href="guide-tax-return-checklist.html">確定申告前のレシート整理チェックリスト</a></p>
-    </div>
-  </section>
-
-  <section class="final-cta sec sec--plain" aria-labelledby="final-cta-title">
-    <div class="wrap">
-      <div class="final-card">
-        <p class="eyebrow">START FREE</p>
-        <h2 id="final-cta-title"><span class="ph">今日のレシート1枚から、</span><br><span class="ph">はじめてみませんか。</span></h2>
-        <p>LINEで友だち追加して、レシートの写真を送るだけ。月20回までは無料で、クレジットカードの登録もいりません。</p>
-        <a class="btn btn--primary" href="https://lin.ee/8zc0VBd" data-cta="line-add-final"><span class="line-icon" aria-hidden="true">LINE</span>無料で試してみる <span aria-hidden="true">↗</span></a>
-        <p class="hero-note"><span>月20回まで無料</span><span>クレジットカード登録不要</span><span>アプリのインストール不要</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="partner-section sec sec--plain" style="padding-block:0 8px">
-    <div class="wrap">
-      <div class="band">
-        <p class="eyebrow" style="color:inherit; opacity:.75">FOR PARTNERS &amp; PRESS</p>
-        <h2><span class="ph">提携・メディア取材の</span><br /><span class="ph">ご相談を</span><span class="ph">受け付けています</span></h2>
-        <p>税理士・会計事務所さまとの協業、販売パートナー提携、メディア掲載・取材のご依頼など、お気軽にご連絡ください。</p>
-        <div class="band-cta">
-          <a class="btn" href="mailto:hndnyk@icloud.com?subject=%E3%80%90%E6%92%AE%E3%82%8B%E3%81%A0%E3%81%91%E7%B5%8C%E7%90%86%E3%80%91%E6%8F%90%E6%90%BA%E3%83%BB%E5%8F%96%E6%9D%90%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
-          <a class="btn btn--onband" href="https://tumugi-capital.github.io/homepage/">運営会社サイトを見る</a>
+      <details class="more mt-5">
+        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">ほかの質問を見る（10件）</summary>
+        <div class="space-y-3 mt-4">
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>PDFの請求書をそのまま読み取れますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">はい。PDFで届いた請求書ファイルをLINEに送ると、AIが請求書の内容を読み取り、仕訳候補作成に進められます。紙の請求書を撮影するだけでなく、PDFファイルそのものを送れる点が特徴です。読み取り結果は記帳・CSV出力前に必ず確認できます。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>取引先名は入力・修正できますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">はい。AIで読み取りにくい取引先名や、請求書・領収書だけでは分かりにくい相手先をLINE上で入力・補足できます。記帳・CSV出力前に確認できる設計です。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>コンビニで買った飲み物やお弁当は、どの科目になりますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">解析のあとに表示されるボタンで、使い道（一人で飲食・お土産や差し入れ・社外の方を含む・社内のみ）を選ぶと、それに合った勘定科目の候補を表示します。最終的な科目は、記帳の前にご自身で確認・変更できます。判断に迷う場合は、税理士等の専門家にご確認ください。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>8%と10%が混ざったレシートはどうなりますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">税率ごとの金額を読み取り、会計ソフトへは税率ごとに分けて記帳します。内訳は解析結果に表示されますので、記帳の前にレシートと見比べてご確認ください。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>「記帳する」を押したあと、結果がすぐに出ないことがあります。</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">会計ソフト側の応答に時間がかかっているときは、「記帳しています」とお返しし、完了したら結果をお知らせします。同じボタンをもう一度押す必要はありません。押し直しても、二重には記帳されません。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>会計ソフトが混み合っている・メンテナンス中のときは？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">Money Forward・freee 側が一時的に応答しないときは、「つながりませんでした。連携はそのままで大丈夫です」とお知らせします。少し待って、もう一度記帳ボタンを押してください。連携のやり直しをお願いするのは、連携が本当に切れたときだけです。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>業種によって、勘定科目は変わりますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">同じような買い物でも、業種によって合う科目が違うことがあります。はじめに業種を選んでおくと、その業種でよくある科目の候補を出しやすくなります（11業種から選べます。LINEで「業種」と送って変更できます）。荷造運賃・地代家賃・広告宣伝費・水道光熱費にも対応しています。最終的な科目は、記帳の前にご自身で確認・変更できます。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>食材を買ったレシートは、どの科目になりますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">精肉店・青果店などの食材のレシートは、用途（お店の材料・仕入、社内の差し入れ、取引先への贈答、私用）を選ぶと、それに合った科目（仕入高・福利厚生費・交際費）にします。飲食店の方は、LINEで「業種」と送って「飲食店」を選ぶと、最初から仕入高にします。最終的な科目は、記帳の前にご自身で確認・変更できます。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>食料品の消費税が1%になった場合、対応しますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">衆議院を通過し、参議院で審議中の法案（2027年4月から2年間、飲食料品の税率を1%にするもの）に合わせた準備を進めています。法案が成立した場合は、対象期間の日付のレシートを1%として読み取り・記帳できるようにします。内容は、成立した法律や会計ソフト各社の対応に合わせて見直します。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>LINEの返信が遅い、または返らない場合は？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">LINE公式アカウントの月間通数上限や一時的な通信状況により、返信が遅れる場合があります。時間をおいて再度お試しください。β期間中は安定運用に向けて順次改善しています。</p></details>
         </div>
-        <p class="band-note">サービスの使い方に関するご質問は、LINEで「お問い合わせ」と送信してください。</p>
+      </details>
+      <div class="mt-10 bg-offwhite border border-lineborder rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div><h3 class="font-bold text-ink">もっと詳しい使い方を知りたい方へ</h3><p class="text-sm text-muted mt-1">コマンド一覧・会計ソフト連携の手順・エラー対処法をまとめています。</p></div>
+        <a class="flex-shrink-0 text-center bg-white hover:bg-mint-soft text-forest border border-forest font-semibold text-sm px-5 py-3 rounded-lg" href="help.html">ヘルプセンターを見る</a>
+      </div>
+      <p class="guide-links mt-6 text-[13px] leading-[1.9] text-muted"><b class="text-ink">業種別：</b><a class="underline text-ink" href="for-restaurants.html">飲食店の方へ</a> ／ <a class="underline text-ink" href="for-beauty-salons.html">美容室・サロンの方へ</a> ／ <a class="underline text-ink" href="for-construction.html">建設業・職人の方へ</a> ／ <a class="underline text-ink" href="for-freelancers.html">フリーランスの方へ</a></p>
+      <p class="guide-links mt-2 text-[13px] leading-[1.9] text-muted"><b class="text-ink">読みもの：</b><a class="underline text-ink" href="guide-line-receipt.html">個人事業主がLINEでレシートを整理する方法</a> ／ <a class="underline text-ink" href="guide-industry-accounts.html">業種別・よくある経費と勘定科目の考え方</a> ／ <a class="underline text-ink" href="guide-accounting-software.html">freee・Money Forward・弥生へレシートを取り込む方法</a> ／ <a class="underline text-ink" href="guide-household-split.html">家事按分のやり方</a> ／ <a class="underline text-ink" href="guide-invoice-basics.html">インボイス制度とレシートの見方</a> ／ <a class="underline text-ink" href="guide-tax-return-checklist.html">確定申告前のレシート整理チェックリスト</a></p>
+    </div>
+    </div>
+  </section>
+
+  <!-- 最後のひと押し -->
+  <section id="cta" class="py-12 sm:py-20 bg-white" aria-labelledby="final-cta-title">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="relative bg-forest rounded-2xl px-6 py-10 sm:px-12 sm:py-14 overflow-hidden shadow-soft">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full border border-white/10" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full border border-white/10" aria-hidden="true"></div>
+        <div class="relative grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-8 text-center md:text-left">
+            <p class="inline-block text-xs font-semibold text-mint-soft bg-white/10 px-3 py-1 rounded-full mb-4">月20回まで無料・クレジットカード登録不要</p>
+            <h2 id="final-cta-title" class="text-2xl sm:text-3xl font-bold text-white leading-snug mb-3"><span class="ph">今日のレシート1枚から、</span><span class="ph">はじめてみませんか。</span></h2>
+            <p class="text-sm sm:text-base text-white/80 mb-7 max-w-xl md:mx-0 mx-auto">LINEで友だち追加して、レシートの写真を送るだけ。アプリのインストールもいりません。</p>
+            <a href="https://lin.ee/8zc0VBd" data-cta="line-add-final" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-mint-soft text-forest font-bold text-base px-8 py-4 rounded-lg shadow-sm">LINEで無料で試してみる <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="md:col-span-4 flex justify-center">
+            <div class="bg-white/10 border border-white/15 rounded-2xl p-5 mascot-float">
+              <svg class="w-32 h-32 sm:w-36 sm:h-36" viewBox="0 0 120 120" fill="none" role="img" aria-label="撮影枠の中の笑顔のレシートのキャラクター">
+                <path d="M16 36V24C16 19.58 19.58 16 24 16H36" stroke="#8CD3AE" stroke-width="4" stroke-linecap="round"/>
+                <path d="M104 36V24C104 19.58 100.42 16 96 16H84" stroke="#8CD3AE" stroke-width="4" stroke-linecap="round"/>
+                <path d="M16 84V96C16 100.42 19.58 104 24 104H36" stroke="#8CD3AE" stroke-width="4" stroke-linecap="round"/>
+                <path d="M104 84V96C104 100.42 100.42 104 96 104H84" stroke="#8CD3AE" stroke-width="4" stroke-linecap="round"/>
+                <path d="M35 26L40 30L45 26L50 30L55 26L60 30L65 26L70 30L75 26L80 30L85 26V94L80 90L75 94L70 90L65 94L60 90L55 94L50 90L45 94L40 90L35 94V26Z" fill="#FAF8F2" stroke="#14452F" stroke-width="2.6" stroke-linejoin="round"/>
+                <circle cx="51" cy="46" r="2.8" fill="#14452F"/><circle cx="69" cy="46" r="2.8" fill="#14452F"/>
+                <ellipse cx="44.5" cy="50.5" rx="4" ry="2.4" fill="#F6B08E"/><ellipse cx="75.5" cy="50.5" rx="4" ry="2.4" fill="#F6B08E"/>
+                <path d="M55 50C57.2 53.2 62.8 53.2 65 50" stroke="#14452F" stroke-width="2.6" stroke-linecap="round"/>
+                <rect x="33" y="59" width="54" height="3" rx="1.5" fill="#8CD3AE"/>
+                <line x1="44" y1="69" x2="66" y2="69" stroke="#1B5E3F" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="71" y1="69" x2="76" y2="69" stroke="#1B5E3F" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="44" y1="77" x2="62" y2="77" stroke="#8CD3AE" stroke-width="2.6" stroke-linecap="round"/>
+                <line x1="70" y1="77" x2="76" y2="77" stroke="#8CD3AE" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M100 54L102 58L106 60L102 62L100 66L98 62L94 60L98 58L100 54Z" fill="#FDF6DC"/>
+                <path d="M20 58L21.5 61L24.5 62.5L21.5 64L20 67L18.5 64L15.5 62.5L18.5 61L20 58Z" fill="#F6B08E"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 提携・取材 -->
+  <section class="pb-12 sm:pb-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="border border-lineborder rounded-2xl p-6 sm:p-8 bg-offwhite">
+        <p class="text-xs font-bold tracking-widest text-forest-mid uppercase">FOR PARTNERS &amp; PRESS</p>
+        <h2 class="text-lg sm:text-xl font-bold text-ink mt-2"><span class="ph">提携・メディア取材の</span><span class="ph">ご相談を</span><span class="ph">受け付けています</span></h2>
+        <p class="text-sm text-muted mt-2 leading-relaxed">税理士・会計事務所さまとの協業、販売パートナー提携、メディア掲載・取材のご依頼など、お気軽にご連絡ください。</p>
+        <div class="flex flex-col sm:flex-row gap-3 mt-5">
+          <a class="text-center bg-forest hover:bg-forest-hover text-white text-sm font-semibold px-5 py-3 rounded-lg" href="mailto:hndnyk@icloud.com?subject=%E3%80%90%E6%92%AE%E3%82%8B%E3%81%A0%E3%81%91%E7%B5%8C%E7%90%86%E3%80%91%E6%8F%90%E6%90%BA%E3%83%BB%E5%8F%96%E6%9D%90%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
+          <a class="text-center bg-white hover:bg-mint-soft text-forest border border-lineborder text-sm font-semibold px-5 py-3 rounded-lg" href="https://tumugi-capital.github.io/homepage/">運営会社サイトを見る</a>
+        </div>
+        <p class="text-xs text-muted mt-4">サービスの使い方に関するご質問は、LINEで「お問い合わせ」と送信してください。</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap foot-grid">
-    <div>
-      <a class="brand" href="#top"><i class="brand-mark" aria-hidden="true">⌁</i><b>撮るだけ経理</b></a>
-      <p class="foot-note" style="margin-top:12px">LINEに送ったレシートや請求書をAIが読み取り、仕訳の候補にしてお返しする会計入力アシスタントです。</p>
-    </div>
-    <div>
-      <div class="foot-links">
-        <a href="help.html">使い方・ヘルプ</a><a href="about.html">運営者とデータの扱い</a><a href="guide-line-receipt.html">LINEでレシート整理</a>
-        <a href="guide-industry-accounts.html">業種別の勘定科目</a><a href="guide-accounting-software.html">会計ソフトへの取り込み</a>
-        <a href="terms.html">利用規約</a>
-        <a href="privacy.html">プライバシーポリシー</a><a href="tokushoho.html">特定商取引法に基づく表記</a>
+<footer class="bg-offwhite border-t border-lineborder py-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-6 border-b border-lineborder">
+      <div>
+        <p class="flex flex-wrap items-center gap-2"><b class="text-base font-bold text-ink">撮るだけ経理</b><span class="text-xs text-muted">LINEで使える経理アシスタント</span></p>
+        <p class="text-xs text-muted mt-1 max-w-sm leading-relaxed">LINEに送ったレシートや請求書をAIが読み取り、仕訳の候補にしてお返しする会計入力アシスタントです。</p>
+        <p class="text-xs text-muted mt-1">運営：<a class="underline" href="https://tumugi-capital.github.io/homepage/">紬キャピタル合同会社</a></p>
       </div>
-      <p class="foot-note">本サービスは税務申告・税務代理・税務相談・会計監査・法的助言を提供するものではありません。<br />&copy; Tumugi Capital</p>
+      <nav class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2 text-xs sm:text-sm text-muted" aria-label="フッターのリンク">
+        <a href="help.html" class="hover:text-forest">使い方・ヘルプ</a>
+        <a href="about.html" class="hover:text-forest">運営者とデータの扱い</a>
+        <a href="guide-line-receipt.html" class="hover:text-forest">LINEでレシート整理</a>
+        <a href="guide-industry-accounts.html" class="hover:text-forest">業種別の勘定科目</a>
+        <a href="guide-accounting-software.html" class="hover:text-forest">会計ソフトへの取り込み</a>
+        <a href="terms.html" class="hover:text-forest">利用規約</a>
+        <a href="privacy.html" class="hover:text-forest">プライバシーポリシー</a>
+        <a href="tokushoho.html" class="hover:text-forest">特定商取引法に基づく表記</a>
+      </nav>
+    </div>
+    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted">
+      <p>本サービスは税務申告・税務代理・税務相談・会計監査・法的助言を提供するものではありません。</p>
+      <p class="flex-shrink-0">&copy; 紬キャピタル合同会社</p>
     </div>
   </div>
 </footer>
+
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden w-max max-w-[calc(100vw-32px)] bg-ink text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-lg shadow-lg" role="status"></div>
+
+<script>
+(function () {
+  // ---- 体験デモ（LINE画面のイメージ。実際の送信はしない） ----
+  var timeline = document.getElementById('demo-timeline');
+  var messages = document.getElementById('demo-messages');
+  var intro = document.getElementById('demo-intro');
+  var laser = document.getElementById('demo-laser');
+  var statusText = document.getElementById('demo-status-text');
+  var btnReceipt = document.getElementById('btn-send-receipt');
+  var btnPdf = document.getElementById('btn-send-pdf');
+  var mode = 'receipt', account = '会議費', payment = '事業用カード';
+  var DATA = {
+    receipt: { amount: '2,640円', date: '2026/07/10', vendor: '喫茶○○', tax: '課対仕入 10%', sent: 'レシートの写真', sub: '喫茶○○ / 2,640円', accounts: ['会議費', '交際費', '福利厚生費'] },
+    pdf: { amount: '33,000円', date: '2026/07/25', vendor: '株式会社○○デザイン', tax: '課対仕入 10%', sent: '📄 請求書_7月.pdf', sub: '株式会社○○デザイン / 33,000円', accounts: ['外注費', '支払手数料', '広告宣伝費'] }
+  };
+  var PAYMENTS = ['事業用カード', '個人カード（個人立替）', '現金'];
+
+  function scrollBottom() { timeline.scrollTo({ top: timeline.scrollHeight, behavior: 'smooth' }); }
+  function add(html) {
+    var div = document.createElement('div');
+    div.className = 'msg-appear';
+    div.innerHTML = html;
+    messages.appendChild(div);
+    scrollBottom();
+    return div;
+  }
+  function disableAll(el) { el.querySelectorAll('button').forEach(function (b) { b.disabled = true; b.classList.add('opacity-50'); }); }
+
+  function start(m) {
+    mode = m;
+    btnReceipt.disabled = true; btnPdf.disabled = true;
+    laser.classList.remove('hidden');
+    statusText.textContent = m === 'receipt' ? 'レシートを読み取っています…' : 'PDFの請求書を読み取っています…';
+    setTimeout(function () {
+      laser.classList.add('hidden');
+      intro.classList.add('hidden');
+      var d = DATA[m];
+      add('<div class="flex justify-end"><div class="bg-mint-soft text-ink rounded-xl rounded-tr-sm px-3 py-2 max-w-[82%] border border-mint-border"><div class="font-semibold text-[11px]">' + d.sent + '</div><div class="text-[10px] text-muted mt-0.5">' + d.sub + '</div></div></div>');
+      if (m === 'receipt') {
+        setTimeout(function () {
+          var card = add('<div class="bg-white rounded-xl border border-lineborder p-3.5 shadow-sm"><div class="text-[11px] font-bold text-ink mb-1">飲食の使い道は？</div><p class="text-[10px] text-muted mb-2.5">選ぶと、合う科目にします。</p><div class="grid grid-cols-1 gap-1.5">'
+            + '<button type="button" data-purpose="社外を含む飲食" data-account="会議費" class="w-full text-left px-3 py-2 rounded-lg border border-mint-border bg-offwhite hover:bg-mint-soft text-ink font-semibold text-[11px]">社外を含む飲食</button>'
+            + '<button type="button" data-purpose="お土産・差し入れ用" data-account="交際費" class="w-full text-left px-3 py-2 rounded-lg border border-lineborder bg-white hover:bg-mint-soft text-ink font-semibold text-[11px]">お土産・差し入れ用</button>'
+            + '</div></div>');
+          card.querySelectorAll('[data-purpose]').forEach(function (b) {
+            b.addEventListener('click', function () {
+              disableAll(card);
+              add('<div class="flex justify-end"><div class="bg-forest text-white rounded-xl rounded-tr-sm px-3 py-1.5 text-[11px] font-medium">' + b.getAttribute('data-purpose') + '</div></div>');
+              setTimeout(function () { result(b.getAttribute('data-account')); }, 220);
+            });
+          });
+        }, 220);
+      } else {
+        setTimeout(function () { result('外注費'); }, 250);
+      }
+    }, 900);
+  }
+
+  function result(acc) {
+    var d = DATA[mode];
+    account = acc; payment = PAYMENTS[0];
+    var card = add('<div class="bg-white rounded-xl border border-lineborder overflow-hidden shadow-sm">'
+      + '<div class="bg-forest text-white px-3 py-1.5 text-[10px] font-semibold flex items-center justify-between"><span>解析結果</span><span class="text-mint-soft">仕訳の候補</span></div>'
+      + '<div class="p-3.5"><div class="text-[10px] text-muted">金額</div><div class="text-xl font-bold text-ink mt-0.5 mb-2.5">' + d.amount + '</div>'
+      + '<div class="space-y-1.5 text-[11px] border-t border-lineborder pt-2.5 mb-3">'
+      + '<div class="flex justify-between gap-2"><span class="text-muted">日付</span><span class="font-medium text-ink">' + d.date + '</span></div>'
+      + '<div class="flex justify-between gap-2"><span class="text-muted">支払先</span><span class="font-medium text-ink">' + d.vendor + '</span></div>'
+      + '<div class="flex justify-between gap-2 items-center"><span class="text-muted">勘定科目</span><span data-role="account" class="font-semibold text-forest bg-mint-soft px-2 py-0.5 rounded">' + account + '</span></div>'
+      + '<div class="flex justify-between gap-2"><span class="text-muted">税区分</span><span class="font-medium text-ink">' + d.tax + '</span></div>'
+      + '<div class="flex justify-between gap-2 items-center"><span class="text-muted">支払方法</span><span data-role="payment" class="font-medium text-ink">' + payment + '</span></div>'
+      + '</div><div data-role="actions" class="space-y-1.5">'
+      + '<div class="grid grid-cols-2 gap-1.5"><button type="button" data-act="account" class="border border-lineborder bg-offwhite text-ink font-semibold py-1.5 rounded-lg text-[10px]">科目を変更</button><button type="button" data-act="payment" class="border border-lineborder bg-offwhite text-ink font-semibold py-1.5 rounded-lg text-[10px]">支払方法を変更</button></div>'
+      + '<div class="grid grid-cols-2 gap-1.5"><button type="button" data-act="book" class="bg-forest hover:bg-forest-hover text-white font-semibold py-2 rounded-lg text-[11px]">記帳する ✓</button><button type="button" data-act="approve" class="bg-white hover:bg-mint-soft text-forest border border-forest font-semibold py-2 rounded-lg text-[11px]">承認依頼を送る</button></div>'
+      + '</div></div></div>');
+    card.querySelector('[data-act="account"]').addEventListener('click', function () {
+      account = d.accounts[(d.accounts.indexOf(account) + 1) % d.accounts.length];
+      card.querySelector('[data-role="account"]').textContent = account;
+      toast('勘定科目を「' + account + '」に変えました');
+    });
+    card.querySelector('[data-act="payment"]').addEventListener('click', function () {
+      payment = PAYMENTS[(PAYMENTS.indexOf(payment) + 1) % PAYMENTS.length];
+      card.querySelector('[data-role="payment"]').textContent = payment;
+      toast('支払方法を「' + payment + '」に変えました');
+    });
+    card.querySelector('[data-act="book"]').addEventListener('click', function () { done(card, '✅ Money Forwardへ記帳しました。'); });
+    card.querySelector('[data-act="approve"]').addEventListener('click', function () { done(card, '✅ 承認依頼を送りました。'); });
+  }
+
+  function done(card, title) {
+    disableAll(card.querySelector('[data-role="actions"]'));
+    var other = mode === 'receipt' ? 'pdf' : 'receipt';
+    setTimeout(function () {
+      var box = add('<div class="bg-mint-soft border border-mint-border rounded-xl p-3.5 text-ink"><div class="font-bold text-forest text-xs mb-1">' + title + '</div>'
+        + '<p class="text-[11px] text-muted leading-relaxed mb-3">科目：' + account + '／支払方法：' + payment + '</p>'
+        + '<div class="grid grid-cols-2 gap-2"><button type="button" data-act="reset" class="bg-white border border-lineborder text-ink font-semibold py-1.5 rounded-lg text-[11px]">最初に戻る</button>'
+        + '<button type="button" data-act="other" class="bg-forest hover:bg-forest-hover text-white font-semibold py-1.5 rounded-lg text-[11px]">' + (other === 'pdf' ? 'PDFの請求書も試す' : 'レシートも試す') + '</button></div></div>');
+      box.querySelector('[data-act="reset"]').addEventListener('click', reset);
+      box.querySelector('[data-act="other"]').addEventListener('click', function () { reset(); setTimeout(function () { start(other); }, 80); });
+    }, 180);
+  }
+
+  function reset() {
+    messages.innerHTML = '';
+    intro.classList.remove('hidden');
+    laser.classList.add('hidden');
+    btnReceipt.disabled = false; btnPdf.disabled = false;
+    statusText.textContent = 'レシートかPDFの請求書を送ってみてください';
+    timeline.scrollTo({ top: 0 });
+  }
+
+  btnReceipt.addEventListener('click', function () { start('receipt'); });
+  btnPdf.addEventListener('click', function () { start('pdf'); });
+  document.getElementById('demo-reset').addEventListener('click', reset);
+  document.querySelector('[data-demo="receipt"]').addEventListener('click', function () { reset(); setTimeout(function () { start('receipt'); }, 60); });
+  document.querySelectorAll('[data-toast]').forEach(function (b) { b.addEventListener('click', function () { toast(b.getAttribute('data-toast')); }); });
+
+  // ---- 家事按分の計算（アプリと同じく、1円未満は切り捨て） ----
+  var slider = document.getElementById('ratio-slider');
+  var presets = document.querySelectorAll('.ratio-preset');
+  function calc(p) {
+    var total = 100000, v = Math.floor(total * p / 100);
+    document.getElementById('ratio-display').textContent = p + '%';
+    document.getElementById('expense-amount').textContent = v.toLocaleString('ja-JP') + '円';
+    document.getElementById('expense-memo').textContent = '家事按分' + p + '%（全額100,000円）';
+    presets.forEach(function (b) {
+      var on = parseInt(b.getAttribute('data-ratio'), 10) === p;
+      ['border-forest', 'bg-mint-soft', 'text-forest'].forEach(function (c) { b.classList.toggle(c, on); });
+      ['border-lineborder', 'bg-offwhite', 'text-ink'].forEach(function (c) { b.classList.toggle(c, !on); });
+    });
+  }
+  slider.addEventListener('input', function () { calc(parseInt(slider.value, 10)); });
+  presets.forEach(function (b) { b.addEventListener('click', function () { var p = parseInt(b.getAttribute('data-ratio'), 10); slider.value = p; calc(p); }); });
+
+  // ---- お知らせ ----
+  var toastTimer;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.add('hidden'); }, 2800);
+  }
+})();
+</script>
 <script src="./assets/line-route.js"></script>
 </body>
 </html>
