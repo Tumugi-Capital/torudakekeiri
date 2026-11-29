@@ -59,7 +59,7 @@ HEAD = """<!DOCTYPE html>
 
   <header class="relative overflow-hidden page-hero px-4 pb-10 pt-10 text-center shadow-sm dot-bg">
     <div class="relative mx-auto max-w-2xl">
-      <span class="page-eyebrow">GUIDE</span>
+      <span class="page-eyebrow">{eyebrow}</span>
       <h1 class="text-2xl font-extrabold text-stone-800 sm:text-3xl">{title}</h1>
       <p class="mt-3 text-sm leading-7 text-stone-600">{lead}</p>
     </div>
@@ -73,8 +73,8 @@ HEAD = """<!DOCTYPE html>
         <p class="mt-3">撮るだけ経理は、LINEにレシート・領収書の写真やPDFの請求書を送るだけで、AIが仕訳の候補を作り、確認したうえでMoney Forward クラウド会計・freee会計へ記帳できる経理アシスタントです。月20回まで無料で試せます（クレジットカード登録不要）。</p>
         <p class="mt-3"><a href="{line}" class="font-bold text-brand-600 underline">LINEで友だち追加して試す</a>　／　<a href="./help.html" class="font-bold text-brand-600 underline">ヘルプセンター</a>　／　<a href="./#pricing" class="font-bold text-brand-600 underline">料金プラン</a></p>
       </div>
-      <p class="mt-6 text-xs leading-6 text-stone-500">この記事は一般的な考え方をまとめたもので、税務の助言ではありません。実際の科目・処理は、事業の内容や会計方針によって変わります。判断に迷うときは、税理士等の専門家にご確認ください。</p>
-      <p class="mt-3 text-xs leading-6 text-stone-500">ほかの解説：{others}</p>
+{disclaimer}
+{others}
     </section>
   </main>
 </body>
@@ -340,10 +340,174 @@ GUIDES.append(dict(
 ))
 
 
+GUIDES.append(dict(
+    file="about.html",
+    group="about",
+    page_type="AboutPage",
+    title="運営者とデータの扱いについて",
+    desc="撮るだけ経理の運営会社、サービスの目的、レシート・会計ソフトの連携情報などのデータの扱い、お問い合わせ先をまとめています。",
+    lead="撮るだけ経理を運営している会社と、<br />お預かりするデータの扱いについてのご案内です。",
+    faq=[
+        ("撮るだけ経理は誰が運営していますか？", "紬キャピタル合同会社が運営しています。会社の情報は運営会社サイト、販売条件は特定商取引法に基づく表記でご確認いただけます。"),
+        ("送ったレシートの画像は公開されますか？", "公開されません。お預かりしたレシート・請求書の画像は外部に公開されない場所に保管し、閲覧は有効期限つきのURLからに限っています。"),
+        ("AIが勝手に会計ソフトへ記帳することはありますか？", "ありません。読み取った内容は、利用者が確認したうえで記帳します。確認せずに会計ソフトへ書き込むことはありません。"),
+        ("問い合わせはどこからできますか？", "LINEで「お問い合わせ」と送ってください。エラーが出たときは、表示されたエラーIDを送っていただくと、確認が早くなります。"),
+    ],
+    sections=[
+        ("運営会社", "\n".join([
+            p('撮るだけ経理は、<a href="https://tumugi-capital.github.io/homepage/" class="font-bold text-brand-600 underline">紬キャピタル合同会社</a>が運営しています。', True),
+            p('販売事業者・料金・解約などの条件は、<a href="./tokushoho.html" class="font-bold text-brand-600 underline">特定商取引法に基づく表記</a>をご覧ください。'),
+        ])),
+        ("サービスの目的", "\n".join([
+            p("個人事業主・フリーランス・小規模事業者の方が、いつものLINEだけで、レシート・領収書・請求書の入力を済ませられるようにすることです。専用のアプリや難しい設定は使わず、写真を送って、確かめて、記帳するまでを短くすることを目指しています。", True),
+            p("本サービスは会計入力を補助するサービスです。税務申告、税務代理、税務相談、会計監査、法的助言は提供していません。"),
+        ])),
+        ("データの扱い", ul([
+            "<strong>レシート・請求書の画像：</strong>外部に公開されない場所に保管し、閲覧は有効期限つきのURLからに限っています。",
+            "<strong>会計ソフトとの連携：</strong>Money Forward・freee とは、利用者ご本人の許可（OAuth）を得て連携します。連携の鍵（トークン）は暗号化して保管しています。",
+            "<strong>記帳：</strong>読み取った内容は、利用者が確認してから記帳します。AIが勝手に記帳することはありません。",
+            "<strong>インボイス登録番号：</strong>LINEの画面には表示せず、会計ソフトにも転記しません。",
+            "<strong>AIの利用：</strong>読み取りには、OpenAI などのAIサービスを利用しています。",
+            "<strong>データの削除：</strong>LINEで「データ削除」と送ると、お預かりしたデータを削除できます。",
+        ])),
+        ("お問い合わせ", "\n".join([
+            p("LINEで<span class=\"cmd\">お問い合わせ</span>と送ってください。エラーが出たときは、表示されたエラーIDをそのまま送っていただくと、確認が早くなります。", True),
+            p('詳しくは、<a href="./privacy.html" class="font-bold text-brand-600 underline">プライバシーポリシー</a>・<a href="./terms.html" class="font-bold text-brand-600 underline">利用規約</a>もご覧ください。'),
+        ])),
+    ],
+))
+
+GUIDES.append(dict(
+    file="for-restaurants.html",
+    group="industry",
+    title="飲食店の経理を、LINEで",
+    desc="飲食店のオーナー・個人経営の方向け。食材の仕入れ、割り箸や洗剤などの消耗品、打ち合わせの飲食まで、レシートをLINEに送るだけで仕訳の候補にし、Money Forward・freee へ記帳できます。",
+    lead="食材の仕入れのレシートも、LINEに送るだけ。<br />飲食店の経理でよくある手間を減らします。",
+    faq=[
+        ("食材のレシートは仕入高になりますか？", "業種を「飲食店」に設定すると、精肉店・青果店・業務スーパーなどの食材のレシートを、最初から仕入高にします。違うときは「科目を変更」で直せます。"),
+        ("お店で使う消耗品と食材が一緒のレシートは？", "税率ごと（8%と10%）に分けて読み取ります。科目は、読み取り結果を確かめて必要なら直してから記帳します。"),
+        ("毎日のように同じお店で仕入れます。毎回操作が必要ですか？", "一度「仕入」にしたお店や、選んだ支払方法を覚えるため、2回目からは確認するだけで記帳できます。"),
+    ],
+    sections=[
+        ("飲食店の経理でよくある悩み", ul([
+            "毎日の仕入れのレシートがたまり、月末にまとめて入力している",
+            "食材（8%）と消耗品・お酒（10%）が1枚のレシートに混ざっている",
+            "食材が仕入なのか、差し入れなのか、私用なのか、後から分からなくなる",
+        ])),
+        ("撮るだけ経理でできること", ul([
+            "<strong>食材は用途を聞いて仕入高に：</strong>精肉店・青果店などのレシートは「お店の材料・仕入／社内の差し入れ／取引先への贈答／私用」から選べます。業種を「飲食店」にすると、最初から仕入高にします。",
+            "<strong>お店を覚える：</strong>一度「仕入」にしたお店は、次から質問せずに仕入高にします。支払方法も覚えます。",
+            "<strong>8%と10%を分けて記帳：</strong>税率ごとの内訳を読み取り、印字の消費税額と照らし合わせて確かめます。",
+            "<strong>打ち合わせの飲食：</strong>参加者をLINEで送ると摘要に残せます。1人あたりの金額の目安も出します。",
+            "<strong>そのほかの経費：</strong>ガス・電気・水道は水道光熱費、グルメサイトの掲載料は広告宣伝費など、飲食店でよくある科目にも対応しています。",
+        ])),
+        ("始め方", ol([
+            f'<a href="{LINE}" class="font-bold text-brand-600 underline">LINEで友だち追加</a>します（月20回まで無料、クレジットカード登録不要）。',
+            "最初の設定で、業種に「飲食店」を選びます（あとから「業種」と送っても変えられます）。",
+            "仕入れのレシートを撮って送ります。Money Forward・freee への記帳は PREMIUM プランで使えます。",
+        ])),
+    ],
+))
+
+GUIDES.append(dict(
+    file="for-beauty-salons.html",
+    group="industry",
+    title="美容室・サロンの経費管理を、LINEで",
+    desc="美容室・理容室・ネイル・エステなどのサロン向け。カラー剤やシャンプーなどの材料、店舗の家賃・光熱費、掲載サイトの料金まで、レシートをLINEに送るだけで仕訳の候補にし、会計ソフトへ記帳できます。",
+    lead="材料の仕入れも、店舗の固定費も、LINEに送るだけ。<br />サロンの経費管理の手間を減らします。",
+    faq=[
+        ("カラー剤やシャンプーなど、施術に使う材料の科目は？", "業種を「美容・理容・サロン」にすると、施術に使う材料は仕入高、タオルや清掃用品は消耗品費、という考え方を読み取りに生かします。"),
+        ("自宅サロンの家賃や電気代はどうしますか？", "「家事按分する」ボタンで、事業で使う割合を選ぶと、その割合の金額で記帳します。同じ支払先の2回目からは、前回の割合をワンタップで使えます。"),
+        ("スタッフへの差し入れは？", "従業員がいる設定なら、社内向けの差し入れは福利厚生費の候補を出します。従業員の有無は「従業員設定」で変えられます。"),
+    ],
+    sections=[
+        ("サロンの経費でよくある悩み", ul([
+            "材料・備品・店舗の費用など、種類の違うレシートが多い",
+            "ディーラーからの請求書（PDF）と、店頭で買ったレシートが混ざる",
+            "自宅サロンで、家賃や電気代のどこまでを経費にするか迷う",
+        ])),
+        ("撮るだけ経理でできること", ul([
+            "<strong>業種に合わせた科目：</strong>施術に使う材料は仕入高、タオル・清掃用品は消耗品費、店舗の賃料は地代家賃、電気・水道は水道光熱費、掲載サイトの料金は広告宣伝費、という考え方を読み取りに生かします。",
+            "<strong>PDFの請求書もそのまま：</strong>ディーラーからメールで届いた請求書PDFを、LINEにそのまま送れます。",
+            "<strong>家事按分：</strong>自宅サロンの家賃・電気代は、事業で使う割合を選んで記帳できます。",
+            "<strong>支払方法を覚える：</strong>同じお店の2回目からは、前回の支払方法で記帳の確認へ進めます。",
+        ])),
+        ("始め方", ol([
+            f'<a href="{LINE}" class="font-bold text-brand-600 underline">LINEで友だち追加</a>します（月20回まで無料、クレジットカード登録不要）。',
+            "最初の設定で、業種に「美容・サロン」を選びます。",
+            "レシート・請求書を送ります。Money Forward・freee への記帳は PREMIUM プランで使えます。",
+        ])),
+    ],
+))
+
+GUIDES.append(dict(
+    file="for-construction.html",
+    group="industry",
+    title="建設業・職人の経費処理を、LINEで",
+    desc="工務店・大工・電気工事・設備などの職人・一人親方向け。ホームセンターの資材、工具、現場への移動の燃料代まで、レシートをLINEに送るだけで仕訳の候補にし、会計ソフトへ記帳できます。",
+    lead="現場の合間に、レシートを撮って送るだけ。<br />資材・工具・燃料代の処理を短くします。",
+    faq=[
+        ("ホームセンターで買った資材の科目は？", "業種を「建設・工事・職人」にすると、工事に使う資材・部材・塗料は仕入高、10万円未満の工具や作業着は消耗品費、という考え方を読み取りに生かします。"),
+        ("高い工具や機械を買ったときは？", "金額によっては、消耗品費ではなく資産として扱うことがあります。判断に迷うときは、税理士等の専門家にご確認ください。"),
+        ("個人のカードで立て替えた分は？", "支払方法で「個人カード」を選ぶと、個人事業主なら事業主借（LINEの画面では「個人立替」）、法人なら短期借入金で記帳します。"),
+    ],
+    sections=[
+        ("建設業・職人の経理でよくある悩み", ul([
+            "現場ごとにホームセンターのレシートが増え、ポケットや車にたまる",
+            "資材・工具・燃料・駐車場など、科目の違うレシートが混ざる",
+            "個人のカードで立て替えた分の処理が分かりにくい",
+        ])),
+        ("撮るだけ経理でできること", ul([
+            "<strong>業種に合わせた科目：</strong>工事に使う資材は仕入高、10万円未満の工具・作業着は消耗品費、仕事の車のガソリンは車両費、資材置き場の賃料は地代家賃、という考え方を読み取りに生かします。",
+            "<strong>その場で撮って送る：</strong>現場の合間にLINEで送れば、レシートをなくす心配が減ります。何枚かまとめて送ることもできます。",
+            "<strong>立替の処理：</strong>支払方法を選ぶだけで、個人事業主・法人に合わせた貸方科目にします。",
+            "<strong>月末の確認：</strong>LINEで<span class=\"cmd\">未処理</span>と送ると、まだ記帳していないレシートを確認できます。",
+        ])),
+        ("始め方", ol([
+            f'<a href="{LINE}" class="font-bold text-brand-600 underline">LINEで友だち追加</a>します（月20回まで無料、クレジットカード登録不要）。',
+            "最初の設定で、業種に「建設・職人」を選びます。",
+            "レシートを撮って送ります。Money Forward・freee への記帳は PREMIUM プランで使えます。",
+        ])),
+    ],
+))
+
+GUIDES.append(dict(
+    file="for-freelancers.html",
+    group="industry",
+    title="フリーランス（IT・デザイン・ライター）の経費管理を、LINEで",
+    desc="エンジニア・デザイナー・ライターなどのフリーランス向け。クラウドサービスの月額、海外サービスの外貨の請求、書籍、コワーキング、自宅の家賃の按分まで、LINEに送るだけで仕訳の候補にし、会計ソフトへ記帳できます。",
+    lead="サブスクの請求書も、外貨のレシートも、LINEに送るだけ。<br />フリーランスの経費管理を短くします。",
+    faq=[
+        ("海外のクラウドサービスの外貨の請求は？", "外貨のレシート・請求書と分かったときは、円の金額を入力していただいてから記帳します。"),
+        ("メールで届く請求書PDFは？", "PDFのままLINEに送れます。文字が入ったPDFは文字から、スキャンしたPDFは画像として読み取ります。"),
+        ("自宅で仕事をしています。家賃や電気代は？", "「家事按分する」ボタンで、仕事で使う割合を選ぶと、その割合の金額で記帳します。"),
+    ],
+    sections=[
+        ("フリーランスの経費でよくある悩み", ul([
+            "毎月のサブスク・クラウドの請求書がメールに散らばっている",
+            "海外サービスの請求がドル建てで、円の金額の入力が面倒",
+            "自宅で仕事をしていて、家賃・電気代・通信費の按分に迷う",
+        ])),
+        ("撮るだけ経理でできること", ul([
+            "<strong>業種に合わせた科目：</strong>クラウド・ソフトの月額は通信費または支払手数料、仕事の本は新聞図書費、コワーキングは地代家賃、10万円未満の周辺機器は消耗品費、という考え方を読み取りに生かします。",
+            "<strong>PDFの請求書もそのまま：</strong>メールで届いた請求書PDFを、LINEにそのまま送れます。",
+            "<strong>外貨の請求：</strong>外貨と分かったときは、円の金額を入力してから記帳します。",
+            "<strong>家事按分：</strong>自宅の家賃・電気代・通信費は、仕事で使う割合を選んで記帳できます。",
+            "<strong>弥生会計にも：</strong>Money Forward・freee への記帳のほか、弥生会計向けのCSVも出力できます。",
+        ])),
+        ("始め方", ol([
+            f'<a href="{LINE}" class="font-bold text-brand-600 underline">LINEで友だち追加</a>します（月20回まで無料、クレジットカード登録不要）。',
+            "最初の設定で、業種に「IT・デザイン」を選びます。",
+            "レシートや請求書PDFを送ります。会計ソフトへの記帳・CSV出力は PREMIUM プランで使えます。",
+        ])),
+    ],
+))
+
+
 def jsonld(g):
     url = SITE + g["file"]
     return json.dumps({"@context": "https://schema.org", "@graph": [
-        {"@type": "Article", "headline": g["title"], "description": g["desc"], "url": url, "inLanguage": "ja",
+        {"@type": g.get("page_type", "Article"), "headline": g["title"], "description": g["desc"], "url": url, "inLanguage": "ja",
          "datePublished": "2026-11-28", "dateModified": "2026-11-28",
          "author": {"@type": "Organization", "name": "紬キャピタル合同会社"},
          "publisher": {"@id": SITE + "#organization"},
@@ -359,8 +523,17 @@ for g in GUIDES:
     faq_inner = "\n".join(
         (f'        <h3 class="font-bold text-stone-800{"" if i == 0 else " mt-6"}">{q}</h3>\n' + p(a)) for i, (q, a) in enumerate(g["faq"]))
     body += section("よくある質問", faq_inner)
-    others = "　／　".join(f'<a href="./{o["file"]}" class="font-bold text-brand-600 underline">{o["title"]}</a>' for o in GUIDES if o is not g)
+    group = g.get("group", "guide")
+    related = [o for o in GUIDES if o is not g and o.get("group", "guide") == group]
+    label = {"guide": "ほかの解説", "industry": "ほかの業種"}.get(group, "")
+    others = ("      <p class=\"mt-3 text-xs leading-6 text-stone-500\">" + label + "："
+              + "　／　".join(f'<a href="./{o["file"]}" class="font-bold text-brand-600 underline">{o["title"]}</a>'
+                             for o in related) + "</p>") if related and label else ""
+    disclaimer = "" if group == "about" else (
+        '      <p class="mt-6 text-xs leading-6 text-stone-500">この記事は一般的な考え方をまとめたもので、税務の助言ではありません。'
+        '実際の科目・処理は、事業の内容や会計方針によって変わります。判断に迷うときは、税理士等の専門家にご確認ください。</p>')
+    eyebrow = {"guide": "GUIDE", "industry": "FOR YOUR BUSINESS", "about": "ABOUT"}.get(group, "GUIDE")
     html = HEAD.format(title=g["title"], url=SITE + g["file"], desc=g["desc"], lead=g["lead"], jsonld=jsonld(g),
-                       body=body, line=LINE, others=others)
+                       body=body, line=LINE, others=others, disclaimer=disclaimer, eyebrow=eyebrow)
     (ROOT / g["file"]).write_text(html, encoding="utf-8")
     print("wrote", g["file"])
