@@ -52,10 +52,10 @@ def _text(fragment: str) -> str:
 
 
 def faq_items(page: str) -> list[tuple[str, str]]:
-    section = re.search(r'<section class="sec" id="faq">(.*?)</section>', page, re.S)
+    section = re.search(r'<section\b[^>]*\bid="faq"[^>]*>(.*?)</section>', page, re.S)
     if not section:
         raise SystemExit("index.html に #faq が見つかりません")
-    pairs = re.findall(r"<details(?: open)?><summary>(.*?)</summary><p>(.*?)</p></details>", section.group(1), re.S)
+    pairs = re.findall(r"<details\b[^>]*><summary\b[^>]*>((?:(?!</summary>).)*)</summary>\s*<p\b[^>]*>(.*?)</p>\s*</details>", section.group(1), re.S)
     return [(_text(q), _text(a)) for q, a in pairs]
 
 

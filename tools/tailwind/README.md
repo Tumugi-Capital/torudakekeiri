@@ -9,3 +9,15 @@
 cd tools/tailwind
 npx tailwindcss@3.4.17 -c tailwind.config.js -i input.css -o ../../assets/tailwind.css --minify
 ```
+
+## トップページ（index.html）
+
+トップページは `assets/index.css` を読み込みます（設定は `index.config.js`）。
+index.html で新しいクラス名を使ったときは、次を実行して作り直します。
+
+```sh
+cd tools/tailwind
+npx tailwindcss@3.4.17 -c index.config.js -i input.css -o ../../assets/index.css --minify
+```
+
+よくある質問を変えたら、`python3 tools/seo/update_structured_data.py` で検索エンジン向けの情報（JSON-LD）も作り直します。
