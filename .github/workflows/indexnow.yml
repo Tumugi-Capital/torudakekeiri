@@ -1,0 +1,24 @@
+name: IndexNow
+# main への push（LP の更新）のあと、検索エンジン（Bing など）へページの更新をすぐ知らせる。
+# GitHub Pages への反映を待ってから送る（反映前だと、鍵のファイルや新しいページがまだ見えない）。
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - 'sitemap.xml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Wait for GitHub Pages
+        run: sleep 150
+      - name: Notify IndexNow
+        run: python3 tools/seo/indexnow.py
