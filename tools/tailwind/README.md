@@ -21,3 +21,14 @@ npx tailwindcss@3.4.17 -c index.config.js -i input.css -o ../../assets/index.css
 ```
 
 よくある質問を変えたら、`python3 tools/seo/update_structured_data.py` で検索エンジン向けの情報（JSON-LD）も作り直します。
+
+## 共有用の画像・アイコン
+
+共有したときに出る画像（`og-image.png`）、ブラウザのタブのアイコン（`assets/favicon.svg`）、ホーム画面のアイコン（`assets/apple-touch-icon.png`）、LINE公式アカウントのアイコン（`tools/brand/line-profile-icon.png`）は、`tools/brand/` のキャラクターから作ります。
+
+```sh
+node tools/brand/render.js
+cp tools/brand/favicon.svg assets/favicon.svg
+```
+
+`og-image.png` を作り直したら、各ページの `og-image.png?v=3` の数字を1つ上げます（LINEやXが古い画像を覚えているため）。

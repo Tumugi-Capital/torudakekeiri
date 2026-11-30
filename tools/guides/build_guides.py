@@ -24,11 +24,8 @@ HEAD = """<!DOCTYPE html>
   <meta property="og:type" content="article" />
   <meta property="og:url" content="{url}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="og:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=2" />
-  <meta name="twitter:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=2" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
+  <meta property="og:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=3" />
+  <meta name="twitter:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=3" />
   <link rel="stylesheet" href="./assets/tailwind.css" />
   <style>
     body {{
@@ -47,6 +44,8 @@ HEAD = """<!DOCTYPE html>
   <script type="application/ld+json">
 {jsonld}
   </script>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
 </head>
 <body class="bg-brand-50 text-stone-700 leading-relaxed tracking-wide">
 
