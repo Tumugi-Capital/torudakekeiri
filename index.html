@@ -72,6 +72,10 @@
     "支払方法に応じた貸方科目（現金・事業用カード・個人カードの立替など）",
     "家事按分・外貨のレシート・複数枚のまとめて記帳・記帳の取り消し",
     "二重記帳の防止（通信が途切れたときも記帳済みかを確認）",
+    "証憑の月ごと・年ごとのZIP保存と、日付・金額・取引先での検索",
+    "税理士への資料の共有（証憑・一覧・仕訳CSVを1つのZIPにしてLINEで送る）",
+    "領収書の無い支払い（電車代・慶弔費など）の出金伝票PDF",
+    "売上・入金の記録と、会計ソフトへの記帳・入金の消し込み（PREMIUM）",
     "インボイス登録番号は画面に表示しない"
    ],
    "audience": {
@@ -285,6 +289,30 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "衆議院を通過し、参議院で審議中の法案（2027年4月から2年間、飲食料品の税率を1%にするもの）に合わせた準備を進めています。法案が成立した場合は、対象期間の日付のレシートを1%として読み取り・記帳できるようにします。内容は、成立した法律や会計ソフト各社の対応に合わせて見直します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ENTRYプランでも、送った証憑を手元に保存できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。ENTRYプランで送ったレシート・請求書は保管しており、LINEで「証憑ダウンロード 2026-11」と送ると、その月の画像・PDFと一覧（日付・金額・取引先など）を1つのZIPにまとめて保存できます。「探す」で日付・金額・取引先から探すこともできます。原本を捨ててよいかは、保存の運用によります。迷うときは税理士等にご確認ください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "領収書の無い支払い（電車代・香典など）は、どうすればよいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "「電車代 480円 A社訪問」のように、金額と用途をLINEで送ると記録できます。「出金伝票」と送ると、その月の領収書の無い記録を、出金伝票の形のPDFにまとめます。証憑のZIPにも入り、PREMIUMでは会計ソフトへの記帳のときに証憑として添付します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "税理士さんに資料を渡せますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "LINEで「税理士に共有」と送ると、その月の証憑と一覧（PREMIUMは仕訳のCSVも）を1つのZIPにまとめ、7日間有効のリンクを作ります。「LINEで送る」ボタンで税理士さんのトークを選ぶか、出てくる文面をコピーしてメールで送れます。"
      }
     },
     {
@@ -688,6 +716,8 @@
               <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>用途メモ・取引先の補足を読み取りに反映</span></li>
               <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>家事按分（事業割合の設定）</span></li>
               <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>勘定科目・税区分の確認</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>証憑の保管・月ごとのZIP保存・日付や金額で検索</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest-mid font-bold" aria-hidden="true">✓</span><span>出金伝票のPDF・税理士への資料の共有</span></li>
               <li class="flex items-start gap-2.5 text-muted"><span class="font-bold" aria-hidden="true">—</span><span>会計ソフトへの記帳・CSV出力は対象外</span></li>
               <li class="flex items-start gap-2.5 text-muted"><span class="font-bold" aria-hidden="true">—</span><span>証憑の添付は対象外</span></li>
             </ul>
@@ -710,6 +740,8 @@
               <li class="flex items-start gap-2.5 font-medium"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>freeeへの取引登録</span></li>
               <li class="flex items-start gap-2.5 font-medium"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>弥生会計向けCSV出力</span></li>
               <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>領収書画像の証憑添付</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>売上・入金の記帳と入金の消し込み</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>証憑のZIP保存・出金伝票・税理士への共有（仕訳CSV付き）</span></li>
               <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>外貨レシートの確認・画像品質のお知らせ</span></li>
             </ul>
           </div>
@@ -798,8 +830,12 @@
         <div class="bg-white border border-lineborder rounded-2xl p-5 shadow-card"><h3 class="text-sm font-bold text-ink mb-1.5">直した内容を、次回から反映</h3><p class="text-sm text-muted leading-relaxed">支払先の名前や勘定科目、支払方法を覚え、同じお店は次回から直した内容で表示します。</p></div>
       </div>
       <details class="more mt-6">
-        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">ほかの機能を見る（21件）</summary>
+        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">ほかの機能を見る（25件）</summary>
         <dl class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+          <div><dt class="font-bold text-ink">証憑をZIPで保存・日付や金額で検索</dt><dd class="text-muted leading-relaxed mt-0.5">LINEで「証憑ダウンロード 2026-11」と送ると、その月（年も可）に送ったレシート・請求書の画像やPDFを、日付・金額・取引先の一覧（Excelで開けるCSV）とあわせて1つのZIPにまとめます。「探す 2026-11 1000〜5000円 文具店」のように、日付・金額（範囲も可）・取引先で探すこともできます（ENTRY・PREMIUM）。</dd></div>
+          <div><dt class="font-bold text-ink">税理士さんへの資料を、LINEで1タップ</dt><dd class="text-muted leading-relaxed mt-0.5">「税理士に共有」と送ると、その月の証憑と一覧（PREMIUMは仕訳のCSVも）を1つのZIPにまとめ、7日間有効のリンクを作ります。「LINEで送る」ボタンで税理士さんのトークを選べば、そのまま渡せます。メール用の文面も出します（ENTRY・PREMIUM）。</dd></div>
+          <div><dt class="font-bold text-ink">領収書の無い支払いは、出金伝票のPDFに</dt><dd class="text-muted leading-relaxed mt-0.5">電車代・香典・ご祝儀など領収書が出ない支払いは、「電車代 480円 A社訪問」のように送って記録できます。「出金伝票」と送ると、その月の分を出金伝票の形のPDFにまとめます。証憑のZIPにも入り、PREMIUMでは記帳のときに証憑として添付します（ENTRY・PREMIUM）。</dd></div>
+          <div><dt class="font-bold text-ink">売上と入金も、LINEで記録</dt><dd class="text-muted leading-relaxed mt-0.5">「売上 A社 55,000円 12/5 制作費」と送ると売上を記録します。入金があったら「入金」と送って一覧から選ぶと入金済みにでき、未入金の請求もすぐわかります。PREMIUMは Money Forward・freee へ「売掛金／売上高」「普通預金／売掛金」を記帳し、弥生会計向けCSVにも入れます。</dd></div>
           <div><dt class="font-bold text-ink">取引先の入力・補足</dt><dd class="text-muted leading-relaxed mt-0.5">AIが読み取りにくい取引先名は、解析結果の「支払先を変更」から入力・修正できます。</dd></div>
           <div><dt class="font-bold text-ink">店名の読み違いを、英字の表記で確認</dt><dd class="text-muted leading-relaxed mt-0.5">店名がカタカナと英字の両方で印字されたレシートは、2つを照らし合わせます。「ビエトロ」のような濁点・半濁点の読み違いは、英字の表記（PIETRO）に合わせて自動で直し、直したことをお知らせします。</dd></div>
           <div><dt class="font-bold text-ink">用途メモを読み取りに反映</dt><dd class="text-muted leading-relaxed mt-0.5">「メモ: A社との打ち合わせ」のように送っておくと、レシートや請求書だけではわからない用途を、勘定科目の判断に生かせます。</dd></div>
@@ -861,13 +897,15 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <h2 class="text-xl sm:text-2xl font-bold text-ink mb-6">お知らせ</h2>
       <ul class="divide-y divide-lineborder text-sm">
+        <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.12.06</time><span class="text-muted">証憑をZIPでまとめて保存・日付や金額で探す機能、税理士さんへの資料の共有、売上と入金の記録、領収書の無い支払いの出金伝票（PDF）に対応しました。</span></li>
+        <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.12.05</time><span class="text-muted">家賃・通信費など毎月の経費を自動で記帳の候補にする機能と、外貨のレシートを取引日のTTMで円にする機能に対応しました。</span></li>
         <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.14</time><span class="text-muted">LINEのメニューを「写真を送る」中心にし、「撮り方のコツ」を加えました。店名がカタカナと英字で併記されたレシートの読み違いを、自動で確かめるようにしました。LINEの返信を、スマートフォンで読みやすい長さに見直しました。</span></li>
-        <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.10</time><span class="text-muted">会計ソフトの応答に時間がかかるときも、「記帳する」がすぐに反応し、結果をあとからお知らせするようにしました。</span></li>
-        <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.09</time><span class="text-muted">8%と10%が混ざったレシートの内訳の読み取りを改善しました。コンビニ・スーパーのレシートでは、人数の確認を省きました。</span></li>
       </ul>
       <details class="more mt-4">
-        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">過去のお知らせ（5件）</summary>
+        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">過去のお知らせ（7件）</summary>
         <ul class="divide-y divide-lineborder text-sm mt-3">
+          <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.10</time><span class="text-muted">会計ソフトの応答に時間がかかるときも、「記帳する」がすぐに反応し、結果をあとからお知らせするようにしました。</span></li>
+          <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.09</time><span class="text-muted">8%と10%が混ざったレシートの内訳の読み取りを改善しました。コンビニ・スーパーのレシートでは、人数の確認を省きました。</span></li>
           <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.08</time><span class="text-muted">飲食費・お酒・手土産の科目を、使い道に合わせて選べるようにしました。従業員の有無の設定にも対応しました。</span></li>
           <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.11.05</time><span class="text-muted">ポイントで一部を支払ったレシートを、実際に支払った金額で記帳するようにしました。</span></li>
           <li class="py-3 flex flex-col sm:flex-row gap-1 sm:gap-5"><time class="font-semibold text-forest flex-shrink-0">2026.07.09</time><span class="text-muted">PDF請求書のAI読み取りと、取引先情報の会計ソフト転記に対応しました。</span></li>
@@ -896,7 +934,7 @@
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>エラーが出た場合はどうすればよいですか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">LINEで「エラー」と送ると、よくある対処法を確認できます。エラーIDが表示された場合は、お問い合わせ時にそのIDをお知らせください。</p></details>
       </div>
       <details class="more mt-5">
-        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">ほかの質問を見る（10件）</summary>
+        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">ほかの質問を見る（13件）</summary>
         <div class="space-y-3 mt-4">
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>PDFの請求書をそのまま読み取れますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">はい。PDFで届いた請求書ファイルをLINEに送ると、AIが請求書の内容を読み取り、仕訳候補作成に進められます。紙の請求書を撮影するだけでなく、PDFファイルそのものを送れる点が特徴です。読み取り結果は記帳・CSV出力前に必ず確認できます。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>取引先名は入力・修正できますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">はい。AIで読み取りにくい取引先名や、請求書・領収書だけでは分かりにくい相手先をLINE上で入力・補足できます。記帳・CSV出力前に確認できる設計です。</p></details>
@@ -907,6 +945,9 @@
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>業種によって、勘定科目は変わりますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">同じような買い物でも、業種によって合う科目が違うことがあります。はじめに業種を選んでおくと、その業種でよくある科目の候補を出しやすくなります（11業種から選べます。LINEで「業種」と送って変更できます）。荷造運賃・地代家賃・広告宣伝費・水道光熱費にも対応しています。最終的な科目は、記帳の前にご自身で確認・変更できます。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>食材を買ったレシートは、どの科目になりますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">精肉店・青果店などの食材のレシートは、用途（お店の材料・仕入、社内の差し入れ、取引先への贈答、私用）を選ぶと、それに合った科目（仕入高・福利厚生費・交際費）にします。飲食店の方は、LINEで「業種」と送って「飲食店」を選ぶと、最初から仕入高にします。最終的な科目は、記帳の前にご自身で確認・変更できます。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>食料品の消費税が1%になった場合、対応しますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">衆議院を通過し、参議院で審議中の法案（2027年4月から2年間、飲食料品の税率を1%にするもの）に合わせた準備を進めています。法案が成立した場合は、対象期間の日付のレシートを1%として読み取り・記帳できるようにします。内容は、成立した法律や会計ソフト各社の対応に合わせて見直します。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>ENTRYプランでも、送った証憑を手元に保存できますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">はい。ENTRYプランで送ったレシート・請求書は保管しており、LINEで「証憑ダウンロード 2026-11」と送ると、その月の画像・PDFと一覧（日付・金額・取引先など）を1つのZIPにまとめて保存できます。「探す」で日付・金額・取引先から探すこともできます。原本を捨ててよいかは、保存の運用によります。迷うときは税理士等にご確認ください。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>領収書の無い支払い（電車代・香典など）は、どうすればよいですか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">「電車代 480円 A社訪問」のように、金額と用途をLINEで送ると記録できます。「出金伝票」と送ると、その月の領収書の無い記録を、出金伝票の形のPDFにまとめます。証憑のZIPにも入り、PREMIUMでは会計ソフトへの記帳のときに証憑として添付します。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>税理士さんに資料を渡せますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">LINEで「税理士に共有」と送ると、その月の証憑と一覧（PREMIUMは仕訳のCSVも）を1つのZIPにまとめ、7日間有効のリンクを作ります。「LINEで送る」ボタンで税理士さんのトークを選ぶか、出てくる文面をコピーしてメールで送れます。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>LINEの返信が遅い、または返らない場合は？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">LINE公式アカウントの月間通数上限や一時的な通信状況により、返信が遅れる場合があります。時間をおいて再度お試しください。β期間中は安定運用に向けて順次改善しています。</p></details>
         </div>
       </details>
