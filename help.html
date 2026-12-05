@@ -304,6 +304,7 @@
           <summary class="flex items-center justify-between gap-3 p-5 font-bold text-stone-800"><span>証憑（領収書画像）の保存について</span><span class="chevron text-brand-500">›</span></summary>
           <div class="border-t border-brand-50 p-5 text-sm leading-8 text-stone-600">
             <p>PREMIUM PLANでは、Money Forwardへの記帳時に領収書画像を証憑として添付、freeeではファイルボックスへのアップロードをサポートします。</p>
+            <p class="mt-3">ENTRY・PREMIUM PLANでは、送ったレシート・請求書を月ごと・年ごとのZIPで手元に保存できます（<span class="cmd">証憑ダウンロード 2026-11</span>）。日付・金額・取引先で探すこともできます（<span class="cmd">探す</span>）。電車代・香典のように領収書の無い支払いは、金額と用途を送って記録すると、<span class="cmd">出金伝票</span>で出金伝票のPDFを作れます。</p>
             <p class="mt-3">画像が小さい・不鮮明な場合は「証憑保存に不向きな可能性」をお知らせします。その場合は、スマホの標準カメラで明るい場所で撮り直し、「写真を送る」から送ってください。LINEで<span class="cmd">撮り方</span>と送ると、撮り方のコツを確認できます。</p>
             <p class="mt-3 rounded-2xl bg-brand-50 p-4 text-xs leading-6 text-stone-500">インボイス番号はLINE画面に表示しません（読み取り誤りによる誤解を避けるため）。番号の確認が必要な場合は、添付された領収書画像や原本をご確認ください。証憑対応はインボイス制度への完全対応を保証するものではありません。</p>
           </div>
@@ -426,6 +427,23 @@
                 </ul>
               </div>
               <div>
+                <p class="font-bold text-stone-700">証憑の保存・共有</p>
+                <ul class="mt-1 list-disc space-y-1 pl-5">
+                  <li><span class="cmd">証憑ダウンロード 2026-11</span> — その月（「2026」なら1年分）の画像・PDFと一覧（CSV）を1つのZIPで保存（24時間有効のリンク。ENTRY・PREMIUM）</li>
+                  <li><span class="cmd">探す 2026-11 1000〜5000円 文具店</span> — 日付・金額（範囲も可）・取引先で証憑を探す（ENTRY・PREMIUM）</li>
+                  <li><span class="cmd">税理士に共有</span> — その月の証憑と一覧（PREMIUMは仕訳CSVも）をZIPにし、「LINEで送る」で税理士さんへ渡す（7日間有効のリンク）</li>
+                  <li><span class="cmd">出金伝票</span> / <span class="cmd">出金伝票 2026-11</span> — 領収書の無い支払い（経費メモ）の出金伝票をPDFで作る</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-bold text-stone-700">売上・入金</p>
+                <ul class="mt-1 list-disc space-y-1 pl-5">
+                  <li><span class="cmd">売上 A社 55,000円 12/5 制作費</span> — 売上を記録（「8%」「非課税」なども書ける。PREMIUMは会計ソフトへ記帳）</li>
+                  <li><span class="cmd">売上</span> — 今月の売上と未入金の合計</li>
+                  <li><span class="cmd">入金</span> — 未入金の一覧から選んで入金済みにする（記帳済みならPREMIUMは入金も記帳）</li>
+                </ul>
+              </div>
+              <div>
                 <p class="font-bold text-stone-700">契約・サポート</p>
                 <ul class="mt-1 list-disc space-y-1 pl-5">
                   <li><span class="cmd">プラン</span> — 現在の契約プランを確認</li>
@@ -467,8 +485,8 @@
           <div class="border-t border-brand-50 p-5 text-sm leading-8 text-stone-600">
             <ul class="list-disc space-y-2 pl-5">
               <li><span class="font-bold">FREE PLAN — 0円</span>：友だち追加するだけで、月20回までAI解析（レシート画像・PDF請求書）と仕訳候補の確認を無料で試せます。クレジットカード登録は不要です。無料枠は毎月回復します。</li>
-              <li><span class="font-bold">ENTRY PLAN — 550円/月（税込）・年払い5,500円/年</span>：レシート画像・PDF請求書のAI解析、仕訳候補の作成、用途メモ・取引先入力、科目・税区分の確認。会計ソフト連携・証憑対応は含まれません。</li>
-              <li><span class="font-bold">PREMIUM PLAN — 1,100円/月（税込）・年払い11,000円/年</span>：ENTRYの内容に加えて、Money Forward記帳、freee取引登録、弥生会計CSV出力、領収書画像の証憑対応。</li>
+              <li><span class="font-bold">ENTRY PLAN — 550円/月（税込）・年払い5,500円/年</span>：レシート画像・PDF請求書のAI解析、仕訳候補の作成、用途メモ・取引先入力、科目・税区分の確認、証憑の保管（ZIPでの保存・検索）、出金伝票のPDF、税理士への共有。会計ソフト連携・証憑の添付は含まれません。</li>
+              <li><span class="font-bold">PREMIUM PLAN — 1,100円/月（税込）・年払い11,000円/年</span>：ENTRYの内容に加えて、Money Forward記帳、freee取引登録、弥生会計CSV出力、領収書画像の証憑添付、売上・入金の記帳、税理士への共有に仕訳CSVを付ける。</li>
             </ul>
             <p class="mt-3 font-bold text-brand-600">いずれも月額固定で、枚数による従量課金はありません。</p>
             <p class="mt-3">現在の契約プランはLINEで<span class="cmd">プラン</span>と送ると確認できます。お申し込みは、LINEで<span class="cmd">申し込み</span>と送ると表示されるボタンから（お使いのLINEとご契約が自動でつながります）。</p>

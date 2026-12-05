@@ -2,8 +2,8 @@
 <!-- 検索エンジンにページの一覧を知らせる。Google Search Console・Bing Webmaster Tools に、このファイルのURLを登録する。
      https://tumugi-capital.github.io/torudakekeiri/sitemap.xml -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tumugi-capital.github.io/torudakekeiri/</loc><lastmod>2026-11-28</lastmod><priority>1.0</priority></url>
-  <url><loc>https://tumugi-capital.github.io/torudakekeiri/help.html</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://tumugi-capital.github.io/torudakekeiri/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
+  <url><loc>https://tumugi-capital.github.io/torudakekeiri/help.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://tumugi-capital.github.io/torudakekeiri/guide-line-receipt.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://tumugi-capital.github.io/torudakekeiri/guide-industry-accounts.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://tumugi-capital.github.io/torudakekeiri/guide-accounting-software.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
