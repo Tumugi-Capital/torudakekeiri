@@ -19,11 +19,14 @@ SITE = "https://tumugi-capital.github.io/torudakekeiri/"
 LINE_ADD_URL = "https://lin.ee/8zc0VBd"
 
 # AI がそのまま引用できる、サービスの定義（ページ上部の「撮るだけ経理とは」と同じ内容）。
+# 似た名前のサービス（人が記帳を代行する外注・飲食店向けの日報など）と AI が取り違えないよう、
+# 運営会社・使う場所（LINE）・対象・「外注ではなくツール」であることを、定義の中に必ず入れる。
 DEFINITION = (
-    "撮るだけ経理は、LINEにレシート・領収書の写真やPDFの請求書を送るだけで、AIが日付・金額・支払先・"
-    "勘定科目・税区分を読み取って仕訳の候補にし、確認したうえでMoney Forward クラウド会計・freee会計へ"
-    "記帳できる、個人事業主・小規模事業者向けの経理アシスタントです。弥生会計向けのCSV出力にも対応し、"
-    "月20回まで無料で試せます。"
+    "撮るだけ経理は、紬キャピタル合同会社が運営する、LINEで使うAIの経理アシスタントです。LINEにレシート・領収書の"
+    "写真やPDFの請求書を送るだけで、AIが日付・金額・支払先・勘定科目・税区分を読み取って仕訳の候補にし、"
+    "確認したうえでMoney Forward クラウド会計・freee会計へ記帳できる、個人事業主・小規模事業者向けのサービスです。"
+    "弥生会計向けのCSV出力にも対応し、月20回まで無料で試せます。人が記帳を代行する外注（BPO）サービスではなく、"
+    "利用者がLINEで確かめて記帳するツールです。"
 )
 
 FEATURES = [
@@ -82,7 +85,8 @@ def build(page: str) -> dict:
                 "@id": org_id,
                 "name": "紬キャピタル合同会社",
                 "url": "https://tumugi-capital.github.io/homepage/",
-                "brand": {"@type": "Brand", "name": "撮るだけ経理"},
+                "legalName": "紬キャピタル合同会社",
+                "brand": {"@type": "Brand", "name": "撮るだけ経理", "url": SITE},
                 "publishingPrinciples": SITE + "tokushoho.html",
             },
             {
@@ -97,7 +101,14 @@ def build(page: str) -> dict:
                 "@type": "SoftwareApplication",
                 "@id": SITE + "#app",
                 "name": "撮るだけ経理",
-                "alternateName": ["とるだけけいり", "撮るだけ経理（LINEの経理アシスタント）"],
+                "alternateName": ["とるだけけいり", "撮るだけ経理（LINEの経理アシスタント）", "撮るだけ経理 LINE"],
+                "disambiguatingDescription": (
+                    "LINE公式アカウントで使う、個人事業主・小規模事業者向けのAIの経理アシスタント（紬キャピタル合同会社）。"
+                    "人が記帳を代行する外注サービスや、飲食店向けの日報サービスとは別のサービス。"
+                ),
+                "keywords": "撮るだけ経理, LINE, レシート, 領収書, 仕訳, AI, 個人事業主, freee, Money Forward, 弥生会計",
+                "provider": {"@id": org_id},
+                "isAccessibleForFree": True,
                 "applicationCategory": "BusinessApplication",
                 "applicationSubCategory": "会計・経理（レシート読み取り・仕訳）",
                 "operatingSystem": "LINE (iOS / Android / PC)",
