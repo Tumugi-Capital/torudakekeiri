@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>資産管理会社の受取配当金の仕訳｜源泉所得税と決算での扱い | 撮るだけ経理</title>
+  <link rel="canonical" href="https://tumugi-capital.github.io/torudakekeiri/guide-dividend-corporate.html" />
+  <meta name="description" content="法人（資産管理会社・投資会社）が上場株式の配当を受け取ったときの仕訳を、源泉所得税の分け方、決算での振り替え、所得税額控除・受取配当等の益金不算入とあわせてまとめました。" />
+  <meta property="og:title" content="資産管理会社の受取配当金の仕訳｜源泉所得税と決算での扱い | 撮るだけ経理" />
+  <meta property="og:description" content="法人（資産管理会社・投資会社）が上場株式の配当を受け取ったときの仕訳を、源泉所得税の分け方、決算での振り替え、所得税額控除・受取配当等の益金不算入とあわせてまとめました。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tumugi-capital.github.io/torudakekeiri/guide-dividend-corporate.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=3" />
+  <meta name="twitter:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=3" />
+  <link rel="stylesheet" href="./assets/tailwind.css" />
+  <style>
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+      -webkit-font-smoothing: antialiased; line-break: strict; word-break: normal; overflow-wrap: anywhere;
+    }
+    h1, h2 { font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif; letter-spacing: 0.04em; }
+    p, li, h1, h2, h3 { text-wrap: pretty; }
+    .dot-bg { background-image: radial-gradient(rgba(63, 98, 82, 0.14) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+    .cmd { display: inline-block; border-radius: 9999px; background: #eee9df; padding: 1px 10px; font-weight: 700; color: #263f35; font-size: 0.85em; }
+    table.guide-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    table.guide-table th, table.guide-table td { border-bottom: 1px solid #efe6d6; padding: 8px 6px; text-align: left; vertical-align: top; }
+    table.guide-table th { color: #1f3a2f; white-space: nowrap; }
+  </style>
+  <link rel="stylesheet" href="assets/subpage.css" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "資産管理会社の受取配当金の仕訳｜源泉所得税と決算での扱い",
+   "description": "法人（資産管理会社・投資会社）が上場株式の配当を受け取ったときの仕訳を、源泉所得税の分け方、決算での振り替え、所得税額控除・受取配当等の益金不算入とあわせてまとめました。",
+   "url": "https://tumugi-capital.github.io/torudakekeiri/guide-dividend-corporate.html",
+   "inLanguage": "ja",
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
+   "author": {
+    "@type": "Organization",
+    "name": "紬キャピタル合同会社"
+   },
+   "publisher": {
+    "@id": "https://tumugi-capital.github.io/torudakekeiri/#organization"
+   },
+   "about": {
+    "@id": "https://tumugi-capital.github.io/torudakekeiri/#app"
+   },
+   "mainEntityOfPage": "https://tumugi-capital.github.io/torudakekeiri/guide-dividend-corporate.html"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "法人の受取配当金から引かれる税金はいくらですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "上場株式の配当では、所得税と復興特別所得税をあわせて15.315%が源泉徴収されるのが一般的です。法人が受け取る上場株式の配当には、住民税（配当割）は課されません（2016年1月以降）。発行済株式の3%以上を持つ大口株主などは扱いが違います。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "源泉徴収された税金はどの科目にしますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "「仮払金」「仮払法人税等」などで記帳し、決算で「法人税、住民税及び事業税」へ振り替えるのが一般的です。法人税の申告で、所得税額控除として法人税から差し引けます。補助科目「源泉所得税」で分けておくと、合計がすぐわかります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "受取配当金は営業収益ですか、営業外収益ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "株式への投資が本業の会社なら営業収益、そうでなければ営業外収益（受取配当金）にするのが一般的です。会社の事業内容に合わせ、毎期同じ扱いにします。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "受取配当金に消費税はかかりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "配当は消費税の対象外（不課税）です。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "撮るだけ経理",
+     "item": "https://tumugi-capital.github.io/torudakekeiri/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "資産管理会社の受取配当金の仕訳｜源泉所得税と決算での扱い",
+     "item": "https://tumugi-capital.github.io/torudakekeiri/guide-dividend-corporate.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+</head>
+<body class="bg-brand-50 text-stone-700 leading-relaxed tracking-wide">
+
+  <nav class="sticky top-0 z-50 border-b border-brand-100 bg-white/95 px-4 py-3 backdrop-blur">
+    <div class="mx-auto flex max-w-2xl items-center justify-between gap-3">
+      <a href="./" class="flex items-center gap-2 text-sm font-extrabold text-stone-800"><i class="brand-mark" aria-hidden="true">⌁</i>撮るだけ経理</a>
+      <a href="./" class="rounded-full bg-brand-100 px-4 py-1.5 text-xs font-bold text-brand-700 transition hover:bg-brand-200">← サービス紹介へ戻る</a>
+    </div>
+  </nav>
+
+  <header class="relative overflow-hidden page-hero px-4 pb-10 pt-10 text-center shadow-sm dot-bg">
+    <div class="relative mx-auto max-w-2xl">
+      <span class="page-eyebrow">GUIDE</span>
+      <h1 class="text-2xl font-extrabold text-stone-800 sm:text-3xl">資産管理会社の受取配当金の仕訳｜源泉所得税と決算での扱い</h1>
+      <p class="mt-3 text-sm leading-7 text-stone-600">法人の受取配当金は、源泉徴収された税を分けて記帳します。<br />仕訳の形と、決算・申告で気をつけることをまとめました。</p>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-2xl px-4 pb-16 pt-4">
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">基本の仕訳</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <p>上場株式の配当 6,000円を受け取り、所得税・復興特別所得税 918円（15.315%）が源泉徴収されて、5,082円が入金された例です。</p>
+        <table class="guide-table"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>普通預金 5,082<br>仮払金（源泉所得税） 918</td><td>受取配当金 6,000</td></tr></tbody></table>
+        <p class="mt-3">収益は、源泉徴収される前の配当金額（6,000円）です。証券会社の「配当金のお知らせ（配当金計算書）」に、配当金額・源泉徴収税額・受取額が書かれています。摘要には、配当を出した会社（銘柄）の名前を入れておくと、あとで確認しやすくなります。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">決算での振り替え</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <p>期中に仮払金などで記帳した源泉所得税は、決算で法人税等へ振り替えます。</p>
+        <table class="guide-table"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>法人税、住民税及び事業税 918</td><td>仮払金（源泉所得税） 918</td></tr></tbody></table>
+        <p class="mt-3">法人税の申告では、この源泉所得税を法人税額から差し引けます（所得税額控除）。ただし、配当の計算期間の途中で株を取得した場合などは、持っていた期間に応じた分だけになります。銘柄ごとの源泉税・基準日・保有株数を一覧にしておくと、申告の準備が楽になります。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">受取配当等の益金不算入</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <p>法人が受け取る配当の一部は、法人税の計算で益金に入れなくてよいことになっています（受取配当等の益金不算入）。割合は、株式の持ち方で変わります。</p>
+        <table class="guide-table"><thead><tr><th>区分（持っている割合など）</th><th>益金不算入の割合</th></tr></thead><tbody><tr><td>完全子法人株式等（100%）</td><td>全額</td></tr><tr><td>関連法人株式等（3分の1超）</td><td>全額（負債利子の調整あり）</td></tr><tr><td>その他の株式等（5%超〜3分の1以下）</td><td>50%</td></tr><tr><td>非支配目的株式等（5%以下）</td><td>20%</td></tr></tbody></table>
+        <p class="mt-3">帳簿は上の仕訳のままで、申告書（別表）で調整します。上場株式を少しずつ持つ資産管理会社では、多くが非支配目的株式等（20%）にあたります。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">収益に入れる日</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <p>配当は、原則として配当の効力が生じた日の属する期の収益にします。上場株式の配当は、支払を受けた日の属する期に計上する方法を毎期続けて使うことも認められています。どちらにするかを決め、毎期同じにしましょう。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">LINEで記帳する</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <ol class="list-decimal space-y-2 pl-5">
+          <li>証券会社の「株式等配当金のお知らせ」のPDFを、撮るだけ経理のLINEにそのまま送る（コマンドは要りません）。</li>
+          <li>銘柄ごとに、支払日・配当金額・源泉税・受取額を読み取り、確認カードが出ます。最初に<span class="cmd">配当の科目</span>で、収益・入金先・源泉所得税の科目を選びます。</li>
+          <li>「会計ソフトへ記帳」を押すと、Money Forward・freee へ源泉税を分けた仕訳で記帳します（PREMIUMプラン）。</li>
+        </ol>
+        <p class="mt-3"><span class="cmd">配当集計</span>と送ると、その期の配当を銘柄ごとにまとめた集計表（Excelで開けるCSV）を作れます。税理士さんへの申告の資料にそのまま使えます。個人の方の配当は、事業の帳簿ではなく確定申告（配当所得）で扱うため、対象外です。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">よくある質問</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <h3 class="font-bold text-stone-800">法人の受取配当金から引かれる税金はいくらですか？</h3>
+        <p class="mt-3">上場株式の配当では、所得税と復興特別所得税をあわせて15.315%が源泉徴収されるのが一般的です。法人が受け取る上場株式の配当には、住民税（配当割）は課されません（2016年1月以降）。発行済株式の3%以上を持つ大口株主などは扱いが違います。</p>
+        <h3 class="font-bold text-stone-800 mt-6">源泉徴収された税金はどの科目にしますか？</h3>
+        <p class="mt-3">「仮払金」「仮払法人税等」などで記帳し、決算で「法人税、住民税及び事業税」へ振り替えるのが一般的です。法人税の申告で、所得税額控除として法人税から差し引けます。補助科目「源泉所得税」で分けておくと、合計がすぐわかります。</p>
+        <h3 class="font-bold text-stone-800 mt-6">受取配当金は営業収益ですか、営業外収益ですか？</h3>
+        <p class="mt-3">株式への投資が本業の会社なら営業収益、そうでなければ営業外収益（受取配当金）にするのが一般的です。会社の事業内容に合わせ、毎期同じ扱いにします。</p>
+        <h3 class="font-bold text-stone-800 mt-6">受取配当金に消費税はかかりますか？</h3>
+        <p class="mt-3">配当は消費税の対象外（不課税）です。</p>
+      </div>
+    </section>
+
+    <section class="pt-10">
+      <div class="rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <h2 class="text-lg font-extrabold text-stone-800">撮るだけ経理を試してみる</h2>
+        <p class="mt-3">撮るだけ経理は、LINEにレシート・領収書の写真やPDFの請求書を送るだけで、AIが仕訳の候補を作り、確認したうえでMoney Forward クラウド会計・freee会計へ記帳できる経理アシスタントです。月20回まで無料で試せます（クレジットカード登録不要）。</p>
+        <p class="mt-3"><a href="https://lin.ee/8zc0VBd" class="font-bold text-brand-600 underline">LINEで友だち追加して試す</a>　／　<a href="./help.html" class="font-bold text-brand-600 underline">ヘルプセンター</a>　／　<a href="./#pricing" class="font-bold text-brand-600 underline">料金プラン</a></p>
+      </div>
+      <p class="mt-6 text-xs leading-6 text-stone-500">この記事は一般的な考え方をまとめたもので、税務の助言ではありません。実際の科目・処理は、事業の内容や会計方針によって変わります。判断に迷うときは、税理士等の専門家にご確認ください。</p>
+      <p class="mt-3 text-xs leading-6 text-stone-500">ほかの解説：<a href="./guide-line-receipt.html" class="font-bold text-brand-600 underline">個人事業主がLINEでレシートを整理する方法</a>　／　<a href="./guide-industry-accounts.html" class="font-bold text-brand-600 underline">業種別・よくある経費と勘定科目の考え方</a>　／　<a href="./guide-accounting-software.html" class="font-bold text-brand-600 underline">freee・Money Forward・弥生へレシートを取り込む方法</a>　／　<a href="./guide-household-split.html" class="font-bold text-brand-600 underline">家事按分のやり方（自宅の家賃・電気代・スマホ代）</a>　／　<a href="./guide-invoice-basics.html" class="font-bold text-brand-600 underline">インボイス制度とレシートの見方（登録番号・経過措置）</a>　／　<a href="./guide-tax-return-checklist.html" class="font-bold text-brand-600 underline">確定申告前のレシート整理チェックリスト</a>　／　<a href="./guide-payment-voucher.html" class="font-bold text-brand-600 underline">出金伝票の書き方｜領収書が無い電車代・慶弔費の記録</a>　／　<a href="./guide-lost-receipt.html" class="font-bold text-brand-600 underline">領収書をなくしたときの経費の扱い</a>　／　<a href="./guide-accountant-share.html" class="font-bold text-brand-600 underline">税理士への月次資料の渡し方｜何を・いつ・どうやって</a>　／　<a href="./guide-accounts-receivable.html" class="font-bold text-brand-600 underline">個人事業主の売掛金と入金の記帳のしかた</a></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -47,6 +47,7 @@
 - [領収書をなくしたときの経費の扱い](https://tumugi-capital.github.io/torudakekeiri/guide-lost-receipt.html)
 - [税理士への月次資料の渡し方](https://tumugi-capital.github.io/torudakekeiri/guide-accountant-share.html)
 - [個人事業主の売掛金と入金の記帳](https://tumugi-capital.github.io/torudakekeiri/guide-accounts-receivable.html)
+- [資産管理会社の受取配当金の仕訳](https://tumugi-capital.github.io/torudakekeiri/guide-dividend-corporate.html)
 - [飲食店の経理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-restaurants.html)
 - [美容室・サロンの経費管理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-beauty-salons.html)
 - [建設業・職人の経費処理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-construction.html)
