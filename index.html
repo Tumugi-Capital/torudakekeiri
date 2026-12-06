@@ -910,6 +910,29 @@
   </section>
 
   <!-- お知らせ -->
+  <!--
+    利用者の声（感想が届いたら公開する）。
+    使い方：
+      1. 下の <article> を1件ずつ複製し、「業種・呼び名」と「感想」を書き換える（掲載の許可をもらった方だけ。実名は出さない）。
+      2. 感想が2件以上そろったら、<section> の hidden を消すと表示される。
+    作り話の感想は載せない（景品表示法・ステマ規制の対象になるため）。
+  -->
+  <section id="voices" class="py-16 sm:py-24 bg-white" hidden>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto text-center mb-10">
+        <p class="text-xs font-bold tracking-widest text-forest-mid uppercase">VOICES</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2">使っている方の声</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="bg-offwhite border border-lineborder rounded-2xl p-6 shadow-card">
+          <p class="text-sm text-ink leading-relaxed">「（ここに感想）」</p>
+          <p class="text-xs text-muted mt-4">（業種）・（呼び名）さん ／ （プラン）</p>
+        </article>
+      </div>
+      <p class="text-xs text-muted text-center mt-6">※個人の感想です。掲載の許可をいただいた方の声を、表現を変えずに載せています。</p>
+    </div>
+  </section>
+
   <section id="news" class="py-14 sm:py-20 bg-offwhite border-y border-lineborder">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <h2 class="text-xl sm:text-2xl font-bold text-ink mb-6">お知らせ</h2>
