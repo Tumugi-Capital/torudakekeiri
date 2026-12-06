@@ -58,9 +58,9 @@
         <h2 class="border-b-2 border-brand-100 pb-2 text-lg font-bold text-stone-800">1. 取得する情報</h2>
         <p class="mt-4 text-sm leading-8">本サービスは、サービス提供のため、以下の情報を取得する場合があります。</p>
         <ol class="mt-3 list-decimal space-y-2 pl-6 text-sm leading-8">
-          <li>ユーザー識別情報、LINEユーザーID、サービス内ユーザーID、Money Forward連携に必要な識別情報、Stripe決済に関連する顧客識別情報</li>
-          <li>ユーザーが送信する情報　領収書、レシート、請求書その他の画像またはテキスト情報、支払先、日付、金額、摘要、勘定科目、消費税区分、インボイス登録番号その他の会計処理に関連する情報</li>
-          <li>外部サービス連携情報　Money Forwardクラウド会計との連携に必要なアクセストークン、リフレッシュトークン、事業者情報、勘定科目情報、税区分情報、記帳結果情報</li>
+          <li>ユーザー識別情報、LINEユーザーID、サービス内ユーザーID、会計ソフト（Money Forward クラウド会計・freee会計）との連携に必要な識別情報、Stripe決済に関連する顧客識別情報</li>
+          <li>ユーザーが送信する情報　領収書、レシート、請求書その他の画像またはテキスト情報、支払先、日付、金額、摘要、勘定科目、消費税区分、インボイス登録番号、売上の取引先・金額・入金日その他の会計処理に関連する情報</li>
+          <li>外部サービス連携情報　Money Forward クラウド会計・freee会計との連携に必要なアクセストークン、リフレッシュトークン、事業者情報、勘定科目情報、税区分情報、取引先情報、口座情報（入金の記帳に使う口座の識別情報）、記帳結果情報</li>
           <li>決済関連情報　Stripeを通じて処理される決済状況、サブスクリプション状態、顧客ID、支払成功・失敗情報。なお、クレジットカード番号等の詳細な決済情報は、原則としてStripeが管理し、運営者は直接保持しません。</li>
           <li>利用状況・ログ情報　利用日時、利用回数、処理結果、エラー内容、記帳成功・失敗履歴、アクセスログ、端末・ブラウザ等に関する技術情報</li>
         </ol>
@@ -72,7 +72,7 @@
         <ol class="mt-3 list-decimal space-y-2 pl-6 text-sm leading-8">
           <li>本サービスの提供、本人確認、ユーザー管理のため</li>
           <li>領収書、レシート、請求書等の解析、仕訳候補、勘定科目候補、消費税区分候補、インボイス関連情報および各種確認アラートの生成のため</li>
-          <li>ユーザーの確認に基づき、Money Forwardクラウド会計その他の外部サービスへ記帳または連携するため</li>
+          <li>ユーザーの確認に基づき、Money Forward クラウド会計、freee会計その他の外部サービスへ記帳または連携するため</li>
           <li>サブスクリプション、決済、課金、無料利用枠の管理のため</li>
           <li>不具合、障害、エラー、問い合わせへの対応のため</li>
           <li>本サービスの品質改善、機能改善、利用状況分析のため</li>
@@ -85,7 +85,7 @@
       <section class="mt-10">
         <h2 class="border-b-2 border-brand-100 pb-2 text-lg font-bold text-stone-800">3. AI解析および外部サービスへの送信</h2>
         <p class="mt-4 text-sm leading-8">本サービスは、領収書、レシート、請求書等の画像またはテキスト情報を解析するため、OpenAIその他のAI関連サービスを利用する場合があります。</p>
-        <p class="mt-3 text-sm leading-8">また、本サービスは、Money Forwardクラウド会計、LINE、Stripe、Supabase、OpenAIその他の外部サービスを利用して提供されます。これらの外部サービスに対し、サービス提供に必要な範囲でユーザー情報または取引情報が送信される場合があります。</p>
+        <p class="mt-3 text-sm leading-8">また、本サービスは、Money Forward クラウド会計、freee会計、LINE、Stripe、Supabase、OpenAIその他の外部サービスを利用して提供されます。これらの外部サービスに対し、サービス提供に必要な範囲でユーザー情報または取引情報が送信される場合があります。</p>
       </section>
 
       <section class="mt-10">
@@ -126,7 +126,7 @@
 
       <section class="mt-10">
         <h2 class="border-b-2 border-brand-100 pb-2 text-lg font-bold text-stone-800">9. 外部サービスのプライバシーポリシー</h2>
-        <p class="mt-4 text-sm leading-8">本サービスは、LINE、Money Forwardクラウド会計、Stripe、OpenAI、Supabaseその他の外部サービスと連携して提供されます。これら外部サービスにおける情報の取扱いについては、各外部サービスの利用規約およびプライバシーポリシーをご確認ください。</p>
+        <p class="mt-4 text-sm leading-8">本サービスは、LINE、Money Forward クラウド会計、freee会計、Stripe、OpenAI、Supabaseその他の外部サービスと連携して提供されます。これら外部サービスにおける情報の取扱いについては、各外部サービスの利用規約およびプライバシーポリシーをご確認ください。</p>
       </section>
 
       <section class="mt-10">
@@ -152,7 +152,7 @@
           <p>メールアドレス： hndnyk@icloud.com</p>
           <p>所在地： 法令に基づき、本人から開示請求があった場合には、本人確認のうえ遅滞なく開示します。</p>
         </div>
-        <p class="mt-6 text-xs leading-6 text-stone-500">制定日： 2026年6月14日<br />最終改定日： 2026年6月14日</p>
+        <p class="mt-6 text-xs leading-6 text-stone-500">制定日： 2026年6月14日<br />最終改定日： 2026年12月6日</p>
       </section>
 
     </article>
