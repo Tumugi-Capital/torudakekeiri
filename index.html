@@ -336,6 +336,14 @@
     },
     {
      "@type": "Question",
+     "name": "株の配当金も記帳できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "法人の方はできます。証券会社の「株式等配当金のお知らせ」のPDFをそのままLINEに送ると、銘柄ごとに配当金額・源泉徴収された税・受取額を記録します。科目（収益・入金先・源泉所得税）は「配当の科目」で選べ、PREMIUMは会計ソフトへ源泉税を分けて記帳します。個人の配当は事業の帳簿に入れず確定申告で扱うため、対象外です。"
+     }
+    },
+    {
+     "@type": "Question",
      "name": "LINEの返信が遅い、または返らない場合は？",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -760,6 +768,7 @@
               <li class="flex items-start gap-2.5 font-medium"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>弥生会計向けCSV出力</span></li>
               <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>領収書画像の証憑添付</span></li>
               <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>売上・入金の記帳と入金の消し込み</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>株の受取配当金の記帳（法人・源泉税を分けて）</span></li>
               <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>証憑のZIP保存・出金伝票・税理士への共有（仕訳CSV付き）</span></li>
               <li class="flex items-start gap-2.5"><span class="text-forest font-bold" aria-hidden="true">✓</span><span>外貨レシートの確認・画像品質のお知らせ</span></li>
             </ul>
@@ -849,12 +858,13 @@
         <div class="bg-white border border-lineborder rounded-2xl p-5 shadow-card"><h3 class="text-sm font-bold text-ink mb-1.5">直した内容を、次回から反映</h3><p class="text-sm text-muted leading-relaxed">支払先の名前や勘定科目、支払方法を覚え、同じお店は次回から直した内容で表示します。</p></div>
       </div>
       <details class="more mt-6">
-        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">ほかの機能を見る（25件）</summary>
+        <summary class="inline-flex items-center text-sm font-bold text-forest border border-lineborder rounded-full px-5 py-2.5 bg-white">ほかの機能を見る（26件）</summary>
         <dl class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-sm">
           <div><dt class="font-bold text-ink">証憑をZIPで保存・日付や金額で検索</dt><dd class="text-muted leading-relaxed mt-0.5">LINEで「証憑ダウンロード 2026-11」と送ると、その月（年も可）に送ったレシート・請求書の画像やPDFを、日付・金額・取引先の一覧（Excelで開けるCSV）とあわせて1つのZIPにまとめます。「探す 2026-11 1000〜5000円 文具店」のように、日付・金額（範囲も可）・取引先で探すこともできます（ENTRY・PREMIUM）。</dd></div>
           <div><dt class="font-bold text-ink">税理士さんへの資料を、LINEで1タップ</dt><dd class="text-muted leading-relaxed mt-0.5">「税理士に共有」と送ると、その月の証憑と一覧（PREMIUMは仕訳のCSVも）を1つのZIPにまとめ、3日間有効のリンクを作ります。「LINEで送る」ボタンで税理士さんのトークを選べば、そのまま渡せます。メール用の文面も出します（ENTRY・PREMIUM）。</dd></div>
           <div><dt class="font-bold text-ink">領収書の無い支払いは、出金伝票のPDFに</dt><dd class="text-muted leading-relaxed mt-0.5">電車代・香典・ご祝儀など領収書が出ない支払いは、「電車代 480円 A社訪問」のように送って記録できます。「出金伝票」と送ると、その月の分を出金伝票の形のPDFにまとめます。証憑のZIPにも入り、PREMIUMでは記帳のときに証憑として添付します（ENTRY・PREMIUM）。</dd></div>
           <div><dt class="font-bold text-ink">売上と入金も、LINEで記録</dt><dd class="text-muted leading-relaxed mt-0.5">「売上 A社 55,000円 12/5 制作費」と送るか、自分が出した請求書のPDFを送ると（先に「売上の請求書」と送ります）、売上を記録します。入金があったら「入金」と送って一覧から選ぶと入金済みにでき、未入金の請求もすぐわかります。PREMIUMは Money Forward・freee へ「売掛金／売上高」「普通預金／売掛金」を記帳し、弥生会計向けCSVにも入れます。</dd></div>
+          <div><dt class="font-bold text-ink">株の配当金も、お知らせのPDFを送るだけ（法人）</dt><dd class="text-muted leading-relaxed mt-0.5">「株式等配当金のお知らせ」のPDFをLINEに送るだけで、銘柄ごとに配当金額（税引前）・源泉徴収された税・受取額を読み取り、記録します（SBI証券で確認済み）。PREMIUMは Money Forward・freee へ「普通預金・仮払金（源泉所得税）／営業収益（受取配当金）」のように源泉税を分けて記帳します。科目は会社ごとに選べ、補助科目にも対応します。摘要には配当を出した会社の名前が入ります（法人向け。個人の配当は確定申告で扱うため対象外）。</dd></div>
           <div><dt class="font-bold text-ink">取引先の入力・補足</dt><dd class="text-muted leading-relaxed mt-0.5">AIが読み取りにくい取引先名は、解析結果の「支払先を変更」から入力・修正できます。</dd></div>
           <div><dt class="font-bold text-ink">店名の読み違いを、英字の表記で確認</dt><dd class="text-muted leading-relaxed mt-0.5">店名がカタカナと英字の両方で印字されたレシートは、2つを照らし合わせます。「ビエトロ」のような濁点・半濁点の読み違いは、英字の表記（PIETRO）に合わせて自動で直し、直したことをお知らせします。</dd></div>
           <div><dt class="font-bold text-ink">用途メモを読み取りに反映</dt><dd class="text-muted leading-relaxed mt-0.5">「メモ: A社との打ち合わせ」のように送っておくと、レシートや請求書だけではわからない用途を、勘定科目の判断に生かせます。</dd></div>
@@ -991,6 +1001,7 @@
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>ENTRYプランでも、送った証憑を手元に保存できますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">はい。ENTRYプランで送ったレシート・請求書は保管しており、LINEで「証憑ダウンロード 2026-11」と送ると、その月の画像・PDFと一覧（日付・金額・取引先など）を1つのZIPにまとめて保存できます。「探す」で日付・金額・取引先から探すこともできます。原本を捨ててよいかは、保存の運用によります。迷うときは税理士等にご確認ください。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>領収書の無い支払い（電車代・香典など）は、どうすればよいですか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">「電車代 480円 A社訪問」のように、金額と用途をLINEで送ると記録できます。「出金伝票」と送ると、その月の領収書の無い記録を、出金伝票の形のPDFにまとめます。証憑のZIPにも入り、PREMIUMでは会計ソフトへの記帳のときに証憑として添付します。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>税理士さんに資料を渡せますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">LINEで「税理士に共有」と送ると、その月の証憑と一覧（PREMIUMは仕訳のCSVも）を1つのZIPにまとめ、3日間有効のリンクを作ります。「LINEで送る」ボタンで税理士さんのトークを選ぶか、出てくる文面をコピーしてメールで送れます。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>株の配当金も記帳できますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">法人の方はできます。証券会社の「株式等配当金のお知らせ」のPDFをそのままLINEに送ると、銘柄ごとに配当金額・源泉徴収された税・受取額を記録します。科目（収益・入金先・源泉所得税）は「配当の科目」で選べ、PREMIUMは会計ソフトへ源泉税を分けて記帳します。個人の配当は事業の帳簿に入れず確定申告で扱うため、対象外です。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>LINEの返信が遅い、または返らない場合は？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">LINE公式アカウントの月間通数上限や一時的な通信状況により、返信が遅れる場合があります。時間をおいて再度お試しください。β期間中は安定運用に向けて順次改善しています。</p></details>
         </div>
       </details>
