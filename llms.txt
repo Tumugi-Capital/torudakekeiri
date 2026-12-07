@@ -31,6 +31,8 @@
 - 売上・入金の記録、会計ソフトへの記帳と入金の消し込み（記帳はPREMIUM）
 - 株式等配当金のお知らせ（PDF）から受取配当金を記録し、源泉税を分けて記帳（法人向け・記帳はPREMIUM）
 - 株式 取引報告書（PDF）から株の売買を記録し、移動平均法で帳簿価額・売却損益を計算して記帳。売買の一覧と期末の持ち株の一覧（CSV）も（法人向け・記帳はPREMIUM）
+- 受取配当等の益金不算入額の目安（銘柄ごとの区分：非支配目的20%・その他50%・関連法人・完全子法人・対象外）を配当の集計表に表示（法人向け）
+- 期末の決算整理の仕訳の提案：法人住民税の均等割（都道府県分・市町村分）、法人税等の計上（中間納付・配当の源泉所得税の振替）（法人向け・記帳はPREMIUM）
 - 毎月の経費（家賃・サブスク）の自動の記帳候補、外貨は取引日のTTMで円に
 - インボイス登録番号は画面に表示しない
 
@@ -49,6 +51,9 @@
 - [税理士への月次資料の渡し方](https://tumugi-capital.github.io/torudakekeiri/guide-accountant-share.html)
 - [個人事業主の売掛金と入金の記帳](https://tumugi-capital.github.io/torudakekeiri/guide-accounts-receivable.html)
 - [資産管理会社の受取配当金の仕訳](https://tumugi-capital.github.io/torudakekeiri/guide-dividend-corporate.html)
+- [資産管理会社の株の売買の仕訳（移動平均法の帳簿価額と売却損益）](https://tumugi-capital.github.io/torudakekeiri/guide-securities-corporate.html)
+- [法人住民税の均等割の仕訳（都道府県分・市町村分と期末の未払計上）](https://tumugi-capital.github.io/torudakekeiri/guide-per-capita-tax.html)
+- [全ページの要点とよくある質問（AI向けのまとめ）](https://tumugi-capital.github.io/torudakekeiri/llms-full.txt)
 - [飲食店の経理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-restaurants.html)
 - [美容室・サロンの経費管理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-beauty-salons.html)
 - [建設業・職人の経費処理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-construction.html)
