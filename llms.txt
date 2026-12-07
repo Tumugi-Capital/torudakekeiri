@@ -51,6 +51,7 @@
 - [飲食店の経理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-restaurants.html)
 - [美容室・サロンの経費管理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-beauty-salons.html)
 - [建設業・職人の経費処理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-construction.html)
+- [資産管理会社・投資会社の経理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-asset-management.html)
 - [フリーランス（IT・デザイン・ライター）の経費管理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-freelancers.html)
 - [運営者とデータの扱いについて](https://tumugi-capital.github.io/torudakekeiri/about.html)
 - [特定商取引法に基づく表記](https://tumugi-capital.github.io/torudakekeiri/tokushoho.html)
