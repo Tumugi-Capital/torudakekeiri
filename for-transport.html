@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>運送・配達ドライバーの経費管理を、LINEで | 撮るだけ経理</title>
+  <link rel="canonical" href="https://tumugi-capital.github.io/torudakekeiri/for-transport.html" />
+  <meta name="description" content="軽貨物・配達・運送のドライバー向け。ガソリン・軽油、オイル交換・車検・タイヤ、高速道路の料金や駐車場代まで、レシートをLINEに送るだけで仕訳の候補にし、会計ソフトへ記帳できます。" />
+  <meta property="og:title" content="運送・配達ドライバーの経費管理を、LINEで | 撮るだけ経理" />
+  <meta property="og:description" content="軽貨物・配達・運送のドライバー向け。ガソリン・軽油、オイル交換・車検・タイヤ、高速道路の料金や駐車場代まで、レシートをLINEに送るだけで仕訳の候補にし、会計ソフトへ記帳できます。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tumugi-capital.github.io/torudakekeiri/for-transport.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=3" />
+  <meta name="twitter:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=3" />
+  <link rel="stylesheet" href="./assets/tailwind.css" />
+  <style>
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+      -webkit-font-smoothing: antialiased; line-break: strict; word-break: normal; overflow-wrap: anywhere;
+    }
+    h1, h2 { font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif; letter-spacing: 0.04em; }
+    p, li, h1, h2, h3 { text-wrap: pretty; }
+    .dot-bg { background-image: radial-gradient(rgba(63, 98, 82, 0.14) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+    .cmd { display: inline-block; border-radius: 9999px; background: #eee9df; padding: 1px 10px; font-weight: 700; color: #263f35; font-size: 0.85em; }
+    table.guide-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    table.guide-table th, table.guide-table td { border-bottom: 1px solid #efe6d6; padding: 8px 6px; text-align: left; vertical-align: top; }
+    table.guide-table th { color: #1f3a2f; white-space: nowrap; }
+  </style>
+  <link rel="stylesheet" href="assets/subpage.css" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "運送・配達ドライバーの経費管理を、LINEで",
+   "description": "軽貨物・配達・運送のドライバー向け。ガソリン・軽油、オイル交換・車検・タイヤ、高速道路の料金や駐車場代まで、レシートをLINEに送るだけで仕訳の候補にし、会計ソフトへ記帳できます。",
+   "url": "https://tumugi-capital.github.io/torudakekeiri/for-transport.html",
+   "inLanguage": "ja",
+   "abstract": "ガソリン・軽油・オイル交換・洗車・車検・タイヤなど、仕事で使う車の費用は「車両費」として読み取る。 高速道路の料金・駐車場代は「旅費交通費」、荷物の梱包材は「荷造運賃」。 仕事と私用で同じ車を使うときは、事業で使う割合を選んで家事按分できる。 Money Forward・freee への記帳は PREMIUM プラン。月20回まで無料で試せる。",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Organization",
+    "name": "紬キャピタル合同会社",
+    "url": "https://tumugi-capital.github.io/torudakekeiri/about.html"
+   },
+   "publisher": {
+    "@id": "https://tumugi-capital.github.io/torudakekeiri/#organization"
+   },
+   "about": {
+    "@id": "https://tumugi-capital.github.io/torudakekeiri/#app"
+   },
+   "mainEntityOfPage": "https://tumugi-capital.github.io/torudakekeiri/for-transport.html"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ガソリン代は車両費と旅費交通費のどちらですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "仕事で使う自分の車の燃料は車両費にするのが一般的です。撮るだけ経理では、業種を「運送・配達」にすると、車の費用を車両費として読み取ります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "領収書の出ない高速料金は？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ETCの利用明細を残し、金額と用途をLINEで送ると記録できます。月ごとに出金伝票のPDFにまとめることもできます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "業種を選ぶと、何が変わりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "AIがレシートを読み取るときに、その業種でよくある経費と科目の考え方を判断材料にします。業種と関係のない私用の買い物は、業種に寄せずに内容どおりに判断します。科目は記帳の前にいつでも直せます。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "撮るだけ経理",
+     "item": "https://tumugi-capital.github.io/torudakekeiri/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "運送・配達ドライバーの経費管理を、LINEで",
+     "item": "https://tumugi-capital.github.io/torudakekeiri/for-transport.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+</head>
+<body class="bg-brand-50 text-stone-700 leading-relaxed tracking-wide">
+
+  <nav class="sticky top-0 z-50 border-b border-brand-100 bg-white/95 px-4 py-3 backdrop-blur">
+    <div class="mx-auto flex max-w-2xl items-center justify-between gap-3">
+      <a href="./" class="flex items-center gap-2 text-sm font-extrabold text-stone-800"><i class="brand-mark" aria-hidden="true">⌁</i>撮るだけ経理</a>
+      <a href="./" class="rounded-full bg-brand-100 px-4 py-1.5 text-xs font-bold text-brand-700 transition hover:bg-brand-200">← サービス紹介へ戻る</a>
+    </div>
+  </nav>
+
+  <header class="relative overflow-hidden page-hero px-4 pb-10 pt-10 text-center shadow-sm dot-bg">
+    <div class="relative mx-auto max-w-2xl">
+      <span class="page-eyebrow">FOR YOUR BUSINESS</span>
+      <h1 class="text-2xl font-extrabold text-stone-800 sm:text-3xl">運送・配達ドライバーの経費管理を、LINEで</h1>
+      <p class="mt-3 text-sm leading-7 text-stone-600">給油のレシートも、高速代も、LINEに送るだけ。<br />ドライバーの経費管理を短くします。</p>
+      <p class="mt-3 text-xs text-stone-500">更新日：<time datetime="2026-12-08">2026年12月8日</time>　運営：<a href="./about.html" class="underline">紬キャピタル合同会社</a></p>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-2xl px-4 pb-16 pt-4">
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">要点</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <ul class="list-disc space-y-1 pl-5">
+          <li>ガソリン・軽油・オイル交換・洗車・車検・タイヤなど、仕事で使う車の費用は「車両費」として読み取る。</li>
+          <li>高速道路の料金・駐車場代は「旅費交通費」、荷物の梱包材は「荷造運賃」。</li>
+          <li>仕事と私用で同じ車を使うときは、事業で使う割合を選んで<a href="./glossary.html#term-12" class="underline decoration-dotted">家事按分</a>できる。</li>
+          <li>Money Forward・freee への記帳は PREMIUM プラン。月20回まで無料で試せる。</li>
+        </ul>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">運送・配達の経理でよくある悩み</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <ul class="list-disc space-y-1 pl-5">
+          <li>給油・駐車場・高速代のレシートが毎日のようにたまる</li>
+          <li>車両費と旅費交通費の分け方に迷う</li>
+          <li>仕事と私用で同じ車を使っていて、按分が分かりにくい</li>
+        </ul>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">撮るだけ経理でできること</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <ul class="list-disc space-y-1 pl-5">
+          <li><strong>業種に合わせた科目：</strong>燃料・オイル交換・洗車・車検・タイヤは車両費、高速料金・駐車場は旅費交通費、梱包材は荷造運賃として読み取ります。</li>
+          <li><strong>その場で送る：</strong>給油のたびにLINEで送れば、レシートをなくす心配が減ります。何枚かまとめて送ることもできます。</li>
+          <li><strong>家事按分：</strong>仕事と私用で使う車の費用は、事業で使う割合を選んで記帳できます。</li>
+          <li><strong>領収書の無い支払い：</strong>「駐車場 500円 配達先」のように送ると記録でき、<a href="./glossary.html#term-4" class="underline decoration-dotted">出金伝票</a>のPDFにまとめられます。</li>
+        </ul>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">始め方</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <ol class="list-decimal space-y-2 pl-5">
+          <li><a href="https://lin.ee/8zc0VBd" class="font-bold text-brand-600 underline">LINEで友だち追加</a>します（月20回まで無料、クレジットカード登録不要）。</li>
+          <li>最初の設定で、業種に「運送・配達・ドライバー」を選びます（あとから「業種」と送っても変えられます）。</li>
+          <li>レシート・請求書を撮って送ります。Money Forward・freee への記帳と弥生会計向けのCSVは PREMIUM プランで使えます。</li>
+        </ol>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">よくある質問</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <h3 class="font-bold text-stone-800">ガソリン代は車両費と旅費交通費のどちらですか？</h3>
+        <p class="mt-3">仕事で使う自分の車の燃料は車両費にするのが一般的です。撮るだけ経理では、業種を「運送・配達」にすると、車の費用を車両費として読み取ります。</p>
+        <h3 class="font-bold text-stone-800 mt-6">領収書の出ない高速料金は？</h3>
+        <p class="mt-3">ETCの利用明細を残し、金額と用途をLINEで送ると記録できます。月ごとに出金伝票のPDFにまとめることもできます。</p>
+        <h3 class="font-bold text-stone-800 mt-6">業種を選ぶと、何が変わりますか？</h3>
+        <p class="mt-3">AIがレシートを読み取るときに、その業種でよくある経費と科目の考え方を判断材料にします。業種と関係のない私用の買い物は、業種に寄せずに内容どおりに判断します。科目は記帳の前にいつでも直せます。</p>
+      </div>
+    </section>
+
+    <section class="pt-10">
+      <div class="rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <h2 class="text-lg font-extrabold text-stone-800">撮るだけ経理を試してみる</h2>
+        <p class="mt-3">撮るだけ経理は、LINEにレシート・領収書の写真やPDFの請求書を送るだけで、AIが仕訳の候補を作り、確認したうえでMoney Forward クラウド会計・freee会計へ記帳できる経理アシスタントです。月20回まで無料で試せます（クレジットカード登録不要）。</p>
+        <p class="mt-3"><a href="https://lin.ee/8zc0VBd" class="font-bold text-brand-600 underline">LINEで友だち追加して試す</a>　／　<a href="./help.html" class="font-bold text-brand-600 underline">ヘルプセンター</a>　／　<a href="./#pricing" class="font-bold text-brand-600 underline">料金プラン</a></p>
+      </div>
+      <p class="mt-6 text-xs leading-6 text-stone-500">この記事は一般的な考え方をまとめたもので、税務の助言ではありません。実際の科目・処理は、事業の内容や会計方針によって変わります。判断に迷うときは、税理士等の専門家にご確認ください。</p>
+      <p class="mt-3 text-xs leading-6 text-stone-500">ほかの業種：<a href="./for-restaurants.html" class="font-bold text-brand-600 underline">飲食店の経理を、LINEで</a>　／　<a href="./for-beauty-salons.html" class="font-bold text-brand-600 underline">美容室・サロンの経費管理を、LINEで</a>　／　<a href="./for-construction.html" class="font-bold text-brand-600 underline">建設業・職人の経費処理を、LINEで</a>　／　<a href="./for-asset-management.html" class="font-bold text-brand-600 underline">資産管理会社・投資会社の経理を、LINEで</a>　／　<a href="./for-freelancers.html" class="font-bold text-brand-600 underline">フリーランス（IT・デザイン・ライター）の経費管理を、LINEで</a>　／　<a href="./for-retail.html" class="font-bold text-brand-600 underline">小売店・ネットショップの経理を、LINEで</a>　／　<a href="./for-professionals.html" class="font-bold text-brand-600 underline">士業・コンサルタント・講師の経費管理を、LINEで</a>　／　<a href="./for-medical-care.html" class="font-bold text-brand-600 underline">治療院・介護事業の経費管理を、LINEで</a>　／　<a href="./for-agriculture.html" class="font-bold text-brand-600 underline">農家の経費管理を、LINEで（種苗費・肥料費・農薬衛生費にも対応）</a>　／　<a href="./for-schools.html" class="font-bold text-brand-600 underline">教室・スクール運営の経費管理を、LINEで</a></p>
+    </section>
+  </main>
+</body>
+</html>
