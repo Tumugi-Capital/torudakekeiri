@@ -4,10 +4,10 @@
 <meta name="color-scheme" content="only light" />
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>撮るだけ経理 - レシートもPDF請求書もLINEでAI読み取り</title>
-<meta name="description" content="撮るだけ経理は、LINEに領収書・レシート画像を送るだけでなく、PDFで届いた請求書もそのまま送信してAI読み取りできる会計入力アシスタントです。友だち追加だけで月20回まで無料でAI解析を試せます（クレジットカード登録不要）。取引先入力、科目・税区分の確認、Money Forward・freeeへの記帳、弥生会計CSV出力までサポート。" />
-<meta property="og:title" content="撮るだけ経理｜経理の入力は、LINEに送るだけ。" />
-<meta property="og:description" content="領収書・レシート画像だけでなく、PDFで届いた請求書もLINEにそのまま送ってAI読み取り。友だち追加だけで月20回まで無料で試せます。Money Forward・freee記帳、弥生会計CSV出力までサポート。" />
+<title>撮るだけ経理｜LINEに領収書・レシートを送るだけでAIが仕訳（freee・マネーフォワード・弥生）</title>
+<meta name="description" content="LINEに領収書・レシートの写真やPDFの請求書を送るだけで、AIが日付・金額・勘定科目・税区分を読み取って仕訳の候補を作り、確認してから freee・マネーフォワード クラウド会計へ記帳（弥生会計はCSV）。個人事業主・小規模法人向け。月20回まで無料、アプリのインストール不要。" />
+<meta property="og:title" content="撮るだけ経理｜LINEに領収書を送るだけでAIが仕訳" />
+<meta property="og:description" content="LINEに領収書・レシート・PDFの請求書を送るだけで、AIが仕訳の候補を作り、freee・マネーフォワードへ記帳。個人事業主・小規模法人向け。月20回まで無料。" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://tumugi-capital.github.io/torudakekeiri/" />
 <meta property="og:site_name" content="撮るだけ経理" />
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="撮るだけ経理：経理の入力は、LINEに送るだけ。レシートの写真を送ると、AIが日付・金額・勘定科目まで読み取ります。" />
 <meta name="twitter:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=3" />
-<meta name="twitter:title" content="撮るだけ経理｜経理の入力は、LINEに送るだけ。" />
+<meta name="twitter:title" content="撮るだけ経理｜LINEに領収書を送るだけでAIが仕訳" />
 <meta name="theme-color" content="#14452F" />
 <!-- 見た目のCSSを、下の構造化データ（約10KB）を読む前から取りに行く（最初の表示を少し早める）。 -->
 <link rel="preload" href="./assets/index.css" as="style" />
@@ -318,6 +318,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "精肉店・青果店などの食材のレシートは、用途（お店の材料・仕入、社内の差し入れ、取引先への贈答、私用）を選ぶと、それに合った科目（仕入高・福利厚生費・交際費）にします。飲食店の方は、LINEで「業種」と送って「飲食店」を選ぶと、最初から仕入高にします。最終的な科目は、記帳の前にご自身で確認・変更できます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "電子帳簿保存法には対応していますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "撮るだけ経理は、電子帳簿保存法の保存の要件を満たすことを保証するサービスではありません（JIIMAの認証も受けていません）。送ったレシート・請求書の画像は、PREMIUMでは Money Forward・freee への記帳のときに証憑として添付され、ENTRY・PREMIUMでは日付・金額・取引先で探せる形で保管します。電子帳簿保存法に沿った保存は、会計ソフト側の対応機能と設定で行ってください。紙の原本は、要件を満たして保存できていることを確かめるまで捨てないでください。メールで受け取ったPDFの請求書などの電子取引のデータは、元のデータも電子のまま保存しておきましょう。"
      }
     },
     {
@@ -949,29 +957,6 @@
   </section>
 
   <!-- お知らせ -->
-  <!--
-    利用者の声（感想が届いたら公開する）。
-    使い方：
-      1. 下の <article> を1件ずつ複製し、「業種・呼び名」と「感想」を書き換える（掲載の許可をもらった方だけ。実名は出さない）。
-      2. 感想が2件以上そろったら、<section> の hidden を消すと表示される。
-    作り話の感想は載せない（景品表示法・ステマ規制の対象になるため）。
-  -->
-  <section id="voices" class="py-16 sm:py-24 bg-white" hidden>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mx-auto text-center mb-10">
-        <p class="text-xs font-bold tracking-widest text-forest-mid uppercase">VOICES</p>
-        <h2 class="text-2xl sm:text-3xl font-bold text-ink mt-2">使っている方の声</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <article class="bg-offwhite border border-lineborder rounded-2xl p-6 shadow-card">
-          <p class="text-sm text-ink leading-relaxed">「（ここに感想）」</p>
-          <p class="text-xs text-muted mt-4">（業種）・（呼び名）さん ／ （プラン）</p>
-        </article>
-      </div>
-      <p class="text-xs text-muted text-center mt-6">※個人の感想です。掲載の許可をいただいた方の声を、表現を変えずに載せています。</p>
-    </div>
-  </section>
-
   <section id="news" class="py-14 sm:py-20 bg-offwhite border-y border-lineborder">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <h2 class="text-xl sm:text-2xl font-bold text-ink mb-6">お知らせ</h2>
@@ -1025,6 +1010,7 @@
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>会計ソフトが混み合っている・メンテナンス中のときは？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">Money Forward・freee 側が一時的に応答しないときは、「つながりませんでした。連携はそのままで大丈夫です」とお知らせします。少し待って、もう一度記帳ボタンを押してください。連携のやり直しをお願いするのは、連携が本当に切れたときだけです。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>業種によって、勘定科目は変わりますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">同じような買い物でも、業種によって合う科目が違うことがあります。はじめに業種を選んでおくと、その業種でよくある科目の候補を出しやすくなります（11業種から選べます。LINEで「業種」と送って変更できます）。荷造運賃・地代家賃・広告宣伝費・水道光熱費にも対応しています。最終的な科目は、記帳の前にご自身で確認・変更できます。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>食材を買ったレシートは、どの科目になりますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">精肉店・青果店などの食材のレシートは、用途（お店の材料・仕入、社内の差し入れ、取引先への贈答、私用）を選ぶと、それに合った科目（仕入高・福利厚生費・交際費）にします。飲食店の方は、LINEで「業種」と送って「飲食店」を選ぶと、最初から仕入高にします。最終的な科目は、記帳の前にご自身で確認・変更できます。</p></details>
+        <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>電子帳簿保存法には対応していますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">撮るだけ経理は、電子帳簿保存法の保存の要件を満たすことを保証するサービスではありません（JIIMAの認証も受けていません）。送ったレシート・請求書の画像は、PREMIUMでは Money Forward・freee への記帳のときに証憑として添付され、ENTRY・PREMIUMでは日付・金額・取引先で探せる形で保管します。電子帳簿保存法に沿った保存は、会計ソフト側の対応機能と設定で行ってください。紙の原本は、要件を満たして保存できていることを確かめるまで捨てないでください。メールで受け取ったPDFの請求書などの電子取引のデータは、元のデータも電子のまま保存しておきましょう。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>食料品の消費税が1%になった場合、対応しますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">衆議院を通過し、参議院で審議中の法案（2027年4月から2年間、飲食料品の税率を1%にするもの）に合わせた準備を進めています。法案が成立した場合は、対象期間の日付のレシートを1%として読み取り・記帳できるようにします。内容は、成立した法律や会計ソフト各社の対応に合わせて見直します。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>ENTRYプランでも、送った証憑を手元に保存できますか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">はい。ENTRYプランで送ったレシート・請求書は保管しており、LINEで「証憑ダウンロード 2026-11」と送ると、その月の画像・PDFと一覧（日付・金額・取引先など）を1つのZIPにまとめて保存できます。「探す」で日付・金額・取引先から探すこともできます。原本を捨ててよいかは、保存の運用によります。迷うときは税理士等にご確認ください。</p></details>
         <details class="qa border border-lineborder rounded-xl bg-white"><summary class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-ink hover:bg-offwhite/70"><span>領収書の無い支払い（電車代・香典など）は、どうすればよいですか？</span><svg class="qa-icon w-5 h-5 text-muted flex-shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="px-5 sm:px-6 pb-5 pt-3 text-sm text-muted leading-relaxed border-t border-lineborder/70">「電車代 480円 A社訪問」のように、金額と用途をLINEで送ると記録できます。「出金伝票」と送ると、その月の領収書の無い記録を、出金伝票の形のPDFにまとめます。証憑のZIPにも入り、PREMIUMでは会計ソフトへの記帳のときに証憑として添付します。</p></details>
