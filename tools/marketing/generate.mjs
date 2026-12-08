@@ -132,8 +132,8 @@ export function buildPack({ current, previous = null, sourceCommit, baseCommit =
   posts.push(xDraft('story', '④ 非エンジニア開発ストーリー', f
     ? `専門用語に迷う時間を、少しでも減らしたい。\n非エンジニアとして考えるのは「${f['解決する利用者の悩み']}」という使う側の困りごと。\n撮るだけ経理を、日々の経理に役立つものへ。${tags}` : null, ev,
     ['非エンジニアという経歴・開発動機は本人確認が必要。実体験・実績を捏造しない。']));
-  posts.push(xDraft('beta', '⑤ β利用者募集',
-    `領収書や請求書の入力に手間を感じている個人事業主・小規模法人の方へ。\n「撮るだけ経理」のβ利用にご協力いただける方を募集します。\nご案内は @TsumugiCapital まで。${tags}`, [],
+  posts.push(xDraft('beta', '⑤ 利用者の声・モニター募集',
+    `領収書や請求書の入力に手間を感じている個人事業主・小規模法人の方へ。\n「撮るだけ経理」を使って、ご意見をお寄せいただける方を募集します。\nご案内は @TsumugiCapital まで。${tags}`, [],
     ['公開直前に募集の継続、受付方法、人数・料金・利用条件を確認。募集案は確定情報ではない。']));
   const demo = { title: '③ 15秒デモ動画台本', evidence: ev,
     review_status: selected ? '要レビュー' : '見送り',
