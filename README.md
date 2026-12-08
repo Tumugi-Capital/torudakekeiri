@@ -21,6 +21,6 @@
 
 ## 広報・販促案の自動生成
 
-`MARKETING_CHANGELOG.md` の前回差分から、@TsumugiCapital向けのX投稿案・15秒デモ台本・開発ストーリー・β募集・LP/FAQ文案を毎週月曜9:17（日本時間）に生成します。実装済み／テスト中／構想を分離し、GitHub ActionsのSummaryと成果物でレビューできます。Xへの直接投稿は行いません。外部AI APIキーは不要です。
+`MARKETING_CHANGELOG.md` の前回差分から、@TsumugiCapital向けのX投稿案・15秒デモ台本・開発ストーリー・利用者の声・モニター募集・LP/FAQ文案を毎週月曜9:17（日本時間）に生成します。実装済み／テスト中／構想を分離し、GitHub ActionsのSummaryと成果物でレビューできます。Xへの直接投稿は行いません。外部AI APIキーは不要です。
 
 導入、手動実行、レビュー、変更履歴の書式、基準点の復旧については [広報自動化の運用手順](docs/MARKETING_AUTOMATION.md) を参照してください。
