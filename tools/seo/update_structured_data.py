@@ -5,6 +5,8 @@ AI検索（ChatGPT・Perplexity・Gemini・Google の AI による概要）や�
 FAQ を足したり直したりしたら、このスクリプトを実行し直す。
 
     python3 tools/seo/update_structured_data.py
+
+ヘルプセンター（help.html）の「はじめに」の手順も、HowTo として同じスクリプトで作り直す。
 """
 from __future__ import annotations
 
@@ -42,6 +44,11 @@ FEATURES = [
     "税理士への資料の共有（証憑・一覧・仕訳CSVを1つのZIPにしてLINEで送る）",
     "領収書の無い支払い（電車代・慶弔費など）の出金伝票PDF",
     "売上・入金の記録と、会計ソフトへの記帳・入金の消し込み（PREMIUM）",
+    "法人の受取配当金：配当金のお知らせ（PDF・写真）から、源泉所得税を分けて記帳（PREMIUM）",
+    "受取配当等の益金不算入額の目安（銘柄ごとの区分）を入れた配当の集計表",
+    "法人の株の売買：取引報告書（PDF）から、移動平均法の帳簿価額と売却損益まで計算して記帳（PREMIUM）",
+    "決算用の株の売買の一覧と期末の持ち株の一覧（CSV）",
+    "期末の決算整理の仕訳の提案：法人住民税の均等割（都道府県分・市町村分）、法人税等の計上（中間納付・源泉所得税の振替）",
     "インボイス登録番号は画面に表示しない",
 ]
 
@@ -87,7 +94,10 @@ def build(page: str) -> dict:
                 "url": "https://tumugi-capital.github.io/homepage/",
                 "legalName": "紬キャピタル合同会社",
                 "brand": {"@type": "Brand", "name": "撮るだけ経理", "url": SITE},
-                "publishingPrinciples": SITE + "tokushoho.html",
+                "publishingPrinciples": SITE + "about.html",
+                "sameAs": [LINE_ADD_URL],
+                "knowsAbout": ["個人事業主の経理", "勘定科目", "インボイス制度", "家事按分", "受取配当金の仕訳",
+                               "法人の株の売買の仕訳", "法人住民税の均等割", "会計ソフト（Money Forward・freee・弥生）への記帳"],
             },
             {
                 "@type": "WebSite",
@@ -106,7 +116,7 @@ def build(page: str) -> dict:
                     "LINE公式アカウントで使う、個人事業主・小規模事業者向けのAIの経理アシスタント（紬キャピタル合同会社）。"
                     "人が記帳を代行する外注サービスや、飲食店向けの日報サービスとは別のサービス。"
                 ),
-                "keywords": "撮るだけ経理, LINE, レシート, 領収書, 仕訳, AI, 個人事業主, freee, Money Forward, 弥生会計",
+                "keywords": "撮るだけ経理, LINE, レシート, 領収書, 仕訳, AI, 個人事業主, 小規模法人, 資産管理会社, 受取配当金, 株の売買, 均等割, freee, Money Forward, 弥生会計",
                 "provider": {"@id": org_id},
                 "isAccessibleForFree": True,
                 "applicationCategory": "BusinessApplication",
@@ -116,7 +126,7 @@ def build(page: str) -> dict:
                 "installUrl": LINE_ADD_URL,
                 "description": DEFINITION,
                 "featureList": FEATURES,
-                "audience": {"@type": "BusinessAudience", "audienceType": "個人事業主・フリーランス・小規模事業者"},
+                "audience": {"@type": "BusinessAudience", "audienceType": "個人事業主・フリーランス・小規模事業者・資産管理会社などの小さな法人"},
                 "inLanguage": "ja",
                 "publisher": {"@id": org_id},
                 "offers": offers,
@@ -133,7 +143,53 @@ def build(page: str) -> dict:
     }
 
 
+HELP = ROOT / "help.html"
+HOWTO_ARTICLES = ("登録と初期設定（友だち追加〜プラン申込）", "まずは1枚送ってみる（基本の流れ）")
+
+
+def help_howtos(page: str) -> list[dict]:
+    """ヘルプの「はじめに」の手順（番号つきの記事）を HowTo にする（AIが「使い方は？」に手順で答えられるように）。"""
+    howtos = []
+    for title in HOWTO_ARTICLES:
+        block = re.search(r"<span>" + re.escape(title) + r"</span>.*?<ol\b[^>]*>(.*?)</ol>", page, re.S)
+        if not block:
+            raise SystemExit(f"help.html に「{title}」の手順が見つかりません")
+        steps = [_text(li) for li in re.findall(r"<li>(.*?)</li>", block.group(1), re.S)]
+        howtos.append({
+            "@type": "HowTo", "name": f"撮るだけ経理：{title}", "inLanguage": "ja",
+            "step": [{"@type": "HowToStep", "position": i, "text": t} for i, t in enumerate(steps, start=1)],
+        })
+    return howtos
+
+
+def build_help(page: str) -> dict:
+    url = SITE + "help.html"
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "@id": url, "name": "ヘルプセンター | 撮るだけ経理", "url": url, "inLanguage": "ja",
+             "about": {"@id": SITE + "#app"}, "publisher": {"@id": SITE + "#organization"}},
+            *help_howtos(page),
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "撮るだけ経理", "item": SITE},
+                {"@type": "ListItem", "position": 2, "name": "ヘルプセンター", "item": url}]},
+        ],
+    }
+
+
+def update_help() -> None:
+    page = HELP.read_text(encoding="utf-8")
+    block = '<script type="application/ld+json">\n' + json.dumps(build_help(page), ensure_ascii=False, indent=1) + "\n</script>"
+    if '<script type="application/ld+json">' in page:
+        page = re.sub(r'<script type="application/ld\+json">\n.*?\n</script>', lambda m: block, page, count=1, flags=re.S)
+    else:
+        page = page.replace("</head>", "  " + block + "\n</head>", 1)
+    HELP.write_text(page, encoding="utf-8")
+    print("updated: help.html HowTo")
+
+
 def main() -> None:
+    update_help()
     page = INDEX.read_text(encoding="utf-8")
     data = json.dumps(build(page), ensure_ascii=False, indent=1)
     new, n = re.subn(r'(<script type="application/ld\+json">\n).*?(\n</script>)',

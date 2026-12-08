@@ -36,6 +36,17 @@
 - 毎月の経費（家賃・サブスク）の自動の記帳候補、外貨は取引日のTTMで円に
 - インボイス登録番号は画面に表示しない
 
+## よく聞かれること（短い答え）
+
+- 撮るだけ経理とは？：LINEにレシート・領収書・請求書を送ると、AIが仕訳の候補を作り、確認してから Money Forward・freee へ記帳できる経理アシスタント（紬キャピタル合同会社）。人が代わりに記帳する外注サービスではない。
+- 料金は？：FREE（月20回まで無料）、ENTRY 月額550円（会計ソフトへの記帳なし）、PREMIUM 月額1,100円（Money Forward・freee への記帳、弥生会計CSV）。いずれも税込。
+- アプリは必要？：不要。LINEで友だち追加して使う。
+- 対応する会計ソフトは？：Money Forward クラウド会計・freee会計へ直接記帳、弥生会計はCSVで取り込み。
+- AIが勝手に記帳する？：しない。利用者が内容を確かめてから記帳する。
+- 法人でも使える？：使える。資産管理会社などの法人向けに、受取配当金・株の売買の記帳、益金不算入の目安、期末の均等割・法人税等の計上の提案もある。
+- インボイス登録番号は？：読み取って記帳の判断に使うが、LINEの画面には表示せず、会計ソフトにも転記しない。
+- 税務相談はできる？：できない。会計入力を補助するサービスで、税務申告・税務代理・税務相談は提供していない。
+
 ## ページ
 
 - [サービス紹介（料金・機能・よくある質問）](https://tumugi-capital.github.io/torudakekeiri/)
@@ -53,6 +64,7 @@
 - [資産管理会社の受取配当金の仕訳](https://tumugi-capital.github.io/torudakekeiri/guide-dividend-corporate.html)
 - [資産管理会社の株の売買の仕訳（移動平均法の帳簿価額と売却損益）](https://tumugi-capital.github.io/torudakekeiri/guide-securities-corporate.html)
 - [法人住民税の均等割の仕訳（都道府県分・市町村分と期末の未払計上）](https://tumugi-capital.github.io/torudakekeiri/guide-per-capita-tax.html)
+- [経理・会計の用語集（仕訳・インボイス・家事按分・均等割・益金不算入・移動平均法など）](https://tumugi-capital.github.io/torudakekeiri/glossary.html)
 - [全ページの要点とよくある質問（AI向けのまとめ）](https://tumugi-capital.github.io/torudakekeiri/llms-full.txt)
 - [飲食店の経理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-restaurants.html)
 - [美容室・サロンの経費管理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-beauty-salons.html)
