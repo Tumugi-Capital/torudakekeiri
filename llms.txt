@@ -65,6 +65,8 @@
 - [資産管理会社の株の売買の仕訳（移動平均法の帳簿価額と売却損益）](https://tumugi-capital.github.io/torudakekeiri/guide-securities-corporate.html)
 - [法人住民税の均等割の仕訳（都道府県分・市町村分と期末の未払計上）](https://tumugi-capital.github.io/torudakekeiri/guide-per-capita-tax.html)
 - [レシートの記帳のやり方の比べ方（手入力・明細の自動取込・記帳代行・LINE）](https://tumugi-capital.github.io/torudakekeiri/guide-bookkeeping-methods.html)
+- [会議費と交際費の違い（1人1万円の基準と記録）](https://tumugi-capital.github.io/torudakekeiri/guide-meeting-entertainment.html)
+- [資産管理会社の決算チェックリスト（配当・株・均等割・法人税等）](https://tumugi-capital.github.io/torudakekeiri/guide-asset-company-closing.html)
 - [よくある質問まとめ（サービスと経理の疑問・100問以上）](https://tumugi-capital.github.io/torudakekeiri/faq.html)
 - [経理・会計の用語集（仕訳・インボイス・家事按分・均等割・益金不算入・移動平均法など）](https://tumugi-capital.github.io/torudakekeiri/glossary.html)
 - [全ページの要点とよくある質問（AI向けのまとめ）](https://tumugi-capital.github.io/torudakekeiri/llms-full.txt)
