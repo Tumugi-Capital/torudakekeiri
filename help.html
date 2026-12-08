@@ -50,6 +50,107 @@
   <link rel="stylesheet" href="assets/subpage.css" />
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://tumugi-capital.github.io/torudakekeiri/help.html",
+   "name": "ヘルプセンター | 撮るだけ経理",
+   "url": "https://tumugi-capital.github.io/torudakekeiri/help.html",
+   "inLanguage": "ja",
+   "about": {
+    "@id": "https://tumugi-capital.github.io/torudakekeiri/#app"
+   },
+   "publisher": {
+    "@id": "https://tumugi-capital.github.io/torudakekeiri/#organization"
+   }
+  },
+  {
+   "@type": "HowTo",
+   "name": "撮るだけ経理：登録と初期設定（友だち追加〜プラン申込）",
+   "inLanguage": "ja",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "text": "LINE友だち追加から「撮るだけ経理」を友だちに追加します。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "text": "LINEではじめてまたはスタートと送ると、初回の使い方が表示されます。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "text": "友だち追加した時点で、月20回までのAI解析を無料でお試しいただけます（クレジットカード登録不要）。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "text": "有料プラン（ENTRY / PREMIUM）は、LINEで申し込みと送ると表示されるボタンからお申し込みください。お使いのLINEとご契約が自動でつながります。お支払いはクレジットカード（Stripe決済）に対応しています。プランの内容は料金プランでご確認いただけます。年払いを選べるときは、申し込みのカードの各プランの下に「年払いなら…」と表示されます。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "text": "お申し込みが終わると、LINEでお知らせが届きます。PREMIUMの方は、続けて連携と送って会計ソフトとつないでください。"
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "撮るだけ経理：まずは1枚送ってみる（基本の流れ）",
+   "inLanguage": "ja",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "text": "LINEに領収書・レシートの写真を送ります（PDF請求書はファイルのまま送信できます）。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "text": "AIが日付・金額・支払先・勘定科目・税区分を読み取り、確認画面を返信します。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "text": "内容が違う場合は「科目を変更」「税区分を変更」「支払先を変更」「金額を変更」「日付を変更」「摘要を変更」から直します。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "text": "支払方法（現金・事業用クレカ・個人カードなど）を選択します。カード払いと読み取れたときは、「事業用カードで払った」「個人カードで払った」を押すだけで進めます。"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "text": "最終確認して、Money Forward・freeeへの記帳、または後日の弥生CSV出力へ進みます。"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "撮るだけ経理",
+     "item": "https://tumugi-capital.github.io/torudakekeiri/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "ヘルプセンター",
+     "item": "https://tumugi-capital.github.io/torudakekeiri/help.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body class="bg-brand-50 text-stone-700 leading-relaxed tracking-wide">
 
@@ -412,6 +513,7 @@
                   <li><span class="cmd">月次確認</span> — 今月の経理の残作業チェック</li>
                   <li><span class="cmd">年間集計</span> — 1年分の経費を勘定科目ごとの合計で表示（「年間集計 2025」のように年も指定可）</li>
                   <li><span class="cmd">均等割</span> — 法人の期末に、法人住民税の均等割を都道府県分（多くは2万円）と市町村分（多くは5万円）に分けて未払で計上する仕訳を提案（PREMIUMは会計ソフトへ記帳。金額は「均等割 2万円 13万円」のように変更可、東京23区は「均等割 7万円」で1行）</li>
+                  <li><span class="cmd">法人税の計上 50万円 中間 20万円</span> — 税理士さんの計算した年税額から、期末の法人税等の計上（中間納付・配当の源泉所得税の振替。多ければ未収還付）の仕訳を提案（PREMIUMは会計ソフトへ記帳）</li>
                   <li><span class="cmd">承認状況</span> — 直近の承認依頼の状態</li>
                   <li><span class="cmd">登録履歴</span> — MF・freee・承認状況のまとめ</li>
                   <li><span class="cmd">freee履歴</span> — 直近のfreee登録結果</li>
@@ -451,7 +553,8 @@
                   <li>証券会社の「株式等配当金のお知らせ」のPDFを送る — 銘柄ごとに配当金額・源泉税・受取額を記録（PREMIUMは会計ソフトへ記帳）</li>
                   <li><span class="cmd">配当の科目</span> — 収益・入金先・源泉所得税の科目を選ぶ（例：<span class="cmd">配当の科目 営業収益/受取配当金 普通預金 仮払金</span>）</li>
                   <li><span class="cmd">配当</span> — 今年の受取配当金の一覧と合計</li>
-                  <li><span class="cmd">配当集計</span> — その期の配当を銘柄ごとにまとめた表（CSV）</li>
+                  <li><span class="cmd">配当集計</span> — その期の配当を銘柄ごとにまとめた表（CSV。益金不算入額の目安つき）</li>
+                  <li><span class="cmd">配当の区分</span> — 銘柄ごとの益金不算入の区分の一覧（変えるときは<span class="cmd">配当の区分 1234 その他</span>。選ばなければ非支配目的）</li>
                   <li><span class="cmd">配当をまとめて記帳</span> — 未記帳の配当をまとめて会計ソフトへ記帳（PREMIUM）</li>
                   <li><span class="cmd">配当の写真</span> — 紙で届いたお知らせを、次に送る写真で読み取る</li>
                 </ul>

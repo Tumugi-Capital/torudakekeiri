@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>法人住民税の均等割の仕訳｜都道府県分・市町村分と期末の未払計上 | 撮るだけ経理</title>
+  <link rel="canonical" href="https://tumugi-capital.github.io/torudakekeiri/guide-per-capita-tax.html" />
+  <meta name="description" content="法人住民税の均等割は赤字でもかかります。金額の決まり方（資本金等の額・従業員数）、期末の未払計上の仕訳（都道府県分・市町村分）、納付・中間申告・月割りの考え方をまとめました。" />
+  <meta property="og:title" content="法人住民税の均等割の仕訳｜都道府県分・市町村分と期末の未払計上 | 撮るだけ経理" />
+  <meta property="og:description" content="法人住民税の均等割は赤字でもかかります。金額の決まり方（資本金等の額・従業員数）、期末の未払計上の仕訳（都道府県分・市町村分）、納付・中間申告・月割りの考え方をまとめました。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tumugi-capital.github.io/torudakekeiri/guide-per-capita-tax.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=3" />
+  <meta name="twitter:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=3" />
+  <link rel="stylesheet" href="./assets/tailwind.css" />
+  <style>
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+      -webkit-font-smoothing: antialiased; line-break: strict; word-break: normal; overflow-wrap: anywhere;
+    }
+    h1, h2 { font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif; letter-spacing: 0.04em; }
+    p, li, h1, h2, h3 { text-wrap: pretty; }
+    .dot-bg { background-image: radial-gradient(rgba(63, 98, 82, 0.14) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+    .cmd { display: inline-block; border-radius: 9999px; background: #eee9df; padding: 1px 10px; font-weight: 700; color: #263f35; font-size: 0.85em; }
+    table.guide-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    table.guide-table th, table.guide-table td { border-bottom: 1px solid #efe6d6; padding: 8px 6px; text-align: left; vertical-align: top; }
+    table.guide-table th { color: #1f3a2f; white-space: nowrap; }
+  </style>
+  <link rel="stylesheet" href="assets/subpage.css" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "法人住民税の均等割の仕訳｜都道府県分・市町村分と期末の未払計上",
+   "description": "法人住民税の均等割は赤字でもかかります。金額の決まり方（資本金等の額・従業員数）、期末の未払計上の仕訳（都道府県分・市町村分）、納付・中間申告・月割りの考え方をまとめました。",
+   "url": "https://tumugi-capital.github.io/torudakekeiri/guide-per-capita-tax.html",
+   "inLanguage": "ja",
+   "abstract": "均等割は、利益が無くてもかかる法人住民税。都道府県分と市町村分があり、別々に申告・納付する。 資本金等の額1千万円以下・従業員50人以下の会社は、標準税率で都道府県分2万円＋市町村分5万円＝年7万円（東京23区は都民税7万円）。 期末に「法人税、住民税及び事業税／未払法人税等」で未払計上し、納付したら「未払法人税等／普通預金」。 法人住民税は、法人税の計算では損金になりません（申告書で加算）。",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Organization",
+    "name": "紬キャピタル合同会社",
+    "url": "https://tumugi-capital.github.io/torudakekeiri/about.html"
+   },
+   "publisher": {
+    "@id": "https://tumugi-capital.github.io/torudakekeiri/#organization"
+   },
+   "about": {
+    "@id": "https://tumugi-capital.github.io/torudakekeiri/#app"
+   },
+   "mainEntityOfPage": "https://tumugi-capital.github.io/torudakekeiri/guide-per-capita-tax.html"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "赤字でも均等割は払いますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。均等割は所得（利益）に関係なくかかるため、赤字の年でも納めます。事業年度の途中で設立した場合などは、月割りになります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "均等割の科目は租税公課ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "法人住民税の一部なので、「法人税、住民税及び事業税」（会計ソフトによっては「法人税等」）で計上するのが一般的です。法人税の計算では損金になりません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "都道府県分と市町村分は分けて記帳したほうがよいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "どちらも同じ科目でかまいませんが、申告書も納付先も別なので、摘要で「都道府県分」「市町村分」と分けておくと、納付のときに照らし合わせやすくなります。東京23区は、都民税として1本で納めます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "中間申告で均等割を納めた場合は？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "中間申告が必要な会社は、均等割も半分を中間で納めます。中間で納めた分は「仮払法人税等」などで記帳し、期末は残りの分を未払計上します。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "撮るだけ経理",
+     "item": "https://tumugi-capital.github.io/torudakekeiri/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "法人住民税の均等割の仕訳｜都道府県分・市町村分と期末の未払計上",
+     "item": "https://tumugi-capital.github.io/torudakekeiri/guide-per-capita-tax.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+</head>
+<body class="bg-brand-50 text-stone-700 leading-relaxed tracking-wide">
+
+  <nav class="sticky top-0 z-50 border-b border-brand-100 bg-white/95 px-4 py-3 backdrop-blur">
+    <div class="mx-auto flex max-w-2xl items-center justify-between gap-3">
+      <a href="./" class="flex items-center gap-2 text-sm font-extrabold text-stone-800"><i class="brand-mark" aria-hidden="true">⌁</i>撮るだけ経理</a>
+      <a href="./" class="rounded-full bg-brand-100 px-4 py-1.5 text-xs font-bold text-brand-700 transition hover:bg-brand-200">← サービス紹介へ戻る</a>
+    </div>
+  </nav>
+
+  <header class="relative overflow-hidden page-hero px-4 pb-10 pt-10 text-center shadow-sm dot-bg">
+    <div class="relative mx-auto max-w-2xl">
+      <span class="page-eyebrow">GUIDE</span>
+      <h1 class="text-2xl font-extrabold text-stone-800 sm:text-3xl">法人住民税の均等割の仕訳｜都道府県分・市町村分と期末の未払計上</h1>
+      <p class="mt-3 text-sm leading-7 text-stone-600">均等割は、赤字の年でも毎年かかる法人住民税です。<br />期末の未払計上の仕訳と、金額の決まり方をまとめました。</p>
+      <p class="mt-3 text-xs text-stone-500">更新日：<time datetime="2026-12-08">2026年12月8日</time>　運営：<a href="./about.html" class="underline">紬キャピタル合同会社</a></p>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-2xl px-4 pb-16 pt-4">
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">この記事の要点</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <ul class="list-disc space-y-1 pl-5">
+          <li><a href="./glossary.html#term-16" class="underline decoration-dotted">均等割</a>は、利益が無くてもかかる法人住民税。都道府県分と市町村分があり、別々に申告・納付する。</li>
+          <li>資本金等の額1千万円以下・従業員50人以下の会社は、標準税率で都道府県分2万円＋市町村分5万円＝年7万円（東京23区は都民税7万円）。</li>
+          <li>期末に「法人税、住民税及び事業税／<a href="./glossary.html#term-17" class="underline decoration-dotted">未払法人税等</a>」で未払計上し、納付したら「未払法人税等／普通預金」。</li>
+          <li>法人住民税は、法人税の計算では損金になりません（申告書で加算）。</li>
+        </ul>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">均等割とは</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <p>法人住民税は、利益に応じてかかる「法人税割」と、利益に関係なくかかる「均等割」からなります。均等割は、事務所のある都道府県と市町村のそれぞれにかかり、赤字の年でも納めます。</p>
+        <p class="mt-3">申告・納付の期限は、法人税と同じく、原則として決算日の翌日から2か月以内です。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">金額の決まり方（標準税率）</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <p>資本金等の額と、市町村分は従業員数でも決まります。自治体によっては標準より高い税率（超過課税）のところがあるため、実際の金額は自治体の案内で確かめてください。</p>
+        <table class="guide-table"><thead><tr><th>資本金等の額</th><th>都道府県分</th><th>市町村分<br>（従業員<br>50人以下／超）</th></tr></thead><tbody><tr><td>1千万円以下</td><td>2万円</td><td>5万／12万円</td></tr><tr><td>1千万超〜1億円</td><td>5万円</td><td>13万／15万円</td></tr><tr><td>1億超〜10億円</td><td>13万円</td><td>16万／40万円</td></tr><tr><td>10億超〜50億円</td><td>54万円</td><td>41万／175万円</td></tr><tr><td>50億円超</td><td>80万円</td><td>41万／300万円</td></tr></tbody></table>
+        <p class="mt-3">事業年度の途中で設立したり、事務所を開いたり閉じたりした場合は、事務所があった月数で月割りにします（1か月未満は切り捨て）。事務所が複数の市町村にある場合は、それぞれの市町村にかかります。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">期末の仕訳</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <p>資本金等の額1千万円以下・従業員50人以下で、事務所が1つの市にある会社の例です。期末日の日付で未払計上します。</p>
+        <table class="guide-table"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>法人税、住民税及び事業税 20,000<br>（均等割 都道府県分）</td><td>未払法人税等 20,000</td></tr><tr><td>法人税、住民税及び事業税 50,000<br>（均等割 市町村分）</td><td>未払法人税等 50,000</td></tr></tbody></table>
+        <p class="mt-3">翌期に納付したときは、未払法人税等を減らします。</p>
+        <table class="guide-table"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>未払法人税等 70,000</td><td>普通預金 70,000</td></tr></tbody></table>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">法人税等の計上とあわせて</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <p>期末には、法人税・住民税（法人税割）・事業税もまとめて計上します。中間で納めた税金（<a href="./glossary.html#term-18" class="underline decoration-dotted">仮払法人税等</a>）や、受取配当金から源泉徴収された所得税（仮払金など）は、このとき「法人税、住民税及び事業税」へ振り替え、残りを未払法人税等にします。</p>
+        <table class="guide-table"><thead><tr><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>法人税、住民税及び事業税 500,000</td><td>仮払法人税等 200,000<br>仮払金（源泉所得税） 15,315<br>未払法人税等 284,685</td></tr></tbody></table>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">LINEで計上する</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <ol class="list-decimal space-y-2 pl-5">
+          <li>撮るだけ経理のLINEで<span class="cmd">均等割</span>と送ると、期末日の日付で、都道府県分と市町村分に分けた<a href="./glossary.html#term-1" class="underline decoration-dotted">仕訳</a>を提案します（金額は「均等割 2万円 13万円」のように変えられます。東京23区は「均等割 7万円」）。</li>
+          <li>「〇円で記帳する」を押すと、Money Forward・freee へ記帳します（PREMIUMプラン・法人）。同じ期の分は二重に記帳しません。</li>
+          <li>税理士さんの計算した年税額は、<span class="cmd">法人税の計上 50万円 中間 20万円</span>のように送ると、中間納付と配当の源泉所得税を振り替える仕訳を提案します。</li>
+        </ol>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">よくある質問</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <h3 class="font-bold text-stone-800">赤字でも均等割は払いますか？</h3>
+        <p class="mt-3">はい。均等割は所得（利益）に関係なくかかるため、赤字の年でも納めます。事業年度の途中で設立した場合などは、月割りになります。</p>
+        <h3 class="font-bold text-stone-800 mt-6">均等割の科目は租税公課ですか？</h3>
+        <p class="mt-3">法人住民税の一部なので、「法人税、住民税及び事業税」（会計ソフトによっては「法人税等」）で計上するのが一般的です。法人税の計算では損金になりません。</p>
+        <h3 class="font-bold text-stone-800 mt-6">都道府県分と市町村分は分けて記帳したほうがよいですか？</h3>
+        <p class="mt-3">どちらも同じ科目でかまいませんが、申告書も納付先も別なので、摘要で「都道府県分」「市町村分」と分けておくと、納付のときに照らし合わせやすくなります。東京23区は、都民税として1本で納めます。</p>
+        <h3 class="font-bold text-stone-800 mt-6">中間申告で均等割を納めた場合は？</h3>
+        <p class="mt-3"><a href="./glossary.html#term-19" class="underline decoration-dotted">中間申告</a>が必要な会社は、均等割も半分を中間で納めます。中間で納めた分は「仮払法人税等」などで記帳し、期末は残りの分を未払計上します。</p>
+      </div>
+    </section>
+
+    <section class="pt-10">
+      <div class="rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <h2 class="text-lg font-extrabold text-stone-800">撮るだけ経理を試してみる</h2>
+        <p class="mt-3">撮るだけ経理は、LINEにレシート・領収書の写真やPDFの請求書を送るだけで、AIが仕訳の候補を作り、確認したうえでMoney Forward クラウド会計・freee会計へ記帳できる経理アシスタントです。月20回まで無料で試せます（クレジットカード登録不要）。</p>
+        <p class="mt-3"><a href="https://lin.ee/8zc0VBd" class="font-bold text-brand-600 underline">LINEで友だち追加して試す</a>　／　<a href="./help.html" class="font-bold text-brand-600 underline">ヘルプセンター</a>　／　<a href="./#pricing" class="font-bold text-brand-600 underline">料金プラン</a></p>
+      </div>
+      <p class="mt-6 text-xs leading-6 text-stone-500">この記事は一般的な考え方をまとめたもので、税務の助言ではありません。実際の科目・処理は、事業の内容や会計方針によって変わります。判断に迷うときは、税理士等の専門家にご確認ください。</p>
+      <p class="mt-3 text-xs leading-6 text-stone-500">ほかの解説：<a href="./guide-line-receipt.html" class="font-bold text-brand-600 underline">個人事業主がLINEでレシートを整理する方法</a>　／　<a href="./guide-industry-accounts.html" class="font-bold text-brand-600 underline">業種別・よくある経費と勘定科目の考え方</a>　／　<a href="./guide-accounting-software.html" class="font-bold text-brand-600 underline">freee・Money Forward・弥生へレシートを取り込む方法</a>　／　<a href="./guide-household-split.html" class="font-bold text-brand-600 underline">家事按分のやり方（自宅の家賃・電気代・スマホ代）</a>　／　<a href="./guide-invoice-basics.html" class="font-bold text-brand-600 underline">インボイス制度とレシートの見方（登録番号・経過措置）</a>　／　<a href="./guide-tax-return-checklist.html" class="font-bold text-brand-600 underline">確定申告前のレシート整理チェックリスト</a>　／　<a href="./guide-payment-voucher.html" class="font-bold text-brand-600 underline">出金伝票の書き方｜領収書が無い電車代・慶弔費の記録</a>　／　<a href="./guide-lost-receipt.html" class="font-bold text-brand-600 underline">領収書をなくしたときの経費の扱い</a>　／　<a href="./guide-accountant-share.html" class="font-bold text-brand-600 underline">税理士への月次資料の渡し方｜何を・いつ・どうやって</a>　／　<a href="./guide-accounts-receivable.html" class="font-bold text-brand-600 underline">個人事業主の売掛金と入金の記帳のしかた</a>　／　<a href="./guide-dividend-corporate.html" class="font-bold text-brand-600 underline">資産管理会社の受取配当金の仕訳｜源泉所得税と決算での扱い</a>　／　<a href="./guide-securities-corporate.html" class="font-bold text-brand-600 underline">資産管理会社の株の売買の仕訳｜移動平均法の帳簿価額と売却損益</a>　／　<a href="./guide-bookkeeping-methods.html" class="font-bold text-brand-600 underline">レシートの記帳のやり方の比べ方｜手入力・明細の自動取込・記帳代行・LINE</a>　／　<a href="./guide-meeting-entertainment.html" class="font-bold text-brand-600 underline">会議費と交際費の違い｜1人1万円の基準と、残しておく記録</a>　／　<a href="./guide-asset-company-closing.html" class="font-bold text-brand-600 underline">資産管理会社の決算チェックリスト｜配当・株の売買・均等割・法人税等</a>　／　<a href="./glossary.html" class="font-bold text-brand-600 underline">経理・会計の用語集｜個人事業主と小さな会社のための短い解説</a></p>
+    </section>
+  </main>
+</body>
+</html>
