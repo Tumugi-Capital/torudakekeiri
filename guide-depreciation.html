@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>減価償却の仕訳と計算｜定率法・定額法・一括償却資産・耐用年数 | 撮るだけ経理</title>
+  <link rel="canonical" href="https://tumugi-capital.github.io/torudakekeiri/guide-depreciation.html" />
+  <meta name="description" content="パソコン・車・家具などを買ったときの減価償却を、10万円・20万円の区切り、定率法と定額法の計算、1年目の月割り、主な耐用年数、期末の仕訳まで例つきでまとめました。" />
+  <meta property="og:title" content="減価償却の仕訳と計算｜定率法・定額法・一括償却資産・耐用年数 | 撮るだけ経理" />
+  <meta property="og:description" content="パソコン・車・家具などを買ったときの減価償却を、10万円・20万円の区切り、定率法と定額法の計算、1年目の月割り、主な耐用年数、期末の仕訳まで例つきでまとめました。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tumugi-capital.github.io/torudakekeiri/guide-depreciation.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=3" />
+  <meta name="twitter:image" content="https://tumugi-capital.github.io/torudakekeiri/og-image.png?v=3" />
+  <link rel="stylesheet" href="./assets/tailwind.css" />
+  <style>
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+      -webkit-font-smoothing: antialiased; line-break: strict; word-break: normal; overflow-wrap: anywhere;
+    }
+    h1, h2 { font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif; letter-spacing: 0.04em; }
+    p, li, h1, h2, h3 { text-wrap: pretty; }
+    .dot-bg { background-image: radial-gradient(rgba(63, 98, 82, 0.14) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+    .cmd { display: inline-block; border-radius: 9999px; background: #eee9df; padding: 1px 10px; font-weight: 700; color: #263f35; font-size: 0.85em; }
+    table.guide-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    table.guide-table th, table.guide-table td { border-bottom: 1px solid #efe6d6; padding: 8px 6px; text-align: left; vertical-align: top; }
+    table.guide-table th { color: #1f3a2f; white-space: nowrap; }
+  </style>
+  <link rel="stylesheet" href="assets/subpage.css" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "減価償却の仕訳と計算｜定率法・定額法・一括償却資産・耐用年数",
+   "description": "パソコン・車・家具などを買ったときの減価償却を、10万円・20万円の区切り、定率法と定額法の計算、1年目の月割り、主な耐用年数、期末の仕訳まで例つきでまとめました。",
+   "url": "https://tumugi-capital.github.io/torudakekeiri/guide-depreciation.html",
+   "inLanguage": "ja",
+   "abstract": "10万円未満は消耗品費などで一度に経費。10万円以上20万円未満は一括償却資産（3年で均等）も選べる。それ以上は耐用年数に応じて減価償却する。 償却方法は、法人の器具備品・車両は届出がなければ定率法、個人事業主は定額法。建物などは定額法だけ。 1年目は、使い始めた月から期末までの月数で月割りする（一括償却資産は月割りしない）。 期末の仕訳は「減価償却費／工具器具備品（または車両運搬具）」。最後は1円（備忘価額）を残す。 耐用年数の例：パソコン4年、普通自動車6年、軽自動車4年、事務机・椅子（金属製以外）8年。",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "author": {
+    "@type": "Organization",
+    "name": "紬キャピタル合同会社",
+    "url": "https://tumugi-capital.github.io/torudakekeiri/about.html"
+   },
+   "publisher": {
+    "@id": "https://tumugi-capital.github.io/torudakekeiri/#organization"
+   },
+   "about": {
+    "@id": "https://tumugi-capital.github.io/torudakekeiri/#app"
+   },
+   "mainEntityOfPage": "https://tumugi-capital.github.io/torudakekeiri/guide-depreciation.html"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "10万円以上のパソコンは、全額を経費にできないのですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "10万円以上の資産は、原則として耐用年数にわたって減価償却します。10万円以上20万円未満なら一括償却資産として3年で均等に、青色申告の中小企業者・個人事業主なら、30万円未満の少額減価償却資産を取得した年に全額経費にできる特例もあります（年300万円まで・適用期限あり、税制改正で見直されることがあります）。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "定率法と定額法の違いは何ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "定額法は毎年同じ額を経費にし、定率法は残っている帳簿価額に一定の率をかけるため、最初の年ほど経費が大きくなります。法人の器具備品・車両は、届出がなければ定率法、個人事業主は定額法です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "1年目の減価償却費はどう計算しますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "1年分の償却費を、使い始めた月から期末までの月数で月割りします。12月決算で5月に使い始めたなら、8か月分（12分の8）です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "耐用年数はどこで調べますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "国税庁の「主な減価償却資産の耐用年数表」で調べます。パソコンは4年（サーバー用は5年）、普通自動車は6年、軽自動車は4年などです。中古の資産は、残りの年数を見積もる方法などで短くできます。"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "撮るだけ経理",
+     "item": "https://tumugi-capital.github.io/torudakekeiri/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "減価償却の仕訳と計算｜定率法・定額法・一括償却資産・耐用年数",
+     "item": "https://tumugi-capital.github.io/torudakekeiri/guide-depreciation.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+</head>
+<body class="bg-brand-50 text-stone-700 leading-relaxed tracking-wide">
+
+  <nav class="sticky top-0 z-50 border-b border-brand-100 bg-white/95 px-4 py-3 backdrop-blur">
+    <div class="mx-auto flex max-w-2xl items-center justify-between gap-3">
+      <a href="./" class="flex items-center gap-2 text-sm font-extrabold text-stone-800"><i class="brand-mark" aria-hidden="true">⌁</i>撮るだけ経理</a>
+      <a href="./" class="rounded-full bg-brand-100 px-4 py-1.5 text-xs font-bold text-brand-700 transition hover:bg-brand-200">← サービス紹介へ戻る</a>
+    </div>
+  </nav>
+
+  <header class="relative overflow-hidden page-hero px-4 pb-10 pt-10 text-center shadow-sm dot-bg">
+    <div class="relative mx-auto max-w-2xl">
+      <span class="page-eyebrow">GUIDE</span>
+      <h1 class="text-2xl font-extrabold text-stone-800 sm:text-3xl">減価償却の仕訳と計算｜定率法・定額法・一括償却資産・耐用年数</h1>
+      <p class="mt-3 text-sm leading-7 text-stone-600">10万円以上のパソコンや車は、買った年に全額を経費にせず、何年かに分けて経費にします。<br />区切りの金額と、計算・仕訳のしかたをまとめました。</p>
+      <p class="mt-3 text-xs text-stone-500">更新日：<time datetime="2026-12-10">2026年12月10日</time>　運営：<a href="./about.html" class="underline">紬キャピタル合同会社</a></p>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-2xl px-4 pb-16 pt-4">
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">この記事の要点</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <ul class="list-disc space-y-1 pl-5">
+          <li>10万円未満は消耗品費などで一度に経費。10万円以上20万円未満は<a href="./glossary.html#term-27" class="underline decoration-dotted">一括償却資産</a>（3年で均等）も選べる。それ以上は耐用年数に応じて減価償却する。</li>
+          <li>償却方法は、法人の器具備品・車両は届出がなければ<a href="./glossary.html#term-25" class="underline decoration-dotted">定率法</a>、個人事業主は定額法。建物などは定額法だけ。</li>
+          <li>1年目は、使い始めた月から期末までの月数で月割りする（一括償却資産は月割りしない）。</li>
+          <li>期末の仕訳は「<a href="./glossary.html#term-6" class="underline decoration-dotted">減価償却</a>費／工具器具備品（または車両運搬具）」。最後は1円（備忘価額）を残す。</li>
+          <li><a href="./glossary.html#term-24" class="underline decoration-dotted">耐用年数</a>の例：パソコン4年、普通自動車6年、軽自動車4年、事務机・椅子（金属製以外）8年。</li>
+        </ul>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">金額による区切り</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <table class="guide-table"><thead><tr><th>取得価額</th><th>主な扱い</th></tr></thead><tbody><tr><td>10万円未満</td><td>消耗品費などで、その期に全額を経費にする</td></tr><tr><td>10万円以上20万円未満</td><td>一括償却資産として3年で均等に経費にできる（月割りしない）</td></tr><tr><td>30万円未満（青色申告の中小企業者・個人事業主）</td><td>少額減価償却資産の特例で、その期に全額を経費にできる（年300万円まで・適用期限あり）</td></tr><tr><td>上のどれにもあたらないもの</td><td>耐用年数にわたって減価償却する</td></tr></tbody></table>
+        <p class="mt-3">取得価額には、本体の代金に加えて、配送料や据え付けの費用など、使い始めるまでにかかった費用を含めます。消費税は、税込経理なら税込、税抜経理なら税抜の額で判定します。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">定額法と定率法の計算</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <p>12月決算の会社・個人事業主が、2026年5月にパソコン（250,000円・耐用年数4年）を買って使い始めた例です。</p>
+        <table class="guide-table"><thead><tr><th>方法</th><th>1年目（8か月分）</th><th>2年目</th></tr></thead><tbody><tr><td><a href="./glossary.html#term-26" class="underline decoration-dotted">定額法</a>（償却率0.250）</td><td>250,000 × 0.250 × 8/12 ＝ 41,666円</td><td>62,500円</td></tr><tr><td>定率法（償却率0.500）</td><td>250,000 × 0.500 × 8/12 ＝ 83,333円</td><td>（250,000 − 83,333）× 0.500 ＝ 83,333円</td></tr></tbody></table>
+        <p class="mt-3">定率法は、計算した額が「取得価額 × 保証率」を下回った年から、改定償却率で毎年同じ額にします。どちらの方法も、最後の年は<a href="./glossary.html#term-32" class="underline decoration-dotted">帳簿価額</a>を1円（備忘価額）残して終わります。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">期末の仕訳</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <p>買ったときと、期末の減価償却の<a href="./glossary.html#term-1" class="underline decoration-dotted">仕訳</a>です（直接法）。</p>
+        <table class="guide-table"><thead><tr><th>時期</th><th>借方</th><th>貸方</th></tr></thead><tbody><tr><td>買ったとき</td><td>工具器具備品 250,000</td><td>普通預金 250,000</td></tr><tr><td>期末（定率法の1年目）</td><td>減価償却費 83,333</td><td>工具器具備品 83,333</td></tr></tbody></table>
+        <p class="mt-3">車は「車両運搬具」、一括償却資産は「一括償却資産」の科目を使います。個人事業主で私用にも使う車などは、事業で使う割合だけを経費にします（<a href="./glossary.html#term-15" class="underline decoration-dotted">家事按分</a>）。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">主な耐用年数</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <table class="guide-table"><thead><tr><th>資産</th><th>耐用年数</th></tr></thead><tbody><tr><td>パソコン（サーバー用以外）</td><td>4年</td></tr><tr><td>サーバー</td><td>5年</td></tr><tr><td>複合機・プリンター</td><td>5年</td></tr><tr><td>普通自動車</td><td>6年</td></tr><tr><td>軽自動車</td><td>4年</td></tr><tr><td>二輪車（バイク）</td><td>3年</td></tr><tr><td>冷蔵庫・エアコン・電子レンジなど</td><td>6年</td></tr><tr><td>事務机・椅子・棚（金属製以外）</td><td>8年</td></tr></tbody></table>
+        <p class="mt-3">ここにない資産や、建物・内装は、国税庁の耐用年数表でご確認ください。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">LINEで台帳と仕訳を作る</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <ol class="list-decimal space-y-2 pl-5">
+          <li><span class="cmd">資産の登録 パソコン 250,000円 2026/5/10</span>のように送ると、名前から耐用年数と科目を決めて台帳に記録します（「5年」「定額法」「一括償却」と書き足すこともできます）。</li>
+          <li><span class="cmd">固定資産</span>で、台帳と今の帳簿価額を確かめられます。</li>
+          <li>期末に<span class="cmd">減価償却</span>と送ると、その期の減価償却費の仕訳を提案します。PREMIUMプランなら、そのまま Money Forward・freee へ記帳できます。</li>
+        </ol>
+        <p class="mt-3">法人は定率法、個人事業主は定額法で計算し、1年目は月割りします。計算は目安で、中古資産の耐用年数、家事按分、期の途中の売却・除却、少額減価償却資産の特例は自動では扱いません。<span class="cmd">決算資料</span>のZIPには、固定資産台帳も入ります。</p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">よくある質問</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <h3 class="font-bold text-stone-800">10万円以上のパソコンは、全額を経費にできないのですか？</h3>
+        <p class="mt-3">10万円以上の資産は、原則として耐用年数にわたって減価償却します。10万円以上20万円未満なら一括償却資産として3年で均等に、青色申告の中小企業者・個人事業主なら、30万円未満の少額減価償却資産を取得した年に全額経費にできる特例もあります（年300万円まで・適用期限あり、税制改正で見直されることがあります）。</p>
+        <h3 class="font-bold text-stone-800 mt-6">定率法と定額法の違いは何ですか？</h3>
+        <p class="mt-3">定額法は毎年同じ額を経費にし、定率法は残っている帳簿価額に一定の率をかけるため、最初の年ほど経費が大きくなります。法人の器具備品・車両は、届出がなければ定率法、個人事業主は定額法です。</p>
+        <h3 class="font-bold text-stone-800 mt-6">1年目の減価償却費はどう計算しますか？</h3>
+        <p class="mt-3">1年分の償却費を、使い始めた月から期末までの月数で月割りします。12月決算で5月に使い始めたなら、8か月分（12分の8）です。</p>
+        <h3 class="font-bold text-stone-800 mt-6">耐用年数はどこで調べますか？</h3>
+        <p class="mt-3">国税庁の「主な減価償却資産の耐用年数表」で調べます。パソコンは4年（サーバー用は5年）、普通自動車は6年、軽自動車は4年などです。中古の資産は、残りの年数を見積もる方法などで短くできます。</p>
+      </div>
+    </section>
+
+    <section class="pt-10">
+      <div class="rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <h2 class="text-lg font-extrabold text-stone-800">撮るだけ経理を試してみる</h2>
+        <p class="mt-3">撮るだけ経理は、LINEにレシート・領収書の写真やPDFの請求書を送るだけで、AIが仕訳の候補を作り、確認したうえでMoney Forward クラウド会計・freee会計へ記帳できる経理アシスタントです。月20回まで無料で試せます（クレジットカード登録不要）。</p>
+        <p class="mt-3"><a href="https://lin.ee/8zc0VBd" class="font-bold text-brand-600 underline">LINEで友だち追加して試す</a>　／　<a href="./help.html" class="font-bold text-brand-600 underline">ヘルプセンター</a>　／　<a href="./#pricing" class="font-bold text-brand-600 underline">料金プラン</a></p>
+      </div>
+      <p class="mt-6 text-xs leading-6 text-stone-500">この記事は一般的な考え方をまとめたもので、税務の助言ではありません。実際の科目・処理は、事業の内容や会計方針によって変わります。判断に迷うときは、税理士等の専門家にご確認ください。</p>
+      <p class="mt-3 text-xs leading-6 text-stone-500">ほかの解説：<a href="./guide-line-receipt.html" class="font-bold text-brand-600 underline">個人事業主がLINEでレシートを整理する方法</a>　／　<a href="./guide-industry-accounts.html" class="font-bold text-brand-600 underline">業種別・よくある経費と勘定科目の考え方</a>　／　<a href="./guide-accounting-software.html" class="font-bold text-brand-600 underline">freee・Money Forward・弥生へレシートを取り込む方法</a>　／　<a href="./guide-household-split.html" class="font-bold text-brand-600 underline">家事按分のやり方（自宅の家賃・電気代・スマホ代）</a>　／　<a href="./guide-invoice-basics.html" class="font-bold text-brand-600 underline">インボイス制度とレシートの見方（登録番号・経過措置）</a>　／　<a href="./guide-tax-return-checklist.html" class="font-bold text-brand-600 underline">確定申告前のレシート整理チェックリスト</a>　／　<a href="./guide-payment-voucher.html" class="font-bold text-brand-600 underline">出金伝票の書き方｜領収書が無い電車代・慶弔費の記録</a>　／　<a href="./guide-lost-receipt.html" class="font-bold text-brand-600 underline">領収書をなくしたときの経費の扱い</a>　／　<a href="./guide-accountant-share.html" class="font-bold text-brand-600 underline">税理士への月次資料の渡し方｜何を・いつ・どうやって</a>　／　<a href="./guide-accounts-receivable.html" class="font-bold text-brand-600 underline">個人事業主の売掛金と入金の記帳のしかた</a>　／　<a href="./guide-dividend-corporate.html" class="font-bold text-brand-600 underline">資産管理会社の受取配当金の仕訳｜源泉所得税と決算での扱い</a>　／　<a href="./guide-per-capita-tax.html" class="font-bold text-brand-600 underline">法人住民税の均等割の仕訳｜都道府県分・市町村分と期末の未払計上</a>　／　<a href="./guide-securities-corporate.html" class="font-bold text-brand-600 underline">資産管理会社の株の売買の仕訳｜移動平均法の帳簿価額と売却損益</a>　／　<a href="./guide-consumption-tax.html" class="font-bold text-brand-600 underline">小規模事業者の消費税の計算｜2割特例・簡易課税・原則課税と経過措置</a>　／　<a href="./guide-bookkeeping-methods.html" class="font-bold text-brand-600 underline">レシートの記帳のやり方の比べ方｜手入力・明細の自動取込・記帳代行・LINE</a>　／　<a href="./guide-meeting-entertainment.html" class="font-bold text-brand-600 underline">会議費と交際費の違い｜1人1万円の基準と、残しておく記録</a>　／　<a href="./guide-asset-company-closing.html" class="font-bold text-brand-600 underline">資産管理会社の決算チェックリスト｜配当・株の売買・均等割・法人税等</a>　／　<a href="./glossary.html" class="font-bold text-brand-600 underline">経理・会計の用語集｜個人事業主と小さな会社のための短い解説</a></p>
+    </section>
+  </main>
+</body>
+</html>
