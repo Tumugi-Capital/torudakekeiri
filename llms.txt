@@ -50,6 +50,7 @@
 - AIが勝手に記帳する？：しない。利用者が内容を確かめてから記帳する。
 - 法人でも使える？：使える。資産管理会社などの法人向けに、受取配当金・株の売買の記帳、益金不算入の目安、期末の均等割・法人税等の計上の提案もある。
 - インボイス登録番号は？：読み取って記帳の判断に使うが、LINEの画面には表示せず、会計ソフトにも転記しない。
+- データは安全？：通信はHTTPSで暗号化し、データは利用者ごとに分けて保管、画像は非公開の場所に保管する。会計ソフトとはOAuthで連携し、連携の鍵は暗号化する。「データ削除」で削除できる。ISMSなどの第三者の認証は取得していない（詳しくは security.html）。
 - 電子帳簿保存法に対応している？：保存の要件を満たすことを保証するサービスではない（JIIMAの認証なし）。画像は会計ソフトに証憑として添付し（PREMIUM）、日付・金額・取引先で探せる形で保管する（ENTRY・PREMIUM）。法に沿った保存は会計ソフト側の機能で行い、紙の原本は要件を確かめるまで捨てない。
 - 税務相談はできる？：できない。会計入力を補助するサービスで、税務申告・税務代理・税務相談は提供していない。
 
@@ -90,6 +91,7 @@
 - [農家の経費管理を、LINEで（種苗費・肥料費・農薬衛生費）](https://tumugi-capital.github.io/torudakekeiri/for-agriculture.html)
 - [教室・スクール運営の経費管理を、LINEで](https://tumugi-capital.github.io/torudakekeiri/for-schools.html)
 - [運営者とデータの扱いについて](https://tumugi-capital.github.io/torudakekeiri/about.html)
+- [セキュリティへの取り組み（通信・保管・会計ソフト連携・不正な利用への備え・データの削除）](https://tumugi-capital.github.io/torudakekeiri/security.html)
 - [特定商取引法に基づく表記](https://tumugi-capital.github.io/torudakekeiri/tokushoho.html)
 - [利用規約](https://tumugi-capital.github.io/torudakekeiri/terms.html)
 - [プライバシーポリシー](https://tumugi-capital.github.io/torudakekeiri/privacy.html)
