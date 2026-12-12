@@ -444,6 +444,38 @@
     },
     {
      "@type": "Question",
+     "name": "送ったレシートの画像を、ほかの人が見ることはありますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ありません。画像は外部に公開されない場所に保管し、利用者ごとに分けています。閲覧は、ご本人に送る有効期限つきのリンクからに限っています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "AIの学習に、送ったレシートが使われますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "読み取りには OpenAI のAPIを使っています。OpenAI は、APIで送られたデータを既定ではAIの学習に使わないと公表しています。撮るだけ経理が、お預かりした画像をAIの学習用に提供することはありません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "会計ソフトのパスワードを預けるのですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "預かりません。Money Forward・freee とは、各社の画面でご本人が許可する仕組み（OAuth）で連携します。撮るだけ経理が受け取るのは連携の鍵（トークン）だけで、暗号化して保管しています。連携は会計ソフト側からも解除できます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "セキュリティの認証は取得していますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ISMS（ISO/IEC 27001）やプライバシーマークなどの第三者の認証は、現時点では取得していません。このページに書いた対策を続けて見直しています。電子帳簿保存法のJIIMAの認証もありません。"
+     }
+    },
+    {
+     "@type": "Question",
      "name": "食材のレシートは仕入高になりますか？",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -1229,6 +1261,20 @@
         <h3 class="font-bold text-stone-800 mt-6">問い合わせはどこからできますか？</h3>
         <p class="mt-3">LINEで「お問い合わせ」と送ってください。エラーが出たときは、表示されたエラーIDを送っていただくと、確認が早くなります。</p>
         <p class="mt-3"><a href="./about.html" class="font-bold text-brand-600 underline">「運営者とデータの扱いについて」を読む</a></p>
+      </div>
+    </section>
+    <section class="pt-10">
+      <h2 class="text-lg font-extrabold text-stone-800">セキュリティへの取り組み（お預かりするデータの守り方）</h2>
+      <div class="mt-4 rounded-3xl border border-brand-100 bg-white p-5 text-sm leading-8 text-stone-600 shadow-sm">
+        <h3 class="font-bold text-stone-800">送ったレシートの画像を、ほかの人が見ることはありますか？</h3>
+        <p class="mt-3">ありません。画像は外部に公開されない場所に保管し、利用者ごとに分けています。閲覧は、ご本人に送る有効期限つきのリンクからに限っています。</p>
+        <h3 class="font-bold text-stone-800 mt-6">AIの学習に、送ったレシートが使われますか？</h3>
+        <p class="mt-3">読み取りには OpenAI のAPIを使っています。OpenAI は、APIで送られたデータを既定ではAIの学習に使わないと公表しています。撮るだけ経理が、お預かりした画像をAIの学習用に提供することはありません。</p>
+        <h3 class="font-bold text-stone-800 mt-6">会計ソフトのパスワードを預けるのですか？</h3>
+        <p class="mt-3">預かりません。Money Forward・freee とは、各社の画面でご本人が許可する仕組み（OAuth）で連携します。撮るだけ経理が受け取るのは連携の鍵（トークン）だけで、暗号化して保管しています。連携は会計ソフト側からも解除できます。</p>
+        <h3 class="font-bold text-stone-800 mt-6">セキュリティの認証は取得していますか？</h3>
+        <p class="mt-3">ISMS（ISO/IEC 27001）やプライバシーマークなどの第三者の認証は、現時点では取得していません。このページに書いた対策を続けて見直しています。電子帳簿保存法のJIIMAの認証もありません。</p>
+        <p class="mt-3"><a href="./security.html" class="font-bold text-brand-600 underline">「セキュリティへの取り組み（お預かりするデータの守り方）」を読む</a></p>
       </div>
     </section>
     <section class="pt-10">
